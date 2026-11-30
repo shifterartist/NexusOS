@@ -1,0 +1,218 @@
+﻿using Newtonsoft.Json.Linq;
+using Playnite.SDK;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Threading.Tasks;
+
+namespace Playnite.FullscreenApp.Store
+{
+    public class StoreItem
+    {
+        public string Id;
+        public string Name;
+        public int Price;            // minor units (kopecks), 0 = free / unknown
+        public int OriginalPrice;
+        public int Discount;         // percent
+        public string Currency = SteamStore.DefaultCurrency;
+        public string Image;         // capsule from the store API when present
+        public string Header => !string.IsNullOrEmpty(Image) ? Image : $"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/{Id}/header.jpg";
+        public string PriceText => Price <= 0 ? "Бесплатно" : $"{Price / 100.0:N0} {SteamStore.CurrencySymbol(Currency)}";
+        public string OriginalPriceText => $"{OriginalPrice / 100.0:N0} {SteamStore.CurrencySymbol(Currency)}";
+    }
+
+    public class StoreDetails
+    {
+        public string Description;
+        public string Genres;
+        public string Release;
+        public string Developer;
+        public bool IsFree;
+        public string PriceText;
+    }
+
+    /// <summary>Steam storefront data (public web API, no login). Cached for 10 minutes.</summary>
+    public static class SteamStore
+    {
+        private static readonly ILogger logger = LogManager.GetLogger();
+        private static readonly Dictionary<string, Tuple<DateTime, object>> cache = new Dictionary<string, Tuple<DateTime, object>>();
+
+        // Store region = the Windows "home location" (not the UI language), e.g. UA for Ukraine.
+        public static readonly string Cc = DetectRegion();
+        public static readonly string DefaultCurrency = CurrencyFor(Cc);
+
+        private static string DetectRegion()
+        {
+            try
+            {
+                var geo = Microsoft.Win32.Registry.GetValue(@"HKEY_CURRENT_USER\Control Panel\International\Geo", "Name", null) as string;
+                if (!string.IsNullOrEmpty(geo) && geo.Length == 2)
+                {
+                    return geo.ToLowerInvariant();
+                }
+            }
+            catch
+            {
+            }
+
+            return System.Globalization.RegionInfo.CurrentRegion.TwoLetterISORegionName.ToLowerInvariant();
+        }
+
+        private static string CurrencyFor(string cc)
+        {
+            try
+            {
+                return new System.Globalization.RegionInfo(cc.ToUpperInvariant()).ISOCurrencySymbol;
+            }
+            catch
+            {
+                return "USD";
+            }
+        }
+
+        public static string CurrencySymbol(string code)
+        {
+            switch (code)
+            {
+                case "UAH": return "₴";
+                case "RUB": return "₽";
+                case "USD": return "$";
+                case "EUR": return "€";
+                case "GBP": return "£";
+                case "KZT": return "₸";
+                case "PLN": return "zł";
+                case "TRY": return "₺";
+                default: return code;
+            }
+        }
+
+        public static readonly string[] CategoryKeys = { "top_sellers", "new_releases", "specials", "coming_soon" };
+        public static readonly string[] CategoryNames = { "Хиты продаж", "Новинки", "Скидки", "Скоро выйдут" };
+
+        private static string Download(string url)
+        {
+            ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
+            using (var client = new WebClient { Encoding = System.Text.Encoding.UTF8 })
+            {
+                client.Headers[HttpRequestHeader.UserAgent] = "Mozilla/5.0";
+                return client.DownloadString(url);
+            }
+        }
+
+        private static T Cached<T>(string key, Func<T> load) where T : class
+        {
+            lock (cache)
+            {
+                if (cache.TryGetValue(key, out var hit) && DateTime.Now - hit.Item1 < TimeSpan.FromMinutes(10))
+                {
+                    return (T)hit.Item2;
+                }
+            }
+
+            var value = load();
+            if (value != null)
+            {
+                lock (cache)
+                {
+                    cache[key] = Tuple.Create(DateTime.Now, (object)value);
+                }
+            }
+
+            return value;
+        }
+
+        public static Task<List<StoreItem>> GetCategoryAsync(string key)
+        {
+            return Task.Run(() => Cached("cat_" + key, () =>
+            {
+                try
+                {
+                    var json = JObject.Parse(Download("https://store.steampowered.com/api/featuredcategories?l=russian&cc=" + Cc));
+                    var list = new List<StoreItem>();
+                    foreach (var it in json[key]?["items"] ?? new JArray())
+                    {
+                        var title = (string)it["name"] ?? string.Empty;
+                        if ((string)it["id"] == null || System.Text.RegularExpressions.Regex.IsMatch(title, "^Steam (Deck|Machine|Frame|Controller|Link)"))
+                        {
+                            continue;    // Valve hardware, not games
+                        }
+
+                        list.Add(new StoreItem
+                        {
+                            Id = (string)it["id"],
+                            Name = (string)it["name"],
+                            Image = (string)it["large_capsule_image"],
+                            Currency = (string)it["currency"] ?? DefaultCurrency,
+                            Price = (int?)it["final_price"] ?? 0,
+                            OriginalPrice = (int?)it["original_price"] ?? 0,
+                            Discount = (int?)it["discount_percent"] ?? 0
+                        });
+                    }
+
+                    return list.GroupBy(i => i.Id).Select(g => g.First()).ToList();
+                }
+                catch (Exception e)
+                {
+                    logger.Warn(e, "Failed to load store category " + key);
+                    return null;
+                }
+            }));
+        }
+
+        public static Task<List<StoreItem>> SearchAsync(string term)
+        {
+            return Task.Run(() =>
+            {
+                try
+                {
+                    var json = JObject.Parse(Download("https://store.steampowered.com/api/storesearch/?term=" + Uri.EscapeDataString(term) + "&l=russian&cc=" + Cc));
+                    return (json["items"] ?? new JArray()).Select(it => new StoreItem
+                    {
+                        Id = (string)it["id"],
+                        Name = (string)it["name"],
+                        Price = (int?)it["price"]?["final"] ?? 0,
+                        OriginalPrice = (int?)it["price"]?["initial"] ?? 0,
+                        Discount = (int?)it["price"]?["discount_percent"] ?? 0
+                    }).ToList();
+                }
+                catch (Exception e)
+                {
+                    logger.Warn(e, "Store search failed.");
+                    return new List<StoreItem>();
+                }
+            });
+        }
+
+        public static Task<StoreDetails> GetDetailsAsync(string id)
+        {
+            return Task.Run(() => Cached("det_" + id, () =>
+            {
+                try
+                {
+                    var root = JObject.Parse(Download("https://store.steampowered.com/api/appdetails?appids=" + id + "&l=russian&cc=" + Cc));
+                    var data = root[id]?["data"];
+                    if (data == null)
+                    {
+                        return null;
+                    }
+
+                    return new StoreDetails
+                    {
+                        Description = System.Net.WebUtility.HtmlDecode((string)data["short_description"] ?? string.Empty),
+                        Genres = string.Join(", ", (data["genres"] ?? new JArray()).Select(g => (string)g["description"])),
+                        Release = (string)data["release_date"]?["date"],
+                        Developer = string.Join(", ", (data["developers"] ?? new JArray()).Select(d => (string)d)),
+                        IsFree = (bool?)data["is_free"] ?? false,
+                        PriceText = (string)data["price_overview"]?["final_formatted"]
+                    };
+                }
+                catch (Exception e)
+                {
+                    logger.Warn(e, "Failed to load store details " + id);
+                    return null;
+                }
+            }));
+        }
+    }
+}

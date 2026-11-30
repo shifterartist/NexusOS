@@ -347,6 +347,86 @@ namespace Playnite.FullscreenApp.Controls.Views
             }
         }
 
+        // ===== Nexus OS store =====
+        private Store.NexusStore nexusStore;
+
+        private void SetupStore()
+        {
+            var host = Template.FindName("PART_ViewHost", this) as Grid;
+            if (host == null)
+            {
+                return;
+            }
+
+            nexusStore = new Store.NexusStore { Visibility = Visibility.Collapsed };
+            var steam = Guid.Parse("CB91DFC9-B977-43BF-8E70-55F46E410FAB");
+            nexusStore.LibraryProvider = () => Dispatcher.Invoke(() => mainModel.Database.Games
+                .Where(g => g.PluginId == steam && !string.IsNullOrEmpty(g.GameId))
+                .Select(g => new Store.StoreItem { Id = g.GameId, Name = g.Name }).ToList());
+            nexusStore.CloseRequested = CloseStore;
+            nexusStore.PlayRequested = id => Dispatcher.Invoke(() =>
+            {
+                var entry = ListGameItems?.Items.Cast<object>().OfType<GamesCollectionViewEntry>().FirstOrDefault(g => g.GameId == id);
+                CloseStore();
+                if (entry != null)
+                {
+                    ListGameItems.SelectedItem = entry;
+                    mainModel.ActivateSelectedCommand.Execute(null);
+                }
+            });
+            nexusStore.LibraryRefreshRequested = () => Dispatcher.BeginInvoke(new Action(async () =>
+            {
+                try
+                {
+                    await mainModel.UpdateLibrary(false, true, false);
+                }
+                catch (Exception e)
+                {
+                    LogManager.GetLogger().Warn(e, "Library refresh after install failed.");
+                }
+            }));
+            host.Children.Add(nexusStore);
+
+            if (Template.FindName("NexusTabStore", this) is UIElement tab)
+            {
+                tab.MouseLeftButtonUp += (_, __) => OpenStore();
+            }
+
+            if (Template.FindName("NexusCcStore", this) is ButtonBase ccStore)
+            {
+                ccStore.Click += (_, __) => { CloseGameModePanel(true); OpenStore(); };
+                ccStore.GotKeyboardFocus += (_, __) =>
+                {
+                    if (Template.FindName("NexusCcLabel", this) is TextBlock l) l.Text = "Магазин";
+                };
+                ccStore.LostKeyboardFocus += (_, __) =>
+                {
+                    if (Template.FindName("NexusCcLabel", this) is TextBlock l) l.Text = " ";
+                };
+            }
+
+            InputBindings.Add(new KeyBinding(new RelayCommand(OpenStore), Key.F4, ModifierKeys.None));
+        }
+
+        private void OpenStore()
+        {
+            if (nexusStore == null)
+            {
+                return;
+            }
+
+            nexusStore.Open();
+        }
+
+        private void CloseStore()
+        {
+            nexusStore?.Close();
+            if (ListGameItems != null && ListGameItems.SelectedIndex >= 0)
+            {
+                (ListGameItems.ItemContainerGenerator.ContainerFromIndex(ListGameItems.SelectedIndex) as UIElement)?.Focus();
+            }
+        }
+
         // PS5 "trophies" card from Steam achievements of the signed-in account.
         private string achGame;
 
@@ -783,6 +863,7 @@ namespace Playnite.FullscreenApp.Controls.Views
                 }
 
                 SetupGameModePanel();
+                SetupStore();
 
                 AssignButtonWithCommand(ref ButtonInstall, "PART_ButtonInstall", mainModel.ActivateSelectedCommand);
                 if (ButtonInstall != null)

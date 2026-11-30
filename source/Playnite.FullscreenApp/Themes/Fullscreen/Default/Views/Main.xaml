@@ -255,7 +255,7 @@
                                     <TextBlock Text="Игры" Foreground="White"
                                                FontFamily="{DynamicResource FontNotoSemiBold}" FontSize="35"
                                                VerticalAlignment="Center" />
-                                    <TextBlock Text="Медиа" Foreground="{StaticResource PsSecondaryText}"
+                                    <TextBlock x:Name="NexusTabStore" Text="Магазин" Cursor="Hand" Foreground="{StaticResource PsSecondaryText}"
                                                FontFamily="{DynamicResource FontNotoLight}" FontSize="35"
                                                VerticalAlignment="Center" Margin="68,0,0,0" />
                                 </StackPanel>
@@ -583,6 +583,9 @@
                                             </ButtonEx>
                                             <ButtonEx x:Name="NexusCcSearch" Tag="Поиск">
                                                 <TextBlock Text="&#xE721;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
+                                            </ButtonEx>
+                                            <ButtonEx x:Name="NexusCcStore" Tag="Магазин">
+                                                <TextBlock Text="&#xE719;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
                                             </ButtonEx>
                                             <ButtonEx x:Name="NexusCcSettings" Tag="Настройки">
                                                 <TextBlock Text="&#xE713;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
