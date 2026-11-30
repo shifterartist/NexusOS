@@ -125,6 +125,47 @@
         </Setter>
     </Style>
 
+    <!-- Row with icon, label and an on/off switch (PS5 control center style). Tag = icon glyph. -->
+    <Style x:Key="PsSwitchRow" TargetType="ToggleButtonEx">
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Height" Value="72" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButtonEx">
+                    <Border x:Name="Bd" CornerRadius="12" Background="#14FFFFFF" BorderThickness="2" BorderBrush="Transparent" Padding="18,0,18,0">
+                        <DockPanel VerticalAlignment="Center">
+                            <TextBlock DockPanel.Dock="Left" Text="{TemplateBinding Tag}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                       FontSize="26" Foreground="White" VerticalAlignment="Center" Margin="0,0,16,0" />
+                            <Grid DockPanel.Dock="Right" Width="64" Height="34" VerticalAlignment="Center">
+                                <Border x:Name="Track" CornerRadius="17" Background="#40FFFFFF" />
+                                <Ellipse x:Name="Knob" Width="26" Height="26" Fill="White" HorizontalAlignment="Left" Margin="4,0,0,0" />
+                            </Grid>
+                            <TextBlock Text="{TemplateBinding Content}" Foreground="White" FontSize="22" VerticalAlignment="Center"
+                                       FontFamily="{DynamicResource FontNotoSemiBold}" />
+                        </DockPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter Property="Background" Value="#FF2D8CFF" TargetName="Track" />
+                            <Setter Property="HorizontalAlignment" Value="Right" TargetName="Knob" />
+                            <Setter Property="Margin" Value="0,0,4,0" TargetName="Knob" />
+                        </Trigger>
+                        <Trigger Property="IsFocused" Value="True">
+                            <Setter Property="BorderBrush" Value="White" TargetName="Bd" />
+                            <Setter Property="Background" Value="#26FFFFFF" TargetName="Bd" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="#26FFFFFF" TargetName="Bd" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.5" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <Style x:Key="PsCard" TargetType="Border">
         <Setter Property="Background" Value="{DynamicResource CardBrush}" />
         <Setter Property="CornerRadius" Value="16" />
@@ -217,6 +258,14 @@
                                                         Height="30" Width="30" VerticalAlignment="Center" />
                                     </StackPanel>
 
+                                    <!-- Nexus OS game mode (HP performance / max fan) -->
+                                    <ButtonEx x:Name="PART_ButtonGameMode" Style="{StaticResource PsHeaderIconButton}">
+                                        <Grid>
+                                            <TextBlock Text="&#xE945;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
+                                            <Ellipse x:Name="PART_GameModeDot" Width="10" Height="10" Fill="#FF2D8CFF"
+                                                     HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-2,-6,0" Visibility="Collapsed" />
+                                        </Grid>
+                                    </ButtonEx>
                                     <ButtonEx x:Name="PART_ButtonSearch" Style="{StaticResource PsHeaderIconButton}">
                                         <TextBlock Text="&#xE721;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
                                     </ButtonEx>
@@ -429,6 +478,30 @@
                                     </Style>
                                 </TextBlock.Style>
                             </TextBlock>
+
+                            <!-- Game mode panel (opened from the header button). -->
+                            <Grid x:Name="PART_GameModePanel" Visibility="Collapsed">
+                                <Rectangle Fill="#80000000" x:Name="PART_GameModeShade" />
+                                <Border HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,112,150,0"
+                                        Width="520" Background="{DynamicResource CardBrush}" CornerRadius="16" Padding="28,24,28,28">
+                                    <Border.Effect>
+                                        <DropShadowEffect BlurRadius="40" ShadowDepth="0" Opacity="0.6" Color="Black" />
+                                    </Border.Effect>
+                                    <StackPanel>
+                                        <TextBlock Text="Игровой режим" Foreground="White" FontSize="30"
+                                                   FontFamily="{DynamicResource FontNotoSemiBold}" />
+                                        <TextBlock Text="Режим HP «Производительность» и максимальная схема питания. Включай на зарядке."
+                                                   Foreground="#FFDDE3F0" FontSize="18" TextWrapping="Wrap" Margin="0,6,0,20"
+                                                   FontFamily="{DynamicResource FontNotoLight}" />
+                                        <ToggleButtonEx x:Name="PART_ToggleGameMode" Style="{StaticResource PsSwitchRow}"
+                                                        Content="Игровой режим" Tag="&#xE945;" />
+                                        <ToggleButtonEx x:Name="PART_ToggleMaxFan" Style="{StaticResource PsSwitchRow}"
+                                                        Content="Вентиляторы на максимум" Tag="&#xE9CA;" Margin="0,12,0,0" />
+                                        <TextBlock x:Name="PART_TextGameModeStatus" Foreground="#FF9097AD" FontSize="16" Margin="2,16,0,0"
+                                                   FontFamily="{DynamicResource FontNotoLight}" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
 
                             <!-- Filter panels slide in over the left side. -->
                             <DockPanel HorizontalAlignment="Left">

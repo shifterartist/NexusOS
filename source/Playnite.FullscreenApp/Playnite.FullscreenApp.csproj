@@ -19,6 +19,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Include="GameMode\*.ps1">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
     <InternalsVisibleTo Include="Playnite.FullscreenApp.Tests" />
   </ItemGroup>
   <ItemGroup>
@@ -74,3 +80,4 @@
     <PostBuildEvent></PostBuildEvent>
   </PropertyGroup>
 </Project>
+

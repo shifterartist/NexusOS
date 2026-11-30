@@ -103,6 +103,110 @@ namespace Playnite.FullscreenApp.Controls.Views
             this.mainModel.PropertyChanged += MainModel_PropertyChanged;
         }
 
+        // ===== Nexus OS game mode panel =====
+        private FrameworkElement gameModePanel;
+        private ButtonBase buttonGameMode;
+        private ToggleButton toggleGameMode;
+        private ToggleButton toggleMaxFan;
+        private TextBlock textGameModeStatus;
+        private FrameworkElement gameModeDot;
+
+        private void SetupGameModePanel()
+        {
+            var service = GameMode.GameModeService.Instance;
+            buttonGameMode = Template.FindName("PART_ButtonGameMode", this) as ButtonBase;
+            gameModePanel = Template.FindName("PART_GameModePanel", this) as FrameworkElement;
+            toggleGameMode = Template.FindName("PART_ToggleGameMode", this) as ToggleButton;
+            toggleMaxFan = Template.FindName("PART_ToggleMaxFan", this) as ToggleButton;
+            textGameModeStatus = Template.FindName("PART_TextGameModeStatus", this) as TextBlock;
+            gameModeDot = Template.FindName("PART_GameModeDot", this) as FrameworkElement;
+            if (buttonGameMode == null || gameModePanel == null)
+            {
+                return;
+            }
+
+            buttonGameMode.Click += (_, __) => OpenGameModePanel();
+            if (Template.FindName("PART_GameModeShade", this) is UIElement shade)
+            {
+                shade.MouseLeftButtonDown += (_, __) => CloseGameModePanel();
+            }
+
+            gameModePanel.PreviewKeyDown += (_, e) =>
+            {
+                if (e.Key == Key.Escape || e.Key == Key.Back)
+                {
+                    CloseGameModePanel();
+                    e.Handled = true;
+                }
+            };
+
+            if (toggleGameMode != null)
+            {
+                toggleGameMode.Click += async (_, __) =>
+                {
+                    var target = toggleGameMode.IsChecked == true;
+                    textGameModeStatus.Text = target ? "Включаю игровой режим…" : "Выключаю игровой режим…";
+                    await service.SetGameModeAsync(target);
+                    RefreshGameModeUi();
+                };
+            }
+
+            if (toggleMaxFan != null)
+            {
+                toggleMaxFan.Click += async (_, __) =>
+                {
+                    var target = toggleMaxFan.IsChecked == true;
+                    textGameModeStatus.Text = target ? "Разгоняю вентиляторы…" : "Возвращаю обычные обороты…";
+                    await service.SetMaxFanAsync(target);
+                    RefreshGameModeUi();
+                };
+            }
+
+            service.PropertyChanged += (_, __) => Dispatcher.BeginInvoke(new Action(RefreshGameModeUi));
+            RefreshGameModeUi();
+        }
+
+        private void RefreshGameModeUi()
+        {
+            var service = GameMode.GameModeService.Instance;
+            if (toggleGameMode != null)
+            {
+                toggleGameMode.IsChecked = service.IsGameMode;
+                toggleGameMode.IsEnabled = !service.IsBusy;
+            }
+
+            if (toggleMaxFan != null)
+            {
+                toggleMaxFan.IsChecked = service.IsMaxFan;
+                toggleMaxFan.IsEnabled = !service.IsBusy;
+            }
+
+            if (gameModeDot != null)
+            {
+                gameModeDot.Visibility = service.IsAnyActive ? Visibility.Visible : Visibility.Collapsed;
+            }
+
+            if (textGameModeStatus != null && !service.IsBusy)
+            {
+                textGameModeStatus.Text = service.IsGameMode
+                    ? (service.IsMaxFan ? "Режим включён, вентиляторы на максимуме." : "Режим включён.")
+                    : (service.IsMaxFan ? "Вентиляторы на максимуме." : "Сейчас обычный режим.");
+            }
+        }
+
+        private void OpenGameModePanel()
+        {
+            gameModePanel.Visibility = Visibility.Visible;
+            RefreshGameModeUi();
+            Dispatcher.BeginInvoke(new Action(() => toggleGameMode?.Focus()), System.Windows.Threading.DispatcherPriority.Input);
+        }
+
+        private void CloseGameModePanel()
+        {
+            gameModePanel.Visibility = Visibility.Collapsed;
+            buttonGameMode?.Focus();
+        }
+
         private void EnsureGameSelected()
         {
             Dispatcher.BeginInvoke(new Action(() =>
@@ -471,6 +575,8 @@ namespace Playnite.FullscreenApp.Controls.Views
                         }
                     };
                 }
+
+                SetupGameModePanel();
 
                 AssignButtonWithCommand(ref ButtonInstall, "PART_ButtonInstall", mainModel.ActivateSelectedCommand);
                 if (ButtonInstall != null)
