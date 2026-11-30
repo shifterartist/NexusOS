@@ -352,6 +352,8 @@ namespace Playnite.FullscreenApp.Controls.Views
 
         private async void UpdateAchievements()
         {
+            // Playtime and last launch come from Steam, not from Playnite's own tracking.
+            SteamPlaytime.Apply(mainModel.Database, mainModel.SelectedGame?.Game);
             var title = Template?.FindName("NexusAchTitle", this) as TextBlock;
             var count = Template?.FindName("NexusAchCount", this) as TextBlock;
             var percent = Template?.FindName("NexusAchPercent", this) as TextBlock;
