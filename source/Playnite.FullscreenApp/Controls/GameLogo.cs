@@ -1,8 +1,9 @@
-using Playnite.SDK;
+﻿using Playnite.SDK;
 using System;
 using System.IO;
 using System.Net;
 using System.Threading.Tasks;
+using System.Windows.Threading;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -47,6 +48,10 @@ namespace Playnite.FullscreenApp.Controls
         private readonly TextBlock text;
         private readonly TranslateTransform slide = new TranslateTransform();
         private int version;
+        private readonly DispatcherTimer settle = new DispatcherTimer(DispatcherPriority.Background)
+        {
+            Interval = TimeSpan.FromMilliseconds(260)   // = фон (220) + ~40: логотип чуть после арта
+        };
 
         public GameLogo()
         {
@@ -69,39 +74,84 @@ namespace Playnite.FullscreenApp.Controls
             Children.Add(image);
             Children.Add(text);
             RenderTransform = slide;
+            settle.Tick += (_, __) => { settle.Stop(); Commit(); };
         }
 
-        private async void OnGameChanged()
+        private void OnGameChanged()
+        {
+            version++;
+            // Старый логотип быстро уходит; новый покажется, когда выбор успокоится.
+            BeginAnimation(OpacityProperty, NexusMotion.Anim(0, 110, NexusMotion.In));
+            settle.Stop();
+            settle.Start();
+        }
+
+        private async void Commit()
         {
             var game = Game;
-            var current = ++version;
+            var current = version;
             text.Text = game?.DisplayName ?? string.Empty;
-            image.Source = null;
-            image.Visibility = Visibility.Collapsed;
-            text.Visibility = Visibility.Visible;
-            PlayIntro();
             if (game == null)
             {
                 return;
             }
 
-            var source = await LoadLogoAsync(game);
-            if (current != version || source == null)
+            // Ждём PNG не дольше 250 мс. Из кэша он приходит быстро, и тогда интро одно, сразу картинкой.
+            var load = LoadLogoAsync(game);
+            var first = await Task.WhenAny(load, Task.Delay(250));
+            if (current != version)
             {
                 return;
             }
 
+            if (first == load && load.Result != null)
+            {
+                ShowImage(load.Result);
+                PlayIntro();
+                return;
+            }
+
+            image.Visibility = Visibility.Collapsed;
+            text.Visibility = Visibility.Visible;
+            PlayIntro();
+
+            var late = await load;                 // скачивание с CDN (первый показ игры)
+            if (current != version || late == null)
+            {
+                return;
+            }
+
+            // Поздний PNG: мягкая подмена текста картинкой, без повторного «съезда».
+            image.Source = late;
+            image.Opacity = 0;
+            image.Visibility = Visibility.Visible;
+            image.BeginAnimation(OpacityProperty, NexusMotion.Anim(0, 1, 200));
+            var hide = NexusMotion.Anim(0, 200);
+            hide.Completed += (_, __) =>
+            {
+                if (current == version)
+                {
+                    text.Visibility = Visibility.Collapsed;
+                    text.BeginAnimation(OpacityProperty, null);
+                }
+            };
+            text.BeginAnimation(OpacityProperty, hide);
+        }
+
+        private void ShowImage(BitmapSource source)
+        {
+            image.BeginAnimation(OpacityProperty, null);
+            image.Opacity = 1;
             image.Source = source;
             image.Visibility = Visibility.Visible;
             text.Visibility = Visibility.Collapsed;
-            PlayIntro();
         }
 
         private void PlayIntro()
         {
-            var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
-            slide.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(-14, 0, TimeSpan.FromMilliseconds(320)) { EasingFunction = ease });
-            BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(300)) { EasingFunction = ease });
+            text.BeginAnimation(OpacityProperty, null);
+            slide.BeginAnimation(TranslateTransform.YProperty, NexusMotion.Anim(-14, 0, 320, NexusMotion.Glide));
+            BeginAnimation(OpacityProperty, NexusMotion.Anim(0, 1, 300, NexusMotion.Out));
         }
 
         private static async Task<BitmapSource> LoadLogoAsync(GamesCollectionViewEntry game)
