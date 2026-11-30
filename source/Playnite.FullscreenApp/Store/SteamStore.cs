@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json.Linq;
+using Newtonsoft.Json.Linq;
 using Playnite.SDK;
 using System;
 using System.Collections.Generic;
@@ -133,7 +133,7 @@ namespace Playnite.FullscreenApp.Store
                     foreach (var it in json[key]?["items"] ?? new JArray())
                     {
                         var title = (string)it["name"] ?? string.Empty;
-                        if ((string)it["id"] == null || System.Text.RegularExpressions.Regex.IsMatch(title, "^Steam (Deck|Machine|Frame|Controller|Link)"))
+                        if ((string)it["id"] == null || ((int?)it["type"] ?? 0) != 0 || System.Text.RegularExpressions.Regex.IsMatch(title, "^Steam (Deck|Machine|Frame|Controller|Link)"))
                         {
                             continue;    // Valve hardware, not games
                         }

@@ -40,8 +40,9 @@
                             <Setter Property="Opacity" Value="0.5" />
                         </Trigger>
                         <Trigger Property="IsChecked" Value="True">
-                            <Setter Property="Background" Value="#FF2D8CFF" TargetName="Track" />
+                            <Setter Property="Background" Value="#F2FFFFFF" TargetName="Track" />
                             <Setter Property="HorizontalAlignment" Value="Right" TargetName="Knob" />
+                            <Setter Property="Fill" Value="#FF1A1A1C" TargetName="Knob" />
                             <Setter Property="Margin" Value="0,0,4,0" TargetName="Knob" />
                         </Trigger>
                         <Trigger Property="IsFocused" Value="True">

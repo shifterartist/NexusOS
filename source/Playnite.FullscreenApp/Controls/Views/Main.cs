@@ -184,7 +184,7 @@ namespace Playnite.FullscreenApp.Controls.Views
             WireCcButton("NexusCcFan", async () => { await service.SetMaxFanAsync(!service.IsMaxFan); RefreshGameModeUi(); RefreshCcLabel(); });
             WireCcButton("NexusCcSearch", () => { CloseGameModePanel(true); mainModel.OpenSearchCommand.Execute(null); });
             WireCcButton("NexusCcSettings", () => { CloseGameModePanel(true); mainModel.OpenMainMenuCommand.Execute(null); });
-            WireCcButton("NexusCcPower", () => { CloseGameModePanel(true); mainModel.OpenMainMenuCommand.Execute(null); });
+            WireCcButton("NexusCcPower", () => TogglePowerMenu());
 
             if (toggleGameMode != null)
             {
@@ -344,6 +344,91 @@ namespace Playnite.FullscreenApp.Controls.Views
                 {
                     NexusMotion.Enter(cards.Children[i], i * 40, 280, 14);
                 }
+            }
+        }
+
+        // ===== PS5-like power menu (opened from the Control Center power icon) =====
+        private Border powerMenu;
+
+        private void TogglePowerMenu()
+        {
+            if (powerMenu != null && powerMenu.Visibility == Visibility.Visible)
+            {
+                powerMenu.Visibility = Visibility.Collapsed;
+                (Template.FindName("NexusCcPower", this) as UIElement)?.Focus();
+                return;
+            }
+
+            if (powerMenu == null)
+            {
+                var host = gameModePanel as Grid;
+                if (host == null)
+                {
+                    return;
+                }
+
+                var list = new StackPanel();
+                var items = new[]
+                {
+                    Tuple.Create("\uE7E8", "Закрыть Nexus OS", (Action)(() => mainModel.App.Quit())),
+                    Tuple.Create("\uE708", "Спящий режим", (Action)(() => PowerAction("Перейти в спящий режим?", () => Computer.Sleep()))),
+                    Tuple.Create("\uE7E8", "Завершение работы", (Action)(() => PowerAction("Выключить компьютер?", () => mainModel.App.QuitAndExecute(Computer.Shutdown)))),
+                    Tuple.Create("\uE777", "Перезагрузка", (Action)(() => PowerAction("Перезагрузить компьютер?", () => mainModel.App.QuitAndExecute(Computer.Restart))))
+                };
+                foreach (var it in items)
+                {
+                    var row = new StackPanel { Orientation = Orientation.Horizontal };
+                    row.Children.Add(new TextBlock { Text = it.Item1, FontFamily = new FontFamily("Segoe Fluent Icons, Segoe MDL2 Assets"), FontSize = 26, Foreground = Brushes.White, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 18, 0) });
+                    row.Children.Add(new TextBlock { Text = it.Item2, FontSize = 24, Foreground = Brushes.White, FontFamily = (FontFamily)Application.Current.TryFindResource("FontNoto"), VerticalAlignment = VerticalAlignment.Center });
+                    var button = new ButtonEx { Content = row, Margin = new Thickness(0, 2, 0, 2), HorizontalContentAlignment = HorizontalAlignment.Left, MinHeight = 66, Padding = new Thickness(20, 0, 28, 0) };
+                    var action = it.Item3;
+                    button.Click += (_, __) => { powerMenu.Visibility = Visibility.Collapsed; action(); };
+                    list.Children.Add(button);
+                }
+
+                powerMenu = new Border
+                {
+                    Child = list,
+                    Width = 410,
+                    Padding = new Thickness(10),
+                    CornerRadius = new CornerRadius(14),
+                    Background = new SolidColorBrush(Color.FromArgb(0xF5, 0x1B, 0x1F, 0x27)),
+                    HorizontalAlignment = HorizontalAlignment.Left,
+                    VerticalAlignment = VerticalAlignment.Bottom,
+                    Margin = new Thickness(1140, 0, 0, 190),
+                    Visibility = Visibility.Collapsed,
+                    Effect = new System.Windows.Media.Effects.DropShadowEffect { BlurRadius = 40, ShadowDepth = 0, Opacity = 0.6, Color = Colors.Black }
+                };
+                powerMenu.PreviewKeyDown += (_, e) =>
+                {
+                    if (e.Key == Key.Escape || e.Key == Key.Back)
+                    {
+                        TogglePowerMenu();
+                        e.Handled = true;
+                    }
+                };
+                host.Children.Add(powerMenu);
+            }
+
+            powerMenu.Visibility = Visibility.Visible;
+            Dispatcher.BeginInvoke(new Action(() => (((StackPanel)powerMenu.Child).Children[0] as UIElement)?.Focus()), System.Windows.Threading.DispatcherPriority.Input);
+        }
+
+        private void PowerAction(string question, Action act)
+        {
+            CloseGameModePanel(true);
+            if (mainModel.Dialogs.ShowMessage(question, "Nexus OS", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
+            {
+                return;
+            }
+
+            try
+            {
+                act();
+            }
+            catch (Exception e)
+            {
+                LogManager.GetLogger().Warn(e, "Power action failed.");
             }
         }
 

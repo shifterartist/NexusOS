@@ -2,30 +2,41 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Style x:Key="SettingsMenuBorder" TargetType="Border">
-        <Setter Property="Background" Value="{DynamicResource OverlayMenuBackgroundBrush}" />
-        <Setter Property="CornerRadius" Value="20" />
-        <Setter Property="Margin" Value="0,116,0,40" />
-        <Setter Property="Padding" Value="14,6,14,14" />
-        <Setter Property="Effect">
-            <Setter.Value>
-                <DropShadowEffect BlurRadius="60" ShadowDepth="0" Opacity="0.7" Color="Black" />
-            </Setter.Value>
-        </Setter>
+        <Setter Property="Background" Value="Transparent" />
     </Style>
     
     <Style x:Key="SettingsSectionBorder" TargetType="Border">
-        <Setter Property="Background" Value="{DynamicResource OverlayMenuBackgroundBrush}" />
-        <Setter Property="CornerRadius" Value="20" />
-        <Setter Property="Margin" Value="0,116,20,40" />
-        <Setter Property="Padding" Value="24,10,24,10" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Margin" Value="0,0,0,40" />
+        <Setter Property="Padding" Value="0" />
     </Style>
 
     <Style x:Key="SettingsMenuButton" BasedOn="{StaticResource {x:Type ButtonEx}}" TargetType="ButtonEx">
-        <Setter Property="Margin" Value="0,3,0,3" />
-        <Setter Property="Padding" Value="20,0,28,0" />
-        <Setter Property="MinHeight" Value="64" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ButtonEx">
+                    <Grid Background="Transparent" MinHeight="100">
+                        <TextBlock x:Name="Label" Foreground="#8CFFFFFF" FontSize="32"
+                                   FontFamily="{DynamicResource FontNotoLight}"
+                                   VerticalAlignment="Center" HorizontalAlignment="Left">
+                            <ContentPresenter />
+                        </TextBlock>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsFocused" Value="True">
+                            <Setter TargetName="Label" Property="Foreground" Value="White" />
+                            <Setter TargetName="Label" Property="FontFamily" Value="{DynamicResource FontNoto}" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Label" Property="Foreground" Value="White" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
     </Style>
 
     <DataTemplate x:Key="SettingsMenuHeaderTemplate">
@@ -79,8 +90,9 @@
                             <Setter Property="Opacity" Value="0.5" />
                         </Trigger>
                         <Trigger Property="IsChecked" Value="True">
-                            <Setter Property="Background" Value="#FF2D8CFF" TargetName="Track" />
+                            <Setter Property="Background" Value="#F2FFFFFF" TargetName="Track" />
                             <Setter Property="HorizontalAlignment" Value="Right" TargetName="Knob" />
+                            <Setter Property="Fill" Value="#FF1A1A1C" TargetName="Knob" />
                             <Setter Property="Margin" Value="0,0,4,0" TargetName="Knob" />
                         </Trigger>
                         <Trigger Property="IsFocused" Value="True">
@@ -108,7 +120,7 @@
 
     <DataTemplate x:Key="SettingsMenuGeneralButtonTemplate">
         <StackPanel Orientation="Horizontal">
-            <TextBlock Text="&#xE713;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="26"
+            <TextBlock Visibility="Collapsed" Text="&#x0020;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="26"
                        VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,18,0"/>
             <TextBlock Text="{DynamicResource LOCSettingsFSSectionGeneral}" VerticalAlignment="Center" />
         </StackPanel>
@@ -116,7 +128,7 @@
 
     <DataTemplate x:Key="SettingsMenuVisualsButtonTemplate">
         <StackPanel Orientation="Horizontal">
-            <TextBlock Text="&#xE790;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="26"
+            <TextBlock Visibility="Collapsed" Text="&#x0020;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="26"
                        VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,18,0"/>
             <TextBlock Text="{DynamicResource LOCSettingsFSSectionVisuals}" VerticalAlignment="Center" />
         </StackPanel>
@@ -124,7 +136,7 @@
 
     <DataTemplate x:Key="SettingsMenuAudioButtonTemplate">
         <StackPanel Orientation="Horizontal">
-            <TextBlock Text="&#xE767;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="26"
+            <TextBlock Visibility="Collapsed" Text="&#x0020;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="26"
                        VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,18,0"/>
             <TextBlock Text="{DynamicResource LOCSettingsFSSectionAudio}" VerticalAlignment="Center" />
         </StackPanel>
@@ -132,7 +144,7 @@
 
     <DataTemplate x:Key="SettingsMenuLayoutButtonTemplate">
         <StackPanel Orientation="Horizontal">
-            <TextBlock Text="&#xE8A9;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="26"
+            <TextBlock Visibility="Collapsed" Text="&#x0020;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="26"
                        VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,18,0"/>
             <TextBlock Text="{DynamicResource LOCSettingsFSSectionLayout}" VerticalAlignment="Center" />
         </StackPanel>
@@ -140,7 +152,7 @@
 
     <DataTemplate x:Key="SettingsMenuMenusButtonTemplate">
         <StackPanel Orientation="Horizontal">
-            <TextBlock Text="&#xE700;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="26"
+            <TextBlock Visibility="Collapsed" Text="&#x0020;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="26"
                        VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,18,0"/>
             <TextBlock Text="{DynamicResource LOCSettingsFSSectionMenus}" VerticalAlignment="Center" />
         </StackPanel>
@@ -148,7 +160,7 @@
 
     <DataTemplate x:Key="SettingsMenuInputButtonTemplate">
         <StackPanel Orientation="Horizontal">
-            <TextBlock Text="&#xE7FC;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="26"
+            <TextBlock Visibility="Collapsed" Text="&#x0020;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="26"
                        VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,18,0"/>
             <TextBlock Text="{DynamicResource LOCSettingsFSSection}" VerticalAlignment="Center" />
         </StackPanel>

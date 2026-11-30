@@ -1,4 +1,4 @@
-﻿<c:WindowBase x:Class="Playnite.FullscreenApp.Windows.SettingsWindow"
+<c:WindowBase x:Class="Playnite.FullscreenApp.Windows.SettingsWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -33,10 +33,10 @@
     <Viewbox>
         <Grid Name="GridMain" Height="1080" Width="1920">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="2*" />
-                <ColumnDefinition Width="3*" />
-                <ColumnDefinition Width="400" />
-                <ColumnDefinition Width="100" />
+                <ColumnDefinition Width="190" />
+                <ColumnDefinition Width="520" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="140" />
             </Grid.ColumnDefinitions>
             <Grid.RowDefinitions>
                 <RowDefinition Height="150" />
@@ -44,7 +44,27 @@
                 <RowDefinition Height="150" />
             </Grid.RowDefinitions>
 
-            <Border Grid.Column="2" Grid.RowSpan="3"
+            <Rectangle Grid.ColumnSpan="4" Grid.RowSpan="3" IsHitTestVisible="False">
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                        <GradientStop Color="#FF1B2030" Offset="0" />
+                        <GradientStop Color="#FF0D1019" Offset="1" />
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <Rectangle Grid.ColumnSpan="4" Grid.RowSpan="3" IsHitTestVisible="False">
+                <Rectangle.Fill>
+                    <RadialGradientBrush Center="0.14,0" GradientOrigin="0.14,0" RadiusX="0.5" RadiusY="0.9">
+                        <GradientStop Color="#44FFFFFF" Offset="0" />
+                        <GradientStop Color="#00FFFFFF" Offset="1" />
+                    </RadialGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <TextBlock Grid.ColumnSpan="3" Text="{DynamicResource LOCSettingsLabel}" Margin="96,66,0,0"
+                       VerticalAlignment="Top" HorizontalAlignment="Left" Foreground="White" FontSize="46"
+                       FontFamily="{DynamicResource FontNotoLight}" />
+
+            <Border Grid.Column="1" Grid.RowSpan="3" Margin="0,170,0,0"
                     VerticalAlignment="Stretch"
                     KeyboardNavigation.TabNavigation="Cycle"
                     KeyboardNavigation.DirectionalNavigation="Cycle"
@@ -55,10 +75,7 @@
                         <Style TargetType="pctrls:ButtonEx" BasedOn="{StaticResource SettingsMenuButton}">
                             <Setter Property="Command" Value="{Binding OpenSectionCommand}" />
                         </Style>
-                    </StackPanel.Resources>                    
-                    
-                    <ContentControl ContentTemplate="{DynamicResource SettingsMenuHeaderTemplate}"
-                                    Focusable="False" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+                    </StackPanel.Resources>
                     
                     <pctrls:ButtonEx ContentTemplate="{DynamicResource SettingsMenuGeneralButtonTemplate}" CommandParameter="0"
                                      pbeh:FocusBahaviors.OnVisibilityFocus="True"
@@ -97,7 +114,7 @@
                 </StackPanel>
             </Border>
 
-            <Border Grid.Column="1" Grid.Row="1" Focusable="False">
+            <Border Grid.Column="2" Grid.Row="1" Grid.RowSpan="2" Margin="0,40,0,0" Focusable="False">
                 <Border.Style>
                     <Style TargetType="Border" BasedOn="{StaticResource SettingsSectionBorder}">
                         <Style.Triggers>
