@@ -1,8 +1,151 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-                    xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+                    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                     mc:Ignorable="d">
+
+    <!--
+        PS5 style home screen. Layout follows the Figma mockup (3840x2160) at half scale (1920x1080 design space).
+        Top: header (tabs, icons, clock) + one row of square tiles, the selected tile pinned at x=168.
+        Middle: game hero (source pill, big title, stats line, Play pill + "..." button, cover card on the right).
+        Bottom: three info cards.
+    -->
+
+    <FontFamily x:Key="PsIconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+
+    <Style x:Key="PsHeaderIconButton" TargetType="ButtonEx">
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="Width" Value="52" />
+        <Setter Property="Height" Value="52" />
+        <Setter Property="Margin" Value="18,0,18,0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ButtonEx">
+                    <Grid>
+                        <Ellipse x:Name="Bg" Fill="#33FFFFFF" Opacity="0" />
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsFocused" Value="True">
+                            <Setter Property="Opacity" Value="1" TargetName="Bg" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Opacity" Value="1" TargetName="Bg" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- White pill "Play Game" button with an outer ring when focused. -->
+    <Style x:Key="PsPlayButton" TargetType="ButtonEx">
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Width" Value="346" />
+        <Setter Property="Height" Value="84" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ButtonEx">
+                    <Grid>
+                        <Border x:Name="Ring" CornerRadius="42" BorderThickness="2.5" BorderBrush="#66FFFFFF" Opacity="0" />
+                        <Border Margin="6" CornerRadius="36" Background="White">
+                            <TextBlock Text="{TemplateBinding Content}" Foreground="Black"
+                                       FontFamily="{DynamicResource FontNotoSemiBold}" FontSize="29"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsFocused" Value="True">
+                            <Setter Property="Opacity" Value="1" TargetName="Ring" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Opacity" Value="1" TargetName="Ring" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Round "..." button. -->
+    <Style x:Key="PsRoundButton" TargetType="ButtonEx">
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Width" Value="68" />
+        <Setter Property="Height" Value="68" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ButtonEx">
+                    <Grid>
+                        <Ellipse x:Name="Bg" Fill="#1AFFFFFF" Stroke="#40FFFFFF" StrokeThickness="1" />
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsFocused" Value="True">
+                            <Setter Property="Fill" Value="#40FFFFFF" TargetName="Bg" />
+                            <Setter Property="Stroke" Value="White" TargetName="Bg" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Fill" Value="#40FFFFFF" TargetName="Bg" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Outlined "hint" button (used for game details). -->
+    <Style x:Key="PsHintButton" TargetType="ButtonEx">
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Height" Value="72" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ButtonEx">
+                    <Border x:Name="Bd" CornerRadius="8" BorderThickness="1" BorderBrush="Transparent" Padding="16,0,20,0">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="&#xE946;" FontFamily="{StaticResource PsIconFont}" FontSize="26"
+                                       Foreground="White" VerticalAlignment="Center" Margin="0,0,12,0" />
+                            <TextBlock Text="{TemplateBinding Content}" Foreground="White"
+                                       FontFamily="{DynamicResource FontNotoSemiBold}" FontSize="24"
+                                       VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsFocused" Value="True">
+                            <Setter Property="BorderBrush" Value="White" TargetName="Bd" />
+                            <Setter Property="Background" Value="#1AFFFFFF" TargetName="Bd" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="#1AFFFFFF" TargetName="Bd" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="PsCard" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource CardBrush}" />
+        <Setter Property="CornerRadius" Value="16" />
+        <Setter Property="Padding" Value="16,16,16,12" />
+        <Setter Property="Height" Value="152" />
+    </Style>
+
+    <Style x:Key="PsCardTitle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{DynamicResource FontNotoSemiBold}" />
+        <Setter Property="FontSize" Value="22" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+
+    <Style x:Key="PsCardText" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{DynamicResource FontNotoLight}" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="Foreground" Value="#FFDDE3F0" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="Margin" Value="0,4,0,0" />
+    </Style>
 
     <Style TargetType="{x:Type Main}">
         <Setter Property="Template">
@@ -13,134 +156,270 @@
                           d:DesignHeight="{StaticResource DesignHeight}"
                           d:DataContext="{x:Static DesignMainViewModel.DesignIntance}">
                         <Grid x:Name="PART_ViewHost" Background="{DynamicResource MainBackgourndBrush}">
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto" />
-                                <RowDefinition Height="*" />
-                                <RowDefinition Height="Auto" />
-                            </Grid.RowDefinitions>
 
-                            <FadeImage x:Name="PART_ImageBackground" Grid.RowSpan="3"
-                                       HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                            <!-- Full screen game background + darkening like the mockup (60% black). -->
+                            <FadeImage x:Name="PART_ImageBackground"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <Rectangle IsHitTestVisible="False">
+                                <Rectangle.Fill>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                        <GradientStop Color="#B3000000" Offset="0" />
+                                        <GradientStop Color="#73000000" Offset="0.6" />
+                                        <GradientStop Color="#59000000" Offset="1" />
+                                    </LinearGradientBrush>
+                                </Rectangle.Fill>
+                            </Rectangle>
+                            <Rectangle IsHitTestVisible="False" Height="320" VerticalAlignment="Bottom">
+                                <Rectangle.Fill>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Color="#00000000" Offset="0" />
+                                        <GradientStop Color="#99000000" Offset="1" />
+                                    </LinearGradientBrush>
+                                </Rectangle.Fill>
+                            </Rectangle>
 
-                            <Grid Grid.Row="0" Background="{DynamicResource TopBarBackgroundBrush}"
-                                  Height="110">
+                            <!-- ===== Header ===== -->
+                            <Grid VerticalAlignment="Top" Height="128" Margin="94,0,94,0">
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="100" />
+                                    <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="100" />
                                 </Grid.ColumnDefinitions>
 
-                                <FilterPresetSelector x:Name="PART_FilterPresetSelector" Grid.Column="1" Margin="0,0,50,0" />
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="Игры" Foreground="White"
+                                               FontFamily="{DynamicResource FontNotoSemiBold}" FontSize="35"
+                                               VerticalAlignment="Center" Margin="0,0,60,0" />
+                                    <FilterPresetSelector x:Name="PART_FilterPresetSelector" VerticalAlignment="Center" />
+                                </StackPanel>
 
-                                <ContentControl x:Name="PART_ElemBatteryStatus" Focusable="False" FontSize="42"
-                                            VerticalAlignment="Center" Margin="10,0,10,0"
-                                            Grid.Column="2">
-                                    <ContentControl.Style>
-                                        <Style TargetType="ContentControl">
-                                            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding PowerStatus.Charge}" Value="Critical">
-                                                    <Setter Property="Content" Value="{DynamicResource BatteryStatusCritical}" />
-                                                    <Setter Property="Foreground" Value="Red" />
-                                                </DataTrigger>
-                                                <DataTrigger Binding="{Binding PowerStatus.Charge}" Value="Low">
-                                                    <Setter Property="Content" Value="{DynamicResource BatteryStatusLow}" />
-                                                </DataTrigger>
-                                                <DataTrigger Binding="{Binding PowerStatus.Charge}" Value="Medium">
-                                                    <Setter Property="Content" Value="{DynamicResource BatteryStatusMedium}" />
-                                                </DataTrigger>
-                                                <DataTrigger Binding="{Binding PowerStatus.Charge}" Value="High">
-                                                    <Setter Property="Content" Value="{DynamicResource BatteryStatusHigh}" />
-                                                </DataTrigger>
-                                                <DataTrigger Binding="{Binding PowerStatus.IsCharging}" Value="True">
-                                                    <Setter Property="Content" Value="{DynamicResource BatteryStatusCharging}" />
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </ContentControl.Style>
-                                </ContentControl>
+                                <TextBlock Grid.Column="1" x:Name="PART_ElemExtraFilterActive"
+                                           FontSize="18" VerticalAlignment="Center" TextAlignment="Center"
+                                           Foreground="#FFDDE3F0" FontFamily="{DynamicResource FontNotoLight}"
+                                           Text="{DynamicResource LOCGameListExtraFiltered}"/>
 
-                                <TextBlock x:Name="PART_TextBatteryPercentage" Style="{DynamicResource TextBlockBaseStyle}"
-                                       VerticalAlignment="Center" Margin="0,0,20,0"
-                                       Grid.Column="3"/>
+                                <StackPanel Grid.Column="1" x:Name="PART_ElemSearchActive"
+                                            VerticalAlignment="Center" HorizontalAlignment="Center">
+                                    <TextBlock FontSize="16" TextAlignment="Center" Foreground="#FFDDE3F0"
+                                               FontFamily="{DynamicResource FontNotoLight}"
+                                               Text="{DynamicResource LOCGameListSearchResults}"/>
+                                    <TextBlock Foreground="White" TextAlignment="Center" FontSize="20"
+                                               FontFamily="{DynamicResource FontNotoSemiBold}"
+                                               Text="{Binding AppSettings.Fullscreen.FilterSettings.Name}"/>
+                                </StackPanel>
 
-                                <TextBlock x:Name="PART_TextClock" Style="{DynamicResource TextBlockBaseStyle}"
-                                       VerticalAlignment="Center" Margin="20,0,20,0"
-                                       Grid.Column="4"/>
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <StackPanel x:Name="PART_ElemProgressIndicator" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,18,0">
+                                        <TextBlock x:Name="PART_TextProgressTooltip" Margin="0,0,12,0" FontSize="18"
+                                                   VerticalAlignment="Center" Foreground="#FFDDE3F0"
+                                                   FontFamily="{DynamicResource FontNotoLight}"/>
+                                        <ContentControl Style="{DynamicResource ProgressIndicator}" Focusable="False"
+                                                        Height="30" Width="30" VerticalAlignment="Center" />
+                                    </StackPanel>
 
-                                <ButtonEx x:Name="PART_ButtonProgramUpdate" VerticalAlignment="Center"
-                                          Margin="10,0,10,0" Height="48" MinWidth="48"
-                                          Style="{DynamicResource ButtonTopMenu}"                                          
-                                          Grid.Column="5">
-                                    <ButtonEx.Content>
-                                        <TextBlock Text="&#xef08;" FontFamily="{StaticResource FontIcoFont}"                                                   
-                                                   HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2"
-                                                   Foreground="{DynamicResource GlyphLightBrush}" FontSize="30" />
-                                    </ButtonEx.Content>
-                                </ButtonEx>
-
-                                <ButtonEx x:Name="PART_ButtonNotifications" VerticalAlignment="Center"
-                                          Margin="10,0,10,0" Height="48" MinWidth="48"
-                                          Grid.Column="6">
-                                    <Button.Content>
+                                    <ButtonEx x:Name="PART_ButtonSearch" Style="{StaticResource PsHeaderIconButton}">
+                                        <TextBlock Text="&#xE721;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
+                                    </ButtonEx>
+                                    <ButtonEx x:Name="PART_ButtonFilter" Style="{StaticResource PsHeaderIconButton}">
+                                        <TextBlock Text="&#xE71C;" FontFamily="{StaticResource PsIconFont}" FontSize="28" Foreground="White" />
+                                    </ButtonEx>
+                                    <ButtonEx x:Name="PART_ButtonProgramUpdate" Style="{StaticResource PsHeaderIconButton}">
+                                        <TextBlock Text="&#xE896;" FontFamily="{StaticResource PsIconFont}" FontSize="28" Foreground="White" />
+                                    </ButtonEx>
+                                    <ButtonEx x:Name="PART_ButtonNotifications">
                                         <Grid>
-                                            <TextBlock Text="&#xeea3;" FontFamily="{StaticResource FontIcoFont}"
-                                                       HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2"
-                                                       Foreground="White" FontSize="30" />
-                                            <TextBlock Text="&#x25CF;" Foreground="{DynamicResource GlyphBrush}"
-                                                       HorizontalAlignment="Right" VerticalAlignment="Bottom"
-                                                       FontSize="24" Margin="0,0,5,0" />
+                                            <TextBlock Text="&#xEA8F;" FontFamily="{StaticResource PsIconFont}" FontSize="28" Foreground="White" />
+                                            <Ellipse Width="10" Height="10" Fill="#FF2D8CFF" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-2,-4,0" />
                                         </Grid>
-                                    </Button.Content>
-                                    <Button.Style>
-                                        <Style TargetType="Button" BasedOn="{StaticResource ButtonTopMenu}">
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Api Notifications.Count}" Value="0">
-                                                    <Setter Property="Visibility" Value="Collapsed"/>
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </Button.Style>
-                                </ButtonEx>
+                                        <ButtonEx.Style>
+                                            <Style TargetType="ButtonEx" BasedOn="{StaticResource PsHeaderIconButton}">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Api Notifications.Count}" Value="0">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ButtonEx.Style>
+                                    </ButtonEx>
+                                    <ButtonEx x:Name="PART_ButtonMainMenu" Style="{StaticResource PsHeaderIconButton}">
+                                        <TextBlock Text="&#xE713;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
+                                    </ButtonEx>
 
-                                <ButtonEx x:Name="PART_ButtonMainMenu" VerticalAlignment="Center"
-                                          Style="{DynamicResource ButtonTopMenu}"
-                                          Margin="10,0,10,0" Height="48" MinWidth="48"
-                                          Grid.Column="7">
-                                    <Button.Content>
-                                        <Image RenderOptions.BitmapScalingMode="Fant" Margin="2"
-                                           Source="{ThemeFile 'Images/applogo_clean.png'}" />
-                                    </Button.Content>
-                                </ButtonEx>
+                                    <ContentControl x:Name="PART_ElemBatteryStatus" Focusable="False" FontSize="30"
+                                                    VerticalAlignment="Center" Margin="40,0,6,0">
+                                        <ContentControl.Style>
+                                            <Style TargetType="ContentControl">
+                                                <Setter Property="Foreground" Value="White" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding PowerStatus.Charge}" Value="Critical">
+                                                        <Setter Property="Content" Value="{DynamicResource BatteryStatusCritical}" />
+                                                        <Setter Property="Foreground" Value="#FFFF5A5A" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding PowerStatus.Charge}" Value="Low">
+                                                        <Setter Property="Content" Value="{DynamicResource BatteryStatusLow}" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding PowerStatus.Charge}" Value="Medium">
+                                                        <Setter Property="Content" Value="{DynamicResource BatteryStatusMedium}" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding PowerStatus.Charge}" Value="High">
+                                                        <Setter Property="Content" Value="{DynamicResource BatteryStatusHigh}" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding PowerStatus.IsCharging}" Value="True">
+                                                        <Setter Property="Content" Value="{DynamicResource BatteryStatusCharging}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ContentControl.Style>
+                                    </ContentControl>
+                                    <TextBlock x:Name="PART_TextBatteryPercentage" VerticalAlignment="Center" Margin="0,0,10,0"
+                                               Foreground="White" FontSize="22" FontFamily="{DynamicResource FontNotoLight}"/>
+
+                                    <TextBlock x:Name="PART_TextClock" VerticalAlignment="Center" Margin="30,0,0,0"
+                                               Foreground="White" FontSize="35" FontFamily="{DynamicResource FontNotoLight}"/>
+                                </StackPanel>
                             </Grid>
 
-                            <DockPanel Grid.Row="1">
-                                <Filters x:Name="PART_ElemFilters"
-                                         DockPanel.Dock="Left" Focusable="False" />
+                            <!-- ===== Tile row ===== -->
+                            <ListBoxEx x:Name="PART_ListGameItems"
+                                       VerticalAlignment="Top" Height="184" Margin="0,124,0,0"
+                                       Background="Transparent" BorderThickness="0" ClipToBounds="False"
+                                       ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                       ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                                       KeyboardNavigation.DirectionalNavigation="Once">
+                                <ListBoxEx.Template>
+                                    <ControlTemplate TargetType="ListBox">
+                                        <ItemsPresenter />
+                                    </ControlTemplate>
+                                </ListBoxEx.Template>
+                            </ListBoxEx>
 
-                                <FiltersAdditional x:Name="PART_ElemFiltersAdditional"
-                                                   DockPanel.Dock="Left" Focusable="False" />
+                            <!-- Selected game name next to the big tile. -->
+                            <TextBlock Text="{Binding SelectedGame.DisplayName}"
+                                       Margin="352,244,0,0" VerticalAlignment="Top" HorizontalAlignment="Left"
+                                       MaxWidth="1200" TextTrimming="CharacterEllipsis"
+                                       Foreground="White" FontSize="30" FontFamily="{DynamicResource FontNotoLight}"
+                                       Visibility="{Binding SelectedGame, Converter={StaticResource NullToVisibilityConverter}}" />
 
-                                <ContentControl x:Name="PART_ContentFilterItems"
-                                            DockPanel.Dock="Left" Focusable="False" />
+                            <!-- ===== Hero ===== -->
+                            <Grid Margin="164,448,140,0" VerticalAlignment="Top"
+                                  Visibility="{Binding SelectedGame, Converter={StaticResource NullToVisibilityConverter}}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
 
-                                <ListBoxEx x:Name="PART_ListGameItems" Margin="25,0,25,0"
-                                           Background="Transparent" BorderThickness="0"
-                                           DockPanel.Dock="Right"
-                                           KeyboardNavigation.DirectionalNavigation="Once" />
-                            </DockPanel>
+                                <StackPanel Margin="16,0,0,0">
+                                    <!-- Source pill (Steam, Epic ...) -->
+                                    <Border BorderBrush="White" BorderThickness="2" CornerRadius="3" Padding="8,3,8,4"
+                                            HorizontalAlignment="Left"
+                                            Visibility="{Binding SelectedGame.Source, Converter={StaticResource NullToVisibilityConverter}}">
+                                        <TextBlock Text="{Binding SelectedGame.Source.Name}" Foreground="White"
+                                                   FontFamily="{DynamicResource FontNotoSemiBold}" FontSize="15" />
+                                    </Border>
 
-                            <TextBlock Grid.Row="1" FontSize="40"
+                                    <TextBlock Text="{Binding SelectedGame.DisplayName}" Margin="0,30,0,0"
+                                               Foreground="White" FontSize="52" FontFamily="{DynamicResource FontNotoLight}"
+                                               TextTrimming="CharacterEllipsis" />
+
+                                    <TextBlock Margin="0,12,0,0" Foreground="White" FontSize="28"
+                                               FontFamily="{DynamicResource FontNotoLight}" TextTrimming="CharacterEllipsis">
+                                        <Run Text="{DynamicResource LOCTimePlayed}" /><Run Text=": " /><Run Text="{Binding SelectedGame.Playtime, Mode=OneWay, Converter={StaticResource PlayTimeToStringConverter}}" />
+                                        <Run Text="  |  " /><Run Text="{DynamicResource LOCLastPlayed}" /><Run Text=": " /><Run Text="{Binding SelectedGame.LastActivity, Mode=OneWay, Converter={StaticResource DateTimeToLastPlayedConverter}}" />
+                                    </TextBlock>
+
+                                    <ButtonEx x:Name="PART_ButtonDetails" Style="{StaticResource PsHintButton}"
+                                              Content="{DynamicResource LOCGameDetails}"
+                                              HorizontalAlignment="Left" Margin="-16,28,0,0" />
+                                </StackPanel>
+
+                                <!-- Cover card on the right. -->
+                                <Border Grid.Column="1" Width="298" Height="296" VerticalAlignment="Top" CornerRadius="4">
+                                    <Border.Background>
+                                        <ImageBrush Stretch="UniformToFill"
+                                                    ImageSource="{Binding SelectedGame.CoverImageObjectCached}" />
+                                    </Border.Background>
+                                    <Border VerticalAlignment="Bottom" Height="90" CornerRadius="0,0,4,4">
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                <GradientStop Color="#00000000" Offset="0" />
+                                                <GradientStop Color="#CC000000" Offset="1" />
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                        <TextBlock Text="{Binding SelectedGame.Platforms[0].Name}" Margin="16,0,0,12"
+                                                   VerticalAlignment="Bottom" Foreground="White" FontSize="18"
+                                                   FontFamily="{DynamicResource FontNotoSemiBold}" />
+                                    </Border>
+                                </Border>
+                            </Grid>
+
+                            <!-- Play / Install + options -->
+                            <StackPanel Orientation="Horizontal" Margin="174,778,0,0"
+                                        VerticalAlignment="Top" HorizontalAlignment="Left">
+                                <ButtonEx x:Name="PART_ButtonPlay" Style="{StaticResource PsPlayButton}"
+                                          Content="{DynamicResource LOCPlayGame}" />
+                                <ButtonEx x:Name="PART_ButtonInstall" Style="{StaticResource PsPlayButton}"
+                                          Content="{DynamicResource LOCInstallGame}" />
+                                <ButtonEx x:Name="PART_ButtonGameOptions" Style="{StaticResource PsRoundButton}"
+                                          Margin="16,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="&#xE712;" FontFamily="{StaticResource PsIconFont}" FontSize="28" Foreground="White" />
+                                </ButtonEx>
+                            </StackPanel>
+
+                            <!-- ===== Bottom cards ===== -->
+                            <Grid Margin="180,0,180,28" VerticalAlignment="Bottom"
+                                  Visibility="{Binding SelectedGame, Converter={StaticResource NullToVisibilityConverter}}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="24" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="24" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <Border Style="{StaticResource PsCard}">
+                                    <DockPanel>
+                                        <TextBlock DockPanel.Dock="Top" Text="&#xE916;" FontFamily="{StaticResource PsIconFont}"
+                                                   FontSize="34" Foreground="White" />
+                                        <StackPanel VerticalAlignment="Bottom">
+                                            <TextBlock Style="{StaticResource PsCardTitle}" Text="{DynamicResource LOCTimePlayed}" />
+                                            <TextBlock Style="{StaticResource PsCardText}"
+                                                       Text="{Binding SelectedGame.Playtime, Converter={StaticResource PlayTimeToStringConverter}}" />
+                                        </StackPanel>
+                                    </DockPanel>
+                                </Border>
+
+                                <Border Grid.Column="2" Style="{StaticResource PsCard}">
+                                    <DockPanel>
+                                        <TextBlock DockPanel.Dock="Top" Text="&#xE787;" FontFamily="{StaticResource PsIconFont}"
+                                                   FontSize="34" Foreground="White" />
+                                        <StackPanel VerticalAlignment="Bottom">
+                                            <TextBlock Style="{StaticResource PsCardTitle}" Text="{DynamicResource LOCLastPlayed}" />
+                                            <TextBlock Style="{StaticResource PsCardText}"
+                                                       Text="{Binding SelectedGame.LastActivity, Converter={StaticResource DateTimeToLastPlayedConverter}}" />
+                                        </StackPanel>
+                                    </DockPanel>
+                                </Border>
+
+                                <Border Grid.Column="4" Style="{StaticResource PsCard}">
+                                    <DockPanel>
+                                        <TextBlock DockPanel.Dock="Top" Text="&#xE7FC;" FontFamily="{StaticResource PsIconFont}"
+                                                   FontSize="34" Foreground="White" />
+                                        <StackPanel VerticalAlignment="Bottom">
+                                            <TextBlock Style="{StaticResource PsCardTitle}" Text="{DynamicResource LOCCompletionStatus}" />
+                                            <TextBlock Style="{StaticResource PsCardText}">
+                                                <Run Text="{Binding SelectedGame.CompletionStatus.Name, Mode=OneWay}" /><Run Text="  |  " /><Run Text="{Binding SelectedGame.Platforms[0].Name, Mode=OneWay}" />
+                                            </TextBlock>
+                                        </StackPanel>
+                                    </DockPanel>
+                                </Border>
+                            </Grid>
+
+                            <!-- Nothing found -->
+                            <TextBlock FontSize="40" Foreground="White" FontFamily="{DynamicResource FontNotoLight}"
                                        Text="{DynamicResource LOCNoGamesFound}"
                                        TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center">
                                 <TextBlock.Style>
-                                    <Style TargetType="TextBlock" BasedOn="{StaticResource TextBlockBaseStyle}">
+                                    <Style TargetType="TextBlock">
                                         <Setter Property="Visibility" Value="Collapsed" />
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding Items.Count, ElementName=PART_ListGameItems}" Value="0">
@@ -151,79 +430,19 @@
                                 </TextBlock.Style>
                             </TextBlock>
 
-                            <Grid Grid.Row="2" Background="{DynamicResource TopBarBackgroundBrush}"
-                              Height="100">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="100" />
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="100" />
-                                </Grid.ColumnDefinitions>
-
-                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                                    <!--Install-->
-                                    <ButtonEx x:Name="PART_ButtonInstall"
-                                              Style="{DynamicResource ButtonBottomMenu}"
-                                              Content="{DynamicResource LOCInstallGame}" />
-                                    <!--Play-->
-                                    <ButtonEx x:Name="PART_ButtonPlay"
-                                              Style="{DynamicResource ButtonBottomMenu}"
-                                              Content="{DynamicResource LOCPlayGame}" />
-                                    <!--Details-->
-                                    <ButtonEx x:Name="PART_ButtonDetails"
-                                              Style="{DynamicResource ButtonBottomMenu}"
-                                              Content="{DynamicResource LOCGameDetails}" />
-                                    <!--Options-->
-                                    <ButtonEx x:Name="PART_ButtonGameOptions"
-                                              Style="{DynamicResource ButtonBottomMenu}"
-                                              Content="{DynamicResource LOCGameOptions}" />
-                                    <!--Search-->
-                                    <ButtonEx x:Name="PART_ButtonSearch"
-                                              Style="{DynamicResource ButtonBottomMenu}"
-                                              Content="{DynamicResource LOCSearchLabel}" />
-                                    <!--Filter-->
-                                    <ButtonEx x:Name="PART_ButtonFilter"
-                                              Style="{DynamicResource ButtonBottomMenu}"
-                                              Content="{DynamicResource LOCFilter}" />
-                                </StackPanel>
-
-                                <StackPanel Grid.Column="2" x:Name="PART_ElemSearchActive"
-                                            VerticalAlignment="Top" HorizontalAlignment="Stretch"
-                                            Margin="0,15,0,0">
-                                    <TextBlock  FontSize="18"                                                
-                                                TextAlignment="Center"
-                                                Style="{DynamicResource TextBlockBaseStyle}"
-                                                Text="{DynamicResource LOCGameListSearchResults}"/>
-                                    <TextBlock  Foreground="White"
-                                                TextAlignment="Center"
-                                                Style="{DynamicResource TextBlockBaseStyle}"
-                                                Text="{Binding AppSettings.Fullscreen.FilterSettings.Name}"/>
-                                </StackPanel>
-
-                                <TextBlock Grid.Column="2" x:Name="PART_ElemExtraFilterActive"
-                                       FontSize="20"
-                                       VerticalAlignment="Center" HorizontalAlignment="Stretch"
-                                       TextAlignment="Center"
-                                       Style="{DynamicResource TextBlockBaseStyle}"
-                                       Text="{DynamicResource LOCGameListExtraFiltered}"/>
-
-                                <StackPanel x:Name="PART_ElemProgressIndicator" Orientation="Horizontal"
-                                        Grid.Column="3" VerticalAlignment="Center">
-                                    <TextBlock x:Name="PART_TextProgressTooltip" 
-                                           Margin="0,0,15,0" FontSize="20" VerticalAlignment="Center"
-                                           Style="{DynamicResource TextBlockBaseStyle}"/>
-                                    <ContentControl Style="{DynamicResource ProgressIndicator}" Focusable="False"
-                                                Height="38" Width="38" VerticalAlignment="Center" />
-                                </StackPanel>
-                            </Grid>
+                            <!-- Filter panels slide in over the left side. -->
+                            <DockPanel HorizontalAlignment="Left">
+                                <Filters x:Name="PART_ElemFilters" DockPanel.Dock="Left" Focusable="False" />
+                                <FiltersAdditional x:Name="PART_ElemFiltersAdditional" DockPanel.Dock="Left" Focusable="False" />
+                                <ContentControl x:Name="PART_ContentFilterItems" DockPanel.Dock="Left" Focusable="False" />
+                            </DockPanel>
                         </Grid>
 
-                        <GameDetails x:Name="PART_ElemGameDetails" Grid.RowSpan="3"
+                        <GameDetails x:Name="PART_ElemGameDetails"
                                      HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
 
-                        <GameStatus x:Name="PART_ElemGameStatus" Grid.RowSpan="3"
-                                     HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                        <GameStatus x:Name="PART_ElemGameStatus"
+                                    HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
                     </Grid>
                 </ControlTemplate>
             </Setter.Value>

@@ -18,9 +18,13 @@
 
     <FontFamily x:Key="FontXboxOneController">/Fonts/XBOXONE.ttf#XBOXONE</FontFamily>
     <FontFamily x:Key="FontPlayStation4Controller">/Fonts/PlayStation4.ttf#PlayStation4</FontFamily>
-    <FontFamily x:Key="FontTitilliumWeb">/Fonts/TitilliumWeb-Regular.ttf#Titillium Web</FontFamily>
-    <FontFamily x:Key="FontTitilliumWebLight">/Fonts/TitilliumWeb-Light.ttf#Titillium Web</FontFamily>
-    <FontFamily x:Key="FontTitilliumWebBold">/Fonts/TitilliumWeb-Bold.ttf#Titillium Web</FontFamily>
+    <!-- PS5 UI: the whole app uses Noto Sans (keys kept for compatibility with existing styles). -->
+    <FontFamily x:Key="FontTitilliumWeb">/Fonts/NotoSans-Regular.ttf#Noto Sans, /Fonts/TitilliumWeb-Regular.ttf#Titillium Web</FontFamily>
+    <FontFamily x:Key="FontTitilliumWebLight">/Fonts/NotoSans-Light.ttf#Noto Sans Light, /Fonts/NotoSans-Light.ttf#Noto Sans</FontFamily>
+    <FontFamily x:Key="FontTitilliumWebBold">/Fonts/NotoSans-SemiBold.ttf#Noto Sans SemiBold, /Fonts/NotoSans-SemiBold.ttf#Noto Sans</FontFamily>
+    <FontFamily x:Key="FontNotoLight">/Fonts/NotoSans-Light.ttf#Noto Sans Light, /Fonts/NotoSans-Light.ttf#Noto Sans</FontFamily>
+    <FontFamily x:Key="FontNoto">/Fonts/NotoSans-Regular.ttf#Noto Sans</FontFamily>
+    <FontFamily x:Key="FontNotoSemiBold">/Fonts/NotoSans-SemiBold.ttf#Noto Sans SemiBold, /Fonts/NotoSans-SemiBold.ttf#Noto Sans</FontFamily>
     <FontFamily x:Key="FontIcoFont">/Fonts/icofont.ttf#icofont</FontFamily>
 
     <pcon:BidirectionalEnumAndNumberConverter x:Key="BidirectionalEnumAndNumberConverter" />

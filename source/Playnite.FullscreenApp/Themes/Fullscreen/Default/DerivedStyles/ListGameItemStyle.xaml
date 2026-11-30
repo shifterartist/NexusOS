@@ -1,63 +1,57 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-                    xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+                    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                     mc:Ignorable="d">
 
-    <Style x:Key="ListGameItemStyle" TargetType="ListBoxItem">        
+    <!-- PS5 home row item: 106px tile, selected one grows to 168px with a gradient outline. -->
+    <Style x:Key="ListGameItemStyle" TargetType="ListBoxItem">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
-        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Top" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ListBoxItem">
                     <ControlTemplate.Resources>
-                        <Storyboard x:Key="FocusedOn">
-                            <DoubleAnimation Storyboard.TargetName="ScaleTransform"
-                                             Storyboard.TargetProperty="ScaleX"
-                                             From="1" To="1.06" Duration="0:0:0.1"/>
-                            <DoubleAnimation Storyboard.TargetName="ScaleTransform"
-                                             Storyboard.TargetProperty="ScaleY"
-                                             From="1" To="1.06" Duration="0:0:0.1"/>
+                        <Storyboard x:Key="Grow">
+                            <DoubleAnimation Storyboard.TargetName="Tile" Storyboard.TargetProperty="Width" To="168" Duration="0:0:0.18">
+                                <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                            <DoubleAnimation Storyboard.TargetName="Tile" Storyboard.TargetProperty="Height" To="168" Duration="0:0:0.18">
+                                <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                            <DoubleAnimation Storyboard.TargetName="Outline" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.18" />
                         </Storyboard>
-                        <Storyboard x:Key="FocusedOff">
-                            <DoubleAnimation Storyboard.TargetName="ScaleTransform"
-                                             Storyboard.TargetProperty="ScaleX"
-                                             From="1.06" To="1" Duration="0:0:0.2"/>
-                            <DoubleAnimation Storyboard.TargetName="ScaleTransform"
-                                             Storyboard.TargetProperty="ScaleY"
-                                             From="1.06" To="1" Duration="0:0:0.2"/>
+                        <Storyboard x:Key="Shrink">
+                            <DoubleAnimation Storyboard.TargetName="Tile" Storyboard.TargetProperty="Width" To="106" Duration="0:0:0.18">
+                                <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                            <DoubleAnimation Storyboard.TargetName="Tile" Storyboard.TargetProperty="Height" To="106" Duration="0:0:0.18">
+                                <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                            <DoubleAnimation Storyboard.TargetName="Outline" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.12" />
                         </Storyboard>
                     </ControlTemplate.Resources>
-                    <Grid Margin="{Settings FullscreenItemSpacingMargin}"
-                          RenderTransformOrigin="0.5,0.5"
+                    <Grid x:Name="Tile" Width="106" Height="106" Margin="0"
                           d:DataContext="{x:Static DesignMainViewModel.DesignSelectedGameIntance}">
-                        <Grid.RenderTransform>
-                            <ScaleTransform x:Name="ScaleTransform" ScaleX="1" ScaleY="1" />
-                        </Grid.RenderTransform>
                         <ContentPresenter />
-                        <Border CornerRadius="3" BorderThickness="3" BorderBrush="{DynamicResource ControlBackgroundBrush}"
-                                Margin="-3"/>
-                        <Border x:Name="MainBorder" BorderThickness="5" BorderBrush="{DynamicResource SelectionBrush}"
-                                Margin="-5" Visibility="Collapsed" CornerRadius="3">
-                            <Border.Effect>
-                                <DropShadowEffect ShadowDepth="0" Opacity="1"
-                                                  Color="{DynamicResource GlyphColor}"                                                  
-                                                  RenderingBias="Quality" BlurRadius="20"/>
-                            </Border.Effect>
-                        </Border>
+                        <Border x:Name="Outline" Opacity="0" Margin="-4"
+                                CornerRadius="28" BorderThickness="2"
+                                BorderBrush="{DynamicResource TileStrokeBrush}" />
                     </Grid>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsFocused" Value="True">
-                            <Setter Property="Visibility" Value="Visible" TargetName="MainBorder" />
-                            <Setter Property="Canvas.ZIndex" Value="90" />
-                            <Trigger.ExitActions>
-                                <BeginStoryboard Storyboard="{StaticResource FocusedOff}" />
-                            </Trigger.ExitActions>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Panel.ZIndex" Value="90" />
                             <Trigger.EnterActions>
-                                <BeginStoryboard Storyboard="{StaticResource FocusedOn}" />
+                                <BeginStoryboard Storyboard="{StaticResource Grow}" />
                             </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard Storyboard="{StaticResource Shrink}" />
+                            </Trigger.ExitActions>
+                        </Trigger>
+                        <Trigger Property="IsFocused" Value="False">
+                            <Setter Property="BorderBrush" Value="#66FFFFFF" TargetName="Outline" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

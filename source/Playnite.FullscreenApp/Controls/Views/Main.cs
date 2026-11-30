@@ -103,6 +103,41 @@ namespace Playnite.FullscreenApp.Controls.Views
             this.mainModel.PropertyChanged += MainModel_PropertyChanged;
         }
 
+        private void EnsureGameSelected()
+        {
+            Dispatcher.BeginInvoke(new Action(() =>
+            {
+                if (ListGameItems == null || ListGameItems.Items.Count == 0 || ListGameItems.SelectedIndex >= 0)
+                {
+                    return;
+                }
+
+                ListGameItems.SelectedIndex = 0;
+                FocusSelectedTile();
+            }), System.Windows.Threading.DispatcherPriority.Background);
+        }
+
+        // Arrow keys only move through the row when the selected tile itself has keyboard focus.
+        private void FocusSelectedTile()
+        {
+            if (ListGameItems == null || ListGameItems.SelectedIndex < 0)
+            {
+                return;
+            }
+
+            var focused = Keyboard.FocusedElement as DependencyObject;
+            var focusIsElsewhere = focused != null && focused != ListGameItems &&
+                ItemsControl.ContainerFromElement(ListGameItems, focused) == null &&
+                !(focused is Window);
+            if (focusIsElsewhere)
+            {
+                return;
+            }
+
+            ListGameItems.UpdateLayout();
+            (ListGameItems.ItemContainerGenerator.ContainerFromIndex(ListGameItems.SelectedIndex) as UIElement)?.Focus();
+        }
+
         private void MainModel_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
             if (e.PropertyName == nameof(FullscreenAppViewModel.GameDetailsVisible))
@@ -369,13 +404,10 @@ namespace Playnite.FullscreenApp.Controls.Views
                     XNamespace pns = "http://schemas.microsoft.com/winfx/2006/xaml/presentation";
                     ListGameItems.ItemsPanel = Xaml.FromString<ItemsPanelTemplate>(new XDocument(
                         new XElement(pns + nameof(ItemsPanelTemplate),
-                            new XElement(pns + nameof(FullscreenTilePanel),
-                                new XAttribute(nameof(FullscreenTilePanel.Rows), "{Settings Fullscreen.Rows}"),
-                                new XAttribute(nameof(FullscreenTilePanel.Columns), "{Settings Fullscreen.Columns}"),
-                                new XAttribute(nameof(FullscreenTilePanel.UseHorizontalLayout), "{Settings Fullscreen.HorizontalLayout}"),
-                                new XAttribute(nameof(FullscreenTilePanel.ItemAspectRatio), "{Settings CoverAspectRatio}"),
-                                new XAttribute(nameof(FullscreenTilePanel.ItemSpacing), "{Settings FullscreenItemSpacing}"),
-                                new XAttribute(nameof(FullscreenTilePanel.SmoothScrollEnabled), "{Settings Fullscreen.SmoothScrolling}")))
+                            // PS5 style home row: selected tile pinned at a fixed slot, row slides around it.
+                            new XElement(pns + nameof(PsRowPanel),
+                                new XAttribute(nameof(PsRowPanel.AnchorX), "168"),
+                                new XAttribute(nameof(PsRowPanel.Gap), "8")))
                     ).ToString());
 
                     ListGameItems.ItemTemplate = Xaml.FromString<DataTemplate>(new XDocument(
@@ -404,6 +436,40 @@ namespace Playnite.FullscreenApp.Controls.Views
                         FocusBahaviors.FocusBindingProperty,
                         mainModel,
                         nameof(mainModel.GameListFocused));
+
+                    // PS5 style: there is always a selected game (first one by default).
+                    ((System.Collections.Specialized.INotifyCollectionChanged)ListGameItems.Items).CollectionChanged += (_, __) => EnsureGameSelected();
+                    ListGameItems.Loaded += (_, __) => EnsureGameSelected();
+                    // Left/Right move along the single row (the custom row panel has no built-in navigation).
+                    ListGameItems.PreviewKeyDown += (_, e) =>
+                    {
+                        if (e.Handled || (e.Key != Key.Left && e.Key != Key.Right))
+                        {
+                            return;
+                        }
+
+                        var count = ListGameItems.Items.Count;
+                        if (count == 0)
+                        {
+                            return;
+                        }
+
+                        var index = ListGameItems.SelectedIndex + (e.Key == Key.Right ? 1 : -1);
+                        if (index >= 0 && index < count)
+                        {
+                            ListGameItems.SelectedIndex = index;
+                            FocusSelectedTile();
+                        }
+
+                        e.Handled = true;
+                    };
+                    ListGameItems.GotKeyboardFocus += (_, e) =>
+                    {
+                        if (e.NewFocus == ListGameItems)
+                        {
+                            Dispatcher.BeginInvoke(new Action(FocusSelectedTile), System.Windows.Threading.DispatcherPriority.Input);
+                        }
+                    };
                 }
 
                 AssignButtonWithCommand(ref ButtonInstall, "PART_ButtonInstall", mainModel.ActivateSelectedCommand);
