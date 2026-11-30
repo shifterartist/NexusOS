@@ -5,31 +5,34 @@
                     mc:Ignorable="d">
 
     <!--
-        PS5 style home screen. Layout follows the Figma mockup (3840x2160) at half scale (1920x1080 design space).
-        Top: header (tabs, icons, clock) + one row of square tiles, the selected tile pinned at x=168.
-        Middle: game hero (source pill, big title, stats line, Play pill + "..." button, cover card on the right).
-        Bottom: three info cards.
+        Nexus OS home screen, laid out after PS5 (2020 UI) measurements at 1920x1080:
+        left margin 94, tabs at y~38 (35px), tile row top y=125 (106px tiles, 178px selected, gap 10, radius 12),
+        selected title right of the big tile (29px Light), big game logo over the key art, Play pill 60px high
+        with a ring + round "..." button, activity cards row at the bottom.
     -->
 
     <FontFamily x:Key="PsIconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+    <SolidColorBrush x:Key="PsSecondaryText" Color="#FFA2A6B2" />
 
     <Style x:Key="PsHeaderIconButton" TargetType="ButtonEx">
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="Foreground" Value="White" />
-        <Setter Property="Width" Value="52" />
-        <Setter Property="Height" Value="52" />
-        <Setter Property="Margin" Value="18,0,18,0" />
+        <Setter Property="Width" Value="56" />
+        <Setter Property="Height" Value="56" />
+        <Setter Property="Margin" Value="20,0,20,0" />
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ButtonEx">
                     <Grid>
-                        <Ellipse x:Name="Bg" Fill="#33FFFFFF" Opacity="0" />
+                        <Ellipse x:Name="Ring" Stroke="#E6FFFFFF" StrokeThickness="2.5" Opacity="0" Margin="-4" />
+                        <Ellipse x:Name="Bg" Fill="#26FFFFFF" Opacity="0" />
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsFocused" Value="True">
                             <Setter Property="Opacity" Value="1" TargetName="Bg" />
+                            <Setter Property="Opacity" Value="1" TargetName="Ring" />
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter Property="Opacity" Value="1" TargetName="Bg" />
@@ -40,28 +43,54 @@
         </Setter>
     </Style>
 
-    <!-- White pill "Play Game" button with an outer ring when focused. -->
+    <!-- White pill "Play" button; focused state adds a light ring with a gap. -->
     <Style x:Key="PsPlayButton" TargetType="ButtonEx">
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-        <Setter Property="Width" Value="346" />
-        <Setter Property="Height" Value="84" />
+        <Setter Property="Width" Value="284" />
+        <Setter Property="Height" Value="72" />
+        <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
+        <Setter Property="RenderTransform">
+            <Setter.Value>
+                <ScaleTransform ScaleX="1" ScaleY="1" />
+            </Setter.Value>
+        </Setter>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ButtonEx">
                     <Grid>
-                        <Border x:Name="Ring" CornerRadius="42" BorderThickness="2.5" BorderBrush="#66FFFFFF" Opacity="0" />
-                        <Border Margin="6" CornerRadius="36" Background="White">
-                            <TextBlock Text="{TemplateBinding Content}" Foreground="Black"
-                                       FontFamily="{DynamicResource FontNotoSemiBold}" FontSize="29"
+                        <Border x:Name="Ring" CornerRadius="36" BorderThickness="2.5" BorderBrush="#E6FFFFFF" Opacity="0" />
+                        <Border x:Name="Pill" Margin="6" CornerRadius="30" Background="White">
+                            <TextBlock Text="{TemplateBinding Content}" Foreground="#FF101010"
+                                       FontFamily="{DynamicResource FontNotoSemiBold}" FontSize="25"
                                        HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Border>
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsFocused" Value="True">
-                            <Setter Property="Opacity" Value="1" TargetName="Ring" />
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="Ring" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.15" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="Ring" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.12" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter Property="Opacity" Value="1" TargetName="Ring" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter Property="RenderTransform">
+                                <Setter.Value>
+                                    <ScaleTransform ScaleX="0.96" ScaleY="0.96" />
+                                </Setter.Value>
+                            </Setter>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -69,55 +98,26 @@
         </Setter>
     </Style>
 
-    <!-- Round "..." button. -->
+    <!-- Round "..." button, same height as the Play pill. -->
     <Style x:Key="PsRoundButton" TargetType="ButtonEx">
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-        <Setter Property="Width" Value="68" />
-        <Setter Property="Height" Value="68" />
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="ButtonEx">
-                    <Grid>
-                        <Ellipse x:Name="Bg" Fill="#1AFFFFFF" Stroke="#40FFFFFF" StrokeThickness="1" />
-                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    </Grid>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsFocused" Value="True">
-                            <Setter Property="Fill" Value="#40FFFFFF" TargetName="Bg" />
-                            <Setter Property="Stroke" Value="White" TargetName="Bg" />
-                        </Trigger>
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter Property="Fill" Value="#40FFFFFF" TargetName="Bg" />
-                        </Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
-
-    <!-- Outlined "hint" button (used for game details). -->
-    <Style x:Key="PsHintButton" TargetType="ButtonEx">
-        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Width" Value="72" />
         <Setter Property="Height" Value="72" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ButtonEx">
-                    <Border x:Name="Bd" CornerRadius="8" BorderThickness="1" BorderBrush="Transparent" Padding="16,0,20,0">
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <TextBlock Text="&#xE946;" FontFamily="{StaticResource PsIconFont}" FontSize="26"
-                                       Foreground="White" VerticalAlignment="Center" Margin="0,0,12,0" />
-                            <TextBlock Text="{TemplateBinding Content}" Foreground="White"
-                                       FontFamily="{DynamicResource FontNotoSemiBold}" FontSize="24"
-                                       VerticalAlignment="Center" />
-                        </StackPanel>
-                    </Border>
+                    <Grid>
+                        <Ellipse x:Name="Ring" Stroke="#E6FFFFFF" StrokeThickness="2.5" Opacity="0" />
+                        <Ellipse x:Name="Bg" Margin="6" Fill="#33FFFFFF" />
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsFocused" Value="True">
-                            <Setter Property="BorderBrush" Value="White" TargetName="Bd" />
-                            <Setter Property="Background" Value="#1AFFFFFF" TargetName="Bd" />
+                            <Setter Property="Opacity" Value="1" TargetName="Ring" />
+                            <Setter Property="Fill" Value="#4DFFFFFF" TargetName="Bg" />
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter Property="Background" Value="#1AFFFFFF" TargetName="Bd" />
+                            <Setter Property="Fill" Value="#4DFFFFFF" TargetName="Bg" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -166,26 +166,40 @@
         </Setter>
     </Style>
 
+    <!-- Activity card (bottom row). -->
     <Style x:Key="PsCard" TargetType="Border">
-        <Setter Property="Background" Value="{DynamicResource CardBrush}" />
-        <Setter Property="CornerRadius" Value="16" />
-        <Setter Property="Padding" Value="16,16,16,12" />
-        <Setter Property="Height" Value="152" />
+        <Setter Property="Background" Value="#B3161A22" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Padding" Value="22,20,22,18" />
+        <Setter Property="Height" Value="150" />
     </Style>
 
-    <Style x:Key="PsCardTitle" TargetType="TextBlock">
+    <Style x:Key="PsCardLabel" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{DynamicResource FontNotoLight}" />
+        <Setter Property="FontSize" Value="19" />
+        <Setter Property="Foreground" Value="{StaticResource PsSecondaryText}" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+
+    <Style x:Key="PsCardValue" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{DynamicResource FontNotoSemiBold}" />
-        <Setter Property="FontSize" Value="22" />
+        <Setter Property="FontSize" Value="25" />
         <Setter Property="Foreground" Value="White" />
         <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="Margin" Value="0,4,0,0" />
     </Style>
 
-    <Style x:Key="PsCardText" TargetType="TextBlock">
-        <Setter Property="FontFamily" Value="{DynamicResource FontNotoLight}" />
-        <Setter Property="FontSize" Value="20" />
-        <Setter Property="Foreground" Value="#FFDDE3F0" />
-        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
-        <Setter Property="Margin" Value="0,4,0,0" />
+    <Style x:Key="PsLogoText" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{DynamicResource FontNotoSemiBold}" />
+        <Setter Property="FontSize" Value="72" />
+        <Setter Property="LineHeight" Value="80" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="MaxWidth" Value="1000" />
+        <Setter Property="Effect">
+            <Setter.Value>
+                <DropShadowEffect BlurRadius="24" ShadowDepth="0" Opacity="0.55" Color="Black" />
+            </Setter.Value>
+        </Setter>
     </Style>
 
     <Style TargetType="{x:Type Main}">
@@ -198,29 +212,44 @@
                           d:DataContext="{x:Static DesignMainViewModel.DesignIntance}">
                         <Grid x:Name="PART_ViewHost" Background="{DynamicResource MainBackgourndBrush}">
 
-                            <!-- Full screen game background + darkening like the mockup (60% black). -->
-                            <FadeImage x:Name="PART_ImageBackground"
-                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <!-- Key art, full bleed, with a slow settle zoom on every change (see Main.cs). -->
+                            <Grid x:Name="NexusBackgroundHost" RenderTransformOrigin="0.5,0.5" ClipToBounds="True">
+                                <Grid.RenderTransform>
+                                    <ScaleTransform ScaleX="1" ScaleY="1" />
+                                </Grid.RenderTransform>
+                                <FadeImage x:Name="PART_ImageBackground"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Grid>
+                            <!-- Readability: left and bottom gradients only, like the console. -->
                             <Rectangle IsHitTestVisible="False">
                                 <Rectangle.Fill>
                                     <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                        <GradientStop Color="#B3000000" Offset="0" />
-                                        <GradientStop Color="#73000000" Offset="0.6" />
-                                        <GradientStop Color="#59000000" Offset="1" />
+                                        <GradientStop Color="#D9000000" Offset="0" />
+                                        <GradientStop Color="#8C000000" Offset="0.35" />
+                                        <GradientStop Color="#1A000000" Offset="0.7" />
+                                        <GradientStop Color="#00000000" Offset="1" />
                                     </LinearGradientBrush>
                                 </Rectangle.Fill>
                             </Rectangle>
-                            <Rectangle IsHitTestVisible="False" Height="320" VerticalAlignment="Bottom">
+                            <Rectangle IsHitTestVisible="False" Height="420" VerticalAlignment="Bottom">
                                 <Rectangle.Fill>
                                     <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                                         <GradientStop Color="#00000000" Offset="0" />
-                                        <GradientStop Color="#99000000" Offset="1" />
+                                        <GradientStop Color="#B3000000" Offset="1" />
+                                    </LinearGradientBrush>
+                                </Rectangle.Fill>
+                            </Rectangle>
+                            <Rectangle IsHitTestVisible="False" Height="320" VerticalAlignment="Top">
+                                <Rectangle.Fill>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Color="#8C000000" Offset="0" />
+                                        <GradientStop Color="#00000000" Offset="1" />
                                     </LinearGradientBrush>
                                 </Rectangle.Fill>
                             </Rectangle>
 
                             <!-- ===== Header ===== -->
-                            <Grid VerticalAlignment="Top" Height="128" Margin="94,0,94,0">
+                            <Grid VerticalAlignment="Top" Height="118" Margin="94,0,94,0">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition Width="*" />
@@ -230,18 +259,20 @@
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                     <TextBlock Text="Игры" Foreground="White"
                                                FontFamily="{DynamicResource FontNotoSemiBold}" FontSize="35"
-                                               VerticalAlignment="Center" Margin="0,0,60,0" />
-                                    <FilterPresetSelector x:Name="PART_FilterPresetSelector" VerticalAlignment="Center" />
+                                               VerticalAlignment="Center" />
+                                    <TextBlock Text="Медиа" Foreground="{StaticResource PsSecondaryText}"
+                                               FontFamily="{DynamicResource FontNotoLight}" FontSize="35"
+                                               VerticalAlignment="Center" Margin="68,0,0,0" />
                                 </StackPanel>
 
                                 <TextBlock Grid.Column="1" x:Name="PART_ElemExtraFilterActive"
                                            FontSize="18" VerticalAlignment="Center" TextAlignment="Center"
-                                           Foreground="#FFDDE3F0" FontFamily="{DynamicResource FontNotoLight}"
+                                           Foreground="{StaticResource PsSecondaryText}" FontFamily="{DynamicResource FontNotoLight}"
                                            Text="{DynamicResource LOCGameListExtraFiltered}"/>
 
                                 <StackPanel Grid.Column="1" x:Name="PART_ElemSearchActive"
                                             VerticalAlignment="Center" HorizontalAlignment="Center">
-                                    <TextBlock FontSize="16" TextAlignment="Center" Foreground="#FFDDE3F0"
+                                    <TextBlock FontSize="16" TextAlignment="Center" Foreground="{StaticResource PsSecondaryText}"
                                                FontFamily="{DynamicResource FontNotoLight}"
                                                Text="{DynamicResource LOCGameListSearchResults}"/>
                                     <TextBlock Foreground="White" TextAlignment="Center" FontSize="20"
@@ -250,31 +281,14 @@
                                 </StackPanel>
 
                                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                                    <StackPanel x:Name="PART_ElemProgressIndicator" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,18,0">
+                                    <StackPanel x:Name="PART_ElemProgressIndicator" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
                                         <TextBlock x:Name="PART_TextProgressTooltip" Margin="0,0,12,0" FontSize="18"
-                                                   VerticalAlignment="Center" Foreground="#FFDDE3F0"
+                                                   VerticalAlignment="Center" Foreground="{StaticResource PsSecondaryText}"
                                                    FontFamily="{DynamicResource FontNotoLight}"/>
                                         <ContentControl Style="{DynamicResource ProgressIndicator}" Focusable="False"
-                                                        Height="30" Width="30" VerticalAlignment="Center" />
+                                                        Height="28" Width="28" VerticalAlignment="Center" />
                                     </StackPanel>
 
-                                    <!-- Nexus OS game mode (HP performance / max fan) -->
-                                    <ButtonEx x:Name="PART_ButtonGameMode" Style="{StaticResource PsHeaderIconButton}">
-                                        <Grid>
-                                            <TextBlock Text="&#xE945;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
-                                            <Ellipse x:Name="PART_GameModeDot" Width="10" Height="10" Fill="#FF2D8CFF"
-                                                     HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-2,-6,0" Visibility="Collapsed" />
-                                        </Grid>
-                                    </ButtonEx>
-                                    <ButtonEx x:Name="PART_ButtonSearch" Style="{StaticResource PsHeaderIconButton}">
-                                        <TextBlock Text="&#xE721;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
-                                    </ButtonEx>
-                                    <ButtonEx x:Name="PART_ButtonFilter" Style="{StaticResource PsHeaderIconButton}">
-                                        <TextBlock Text="&#xE71C;" FontFamily="{StaticResource PsIconFont}" FontSize="28" Foreground="White" />
-                                    </ButtonEx>
-                                    <ButtonEx x:Name="PART_ButtonProgramUpdate" Style="{StaticResource PsHeaderIconButton}">
-                                        <TextBlock Text="&#xE896;" FontFamily="{StaticResource PsIconFont}" FontSize="28" Foreground="White" />
-                                    </ButtonEx>
                                     <ButtonEx x:Name="PART_ButtonNotifications">
                                         <Grid>
                                             <TextBlock Text="&#xEA8F;" FontFamily="{StaticResource PsIconFont}" FontSize="28" Foreground="White" />
@@ -290,12 +304,29 @@
                                             </Style>
                                         </ButtonEx.Style>
                                     </ButtonEx>
+                                    <ButtonEx x:Name="PART_ButtonProgramUpdate" Style="{StaticResource PsHeaderIconButton}">
+                                        <TextBlock Text="&#xE896;" FontFamily="{StaticResource PsIconFont}" FontSize="28" Foreground="White" />
+                                    </ButtonEx>
+                                    <ButtonEx x:Name="PART_ButtonSearch" Style="{StaticResource PsHeaderIconButton}">
+                                        <TextBlock Text="&#xE721;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
+                                    </ButtonEx>
+                                    <ButtonEx x:Name="PART_ButtonFilter" Style="{StaticResource PsHeaderIconButton}">
+                                        <TextBlock Text="&#xE71C;" FontFamily="{StaticResource PsIconFont}" FontSize="28" Foreground="White" />
+                                    </ButtonEx>
                                     <ButtonEx x:Name="PART_ButtonMainMenu" Style="{StaticResource PsHeaderIconButton}">
                                         <TextBlock Text="&#xE713;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
                                     </ButtonEx>
+                                    <!-- Nexus OS game mode (HP performance / max fan) -->
+                                    <ButtonEx x:Name="PART_ButtonGameMode" Style="{StaticResource PsHeaderIconButton}">
+                                        <Grid>
+                                            <TextBlock Text="&#xE945;" FontFamily="{StaticResource PsIconFont}" FontSize="28" Foreground="White" />
+                                            <Ellipse x:Name="PART_GameModeDot" Width="10" Height="10" Fill="#FF2ECC71"
+                                                     HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-6,-4" Visibility="Collapsed" />
+                                        </Grid>
+                                    </ButtonEx>
 
-                                    <ContentControl x:Name="PART_ElemBatteryStatus" Focusable="False" FontSize="30"
-                                                    VerticalAlignment="Center" Margin="40,0,6,0">
+                                    <ContentControl x:Name="PART_ElemBatteryStatus" Focusable="False" FontSize="28"
+                                                    VerticalAlignment="Center" Margin="36,0,6,0">
                                         <ContentControl.Style>
                                             <Style TargetType="ContentControl">
                                                 <Setter Property="Foreground" Value="White" />
@@ -320,17 +351,17 @@
                                             </Style>
                                         </ContentControl.Style>
                                     </ContentControl>
-                                    <TextBlock x:Name="PART_TextBatteryPercentage" VerticalAlignment="Center" Margin="0,0,10,0"
+                                    <TextBlock x:Name="PART_TextBatteryPercentage" VerticalAlignment="Center" Margin="0,0,6,0"
                                                Foreground="White" FontSize="22" FontFamily="{DynamicResource FontNotoLight}"/>
 
-                                    <TextBlock x:Name="PART_TextClock" VerticalAlignment="Center" Margin="30,0,0,0"
-                                               Foreground="White" FontSize="35" FontFamily="{DynamicResource FontNotoLight}"/>
+                                    <TextBlock x:Name="PART_TextClock" VerticalAlignment="Center" Margin="40,0,0,0"
+                                               Foreground="White" FontSize="33" FontFamily="{DynamicResource FontNotoLight}"/>
                                 </StackPanel>
                             </Grid>
 
                             <!-- ===== Tile row ===== -->
                             <ListBoxEx x:Name="PART_ListGameItems"
-                                       VerticalAlignment="Top" Height="184" Margin="0,124,0,0"
+                                       VerticalAlignment="Top" Height="186" Margin="0,125,0,0"
                                        Background="Transparent" BorderThickness="0" ClipToBounds="False"
                                        ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                                        ScrollViewer.VerticalScrollBarVisibility="Disabled"
@@ -343,125 +374,77 @@
                             </ListBoxEx>
 
                             <!-- Selected game name next to the big tile. -->
-                            <TextBlock Text="{Binding SelectedGame.DisplayName}"
-                                       Margin="352,244,0,0" VerticalAlignment="Top" HorizontalAlignment="Left"
-                                       MaxWidth="1200" TextTrimming="CharacterEllipsis"
-                                       Foreground="White" FontSize="30" FontFamily="{DynamicResource FontNotoLight}"
+                            <TextBlock x:Name="NexusSelectedTitle" Text="{Binding SelectedGame.DisplayName}"
+                                       Margin="362,240,0,0" VerticalAlignment="Top" HorizontalAlignment="Left"
+                                       MaxWidth="1100" TextTrimming="CharacterEllipsis"
+                                       Foreground="White" FontSize="29" FontFamily="{DynamicResource FontNotoLight}"
                                        Visibility="{Binding SelectedGame, Converter={StaticResource NullToVisibilityConverter}}" />
 
-                            <!-- ===== Hero ===== -->
-                            <Grid Margin="164,448,140,0" VerticalAlignment="Top"
+                            <!-- ===== Hero: logo + Play ===== -->
+                            <Grid Margin="172,0,0,0" VerticalAlignment="Top" HorizontalAlignment="Left"
                                   Visibility="{Binding SelectedGame, Converter={StaticResource NullToVisibilityConverter}}">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
-
-                                <StackPanel Margin="16,0,0,0">
-                                    <!-- Source pill (Steam, Epic ...) -->
-                                    <Border BorderBrush="White" BorderThickness="2" CornerRadius="3" Padding="8,3,8,4"
-                                            HorizontalAlignment="Left"
-                                            Visibility="{Binding SelectedGame.Source, Converter={StaticResource NullToVisibilityConverter}}">
-                                        <TextBlock Text="{Binding SelectedGame.Source.Name}" Foreground="White"
-                                                   FontFamily="{DynamicResource FontNotoSemiBold}" FontSize="15" />
-                                    </Border>
-
-                                    <TextBlock Text="{Binding SelectedGame.DisplayName}" Margin="0,30,0,0"
-                                               Foreground="White" FontSize="52" FontFamily="{DynamicResource FontNotoLight}"
-                                               TextTrimming="CharacterEllipsis" />
-
-                                    <TextBlock Margin="0,12,0,0" Foreground="White" FontSize="28"
-                                               FontFamily="{DynamicResource FontNotoLight}" TextTrimming="CharacterEllipsis">
-                                        <Run Text="{DynamicResource LOCTimePlayed}" /><Run Text=": " /><Run Text="{Binding SelectedGame.Playtime, Mode=OneWay, Converter={StaticResource PlayTimeToStringConverter}}" />
-                                        <Run Text="  |  " /><Run Text="{DynamicResource LOCLastPlayed}" /><Run Text=": " /><Run Text="{Binding SelectedGame.LastActivity, Mode=OneWay, Converter={StaticResource DateTimeToLastPlayedConverter}}" />
-                                    </TextBlock>
-
-                                    <ButtonEx x:Name="PART_ButtonDetails" Style="{StaticResource PsHintButton}"
-                                              Content="{DynamicResource LOCGameDetails}"
-                                              HorizontalAlignment="Left" Margin="-16,28,0,0" />
-                                </StackPanel>
-
-                                <!-- Cover card on the right. -->
-                                <Border Grid.Column="1" Width="298" Height="296" VerticalAlignment="Top" CornerRadius="4">
-                                    <Border.Background>
-                                        <ImageBrush Stretch="UniformToFill"
-                                                    ImageSource="{Binding SelectedGame.CoverImageObjectCached}" />
-                                    </Border.Background>
-                                    <Border VerticalAlignment="Bottom" Height="90" CornerRadius="0,0,4,4">
-                                        <Border.Background>
-                                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                <GradientStop Color="#00000000" Offset="0" />
-                                                <GradientStop Color="#CC000000" Offset="1" />
-                                            </LinearGradientBrush>
-                                        </Border.Background>
-                                        <TextBlock Text="{Binding SelectedGame.Platforms[0].Name}" Margin="16,0,0,12"
-                                                   VerticalAlignment="Bottom" Foreground="White" FontSize="18"
-                                                   FontFamily="{DynamicResource FontNotoSemiBold}" />
-                                    </Border>
-                                </Border>
+                                <GameLogo Game="{Binding SelectedGame}" TextStyle="{StaticResource PsLogoText}"
+                                          Margin="0,420,0,0" Height="250" MaxWidth="720" VerticalAlignment="Top" />
                             </Grid>
 
-                            <!-- Play / Install + options -->
-                            <StackPanel Orientation="Horizontal" Margin="174,778,0,0"
+                            <StackPanel Orientation="Horizontal" Margin="166,694,0,0"
                                         VerticalAlignment="Top" HorizontalAlignment="Left">
                                 <ButtonEx x:Name="PART_ButtonPlay" Style="{StaticResource PsPlayButton}"
                                           Content="{DynamicResource LOCPlayGame}" />
                                 <ButtonEx x:Name="PART_ButtonInstall" Style="{StaticResource PsPlayButton}"
                                           Content="{DynamicResource LOCInstallGame}" />
                                 <ButtonEx x:Name="PART_ButtonGameOptions" Style="{StaticResource PsRoundButton}"
-                                          Margin="16,0,0,0" VerticalAlignment="Center">
-                                    <TextBlock Text="&#xE712;" FontFamily="{StaticResource PsIconFont}" FontSize="28" Foreground="White" />
+                                          Margin="10,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="&#xE712;" FontFamily="{StaticResource PsIconFont}" FontSize="26" Foreground="White" />
+                                </ButtonEx>
+                                <ButtonEx x:Name="PART_ButtonDetails" Style="{StaticResource PsRoundButton}"
+                                          Margin="10,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="&#xE946;" FontFamily="{StaticResource PsIconFont}" FontSize="26" Foreground="White" />
                                 </ButtonEx>
                             </StackPanel>
 
-                            <!-- ===== Bottom cards ===== -->
-                            <Grid Margin="180,0,180,28" VerticalAlignment="Bottom"
-                                  Visibility="{Binding SelectedGame, Converter={StaticResource NullToVisibilityConverter}}">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="24" />
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="24" />
-                                    <ColumnDefinition Width="*" />
-                                </Grid.ColumnDefinitions>
-
-                                <Border Style="{StaticResource PsCard}">
-                                    <DockPanel>
-                                        <TextBlock DockPanel.Dock="Top" Text="&#xE916;" FontFamily="{StaticResource PsIconFont}"
-                                                   FontSize="34" Foreground="White" />
-                                        <StackPanel VerticalAlignment="Bottom">
-                                            <TextBlock Style="{StaticResource PsCardTitle}" Text="{DynamicResource LOCTimePlayed}" />
-                                            <TextBlock Style="{StaticResource PsCardText}"
-                                                       Text="{Binding SelectedGame.Playtime, Converter={StaticResource PlayTimeToStringConverter}}" />
-                                        </StackPanel>
-                                    </DockPanel>
-                                </Border>
-
-                                <Border Grid.Column="2" Style="{StaticResource PsCard}">
-                                    <DockPanel>
-                                        <TextBlock DockPanel.Dock="Top" Text="&#xE787;" FontFamily="{StaticResource PsIconFont}"
-                                                   FontSize="34" Foreground="White" />
-                                        <StackPanel VerticalAlignment="Bottom">
-                                            <TextBlock Style="{StaticResource PsCardTitle}" Text="{DynamicResource LOCLastPlayed}" />
-                                            <TextBlock Style="{StaticResource PsCardText}"
-                                                       Text="{Binding SelectedGame.LastActivity, Converter={StaticResource DateTimeToLastPlayedConverter}}" />
-                                        </StackPanel>
-                                    </DockPanel>
-                                </Border>
-
-                                <Border Grid.Column="4" Style="{StaticResource PsCard}">
-                                    <DockPanel>
-                                        <TextBlock DockPanel.Dock="Top" Text="&#xE7FC;" FontFamily="{StaticResource PsIconFont}"
-                                                   FontSize="34" Foreground="White" />
-                                        <StackPanel VerticalAlignment="Bottom">
-                                            <TextBlock Style="{StaticResource PsCardTitle}" Text="{DynamicResource LOCCompletionStatus}" />
-                                            <TextBlock Style="{StaticResource PsCardText}">
-                                                <Run Text="{Binding SelectedGame.CompletionStatus.Name, Mode=OneWay}" /><Run Text="  |  " /><Run Text="{Binding SelectedGame.Platforms[0].Name, Mode=OneWay}" />
-                                            </TextBlock>
-                                        </StackPanel>
-                                    </DockPanel>
-                                </Border>
-                            </Grid>
+                            <!-- ===== Activity cards ===== -->
+                            <StackPanel Margin="172,0,94,40" VerticalAlignment="Bottom"
+                                        Visibility="{Binding SelectedGame, Converter={StaticResource NullToVisibilityConverter}}">
+                                <TextBlock Text="Активность" Foreground="White" FontSize="22" Margin="2,0,0,14"
+                                           FontFamily="{DynamicResource FontNotoLight}" />
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Style="{StaticResource PsCard}" Width="380">
+                                        <DockPanel>
+                                            <TextBlock DockPanel.Dock="Top" Text="&#xE916;" FontFamily="{StaticResource PsIconFont}"
+                                                       FontSize="30" Foreground="White" />
+                                            <StackPanel VerticalAlignment="Bottom">
+                                                <TextBlock Style="{StaticResource PsCardLabel}" Text="{DynamicResource LOCTimePlayed}" />
+                                                <TextBlock Style="{StaticResource PsCardValue}"
+                                                           Text="{Binding SelectedGame.Playtime, Converter={StaticResource PlayTimeToStringConverter}}" />
+                                            </StackPanel>
+                                        </DockPanel>
+                                    </Border>
+                                    <Border Style="{StaticResource PsCard}" Width="380" Margin="16,0,0,0">
+                                        <DockPanel>
+                                            <TextBlock DockPanel.Dock="Top" Text="&#xE787;" FontFamily="{StaticResource PsIconFont}"
+                                                       FontSize="30" Foreground="White" />
+                                            <StackPanel VerticalAlignment="Bottom">
+                                                <TextBlock Style="{StaticResource PsCardLabel}" Text="{DynamicResource LOCLastPlayed}" />
+                                                <TextBlock Style="{StaticResource PsCardValue}"
+                                                           Text="{Binding SelectedGame.LastActivity, Converter={StaticResource DateTimeToLastPlayedConverter}}" />
+                                            </StackPanel>
+                                        </DockPanel>
+                                    </Border>
+                                    <Border Style="{StaticResource PsCard}" Width="380" Margin="16,0,0,0">
+                                        <DockPanel>
+                                            <TextBlock DockPanel.Dock="Top" Text="&#xE7FC;" FontFamily="{StaticResource PsIconFont}"
+                                                       FontSize="30" Foreground="White" />
+                                            <StackPanel VerticalAlignment="Bottom">
+                                                <TextBlock Style="{StaticResource PsCardLabel}" Text="{DynamicResource LOCSourceLabel}" />
+                                                <TextBlock Style="{StaticResource PsCardValue}">
+                                                    <Run Text="{Binding SelectedGame.Source.Name, Mode=OneWay}" /><Run Text="  ·  " Foreground="{StaticResource PsSecondaryText}" /><Run Text="{Binding SelectedGame.CompletionStatus.Name, Mode=OneWay}" Foreground="{StaticResource PsSecondaryText}" FontFamily="{DynamicResource FontNotoLight}" />
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </DockPanel>
+                                    </Border>
+                                </StackPanel>
+                            </StackPanel>
 
                             <!-- Nothing found -->
                             <TextBlock FontSize="40" Foreground="White" FontFamily="{DynamicResource FontNotoLight}"
@@ -479,28 +462,90 @@
                                 </TextBlock.Style>
                             </TextBlock>
 
-                            <!-- Game mode panel (opened from the header button). -->
+                            <!-- ===== Control Center (PS button / header button): cards + bottom icon row ===== -->
                             <Grid x:Name="PART_GameModePanel" Visibility="Collapsed">
-                                <Rectangle Fill="#80000000" x:Name="PART_GameModeShade" />
-                                <Border HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,112,150,0"
-                                        Width="520" Background="{DynamicResource CardBrush}" CornerRadius="16" Padding="28,24,28,28">
-                                    <Border.Effect>
-                                        <DropShadowEffect BlurRadius="40" ShadowDepth="0" Opacity="0.6" Color="Black" />
-                                    </Border.Effect>
+                                <Rectangle x:Name="PART_GameModeShade">
+                                    <Rectangle.Fill>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                            <GradientStop Color="#40000000" Offset="0" />
+                                            <GradientStop Color="#99000000" Offset="0.45" />
+                                            <GradientStop Color="#F2000000" Offset="1" />
+                                        </LinearGradientBrush>
+                                    </Rectangle.Fill>
+                                </Rectangle>
+
+                                <Grid x:Name="NexusControlCenterContent" VerticalAlignment="Bottom">
+                                    <Grid.RenderTransform>
+                                        <TranslateTransform Y="0" />
+                                    </Grid.RenderTransform>
                                     <StackPanel>
-                                        <TextBlock Text="Игровой режим" Foreground="White" FontSize="30"
-                                                   FontFamily="{DynamicResource FontNotoSemiBold}" />
-                                        <TextBlock Text="Режим HP «Производительность» и максимальная схема питания. Включай на зарядке."
-                                                   Foreground="#FFDDE3F0" FontSize="18" TextWrapping="Wrap" Margin="0,6,0,20"
-                                                   FontFamily="{DynamicResource FontNotoLight}" />
-                                        <ToggleButtonEx x:Name="PART_ToggleGameMode" Style="{StaticResource PsSwitchRow}"
-                                                        Content="Игровой режим" Tag="&#xE945;" />
-                                        <ToggleButtonEx x:Name="PART_ToggleMaxFan" Style="{StaticResource PsSwitchRow}"
-                                                        Content="Вентиляторы на максимум" Tag="&#xE9CA;" Margin="0,12,0,0" />
-                                        <TextBlock x:Name="PART_TextGameModeStatus" Foreground="#FF9097AD" FontSize="16" Margin="2,16,0,0"
-                                                   FontFamily="{DynamicResource FontNotoLight}" TextWrapping="Wrap" />
+                                        <!-- Cards -->
+                                        <StackPanel Orientation="Horizontal" Margin="94,0,94,36">
+                                            <Border Width="560" Background="#F21B1F27" CornerRadius="12" Padding="26,22,26,24">
+                                                <StackPanel>
+                                                    <TextBlock Text="Игровой режим" Foreground="White" FontSize="28"
+                                                               FontFamily="{DynamicResource FontNotoSemiBold}" />
+                                                    <TextBlock Text="Режим HP «Производительность» и максимальная схема питания. Лучше на зарядке."
+                                                               Foreground="{StaticResource PsSecondaryText}" FontSize="17" TextWrapping="Wrap" Margin="0,4,0,18"
+                                                               FontFamily="{DynamicResource FontNotoLight}" />
+                                                    <ToggleButtonEx x:Name="PART_ToggleGameMode" Style="{StaticResource PsSwitchRow}"
+                                                                    Content="Производительность" Tag="&#xE945;" />
+                                                    <ToggleButtonEx x:Name="PART_ToggleMaxFan" Style="{StaticResource PsSwitchRow}"
+                                                                    Content="Вентиляторы на максимум" Tag="&#xE9CA;" Margin="0,10,0,0" />
+                                                    <TextBlock x:Name="PART_TextGameModeStatus" Foreground="{StaticResource PsSecondaryText}" FontSize="16" Margin="2,14,0,0"
+                                                               FontFamily="{DynamicResource FontNotoLight}" TextWrapping="Wrap" />
+                                                </StackPanel>
+                                            </Border>
+                                            <Border Width="380" Margin="18,0,0,0" Background="#F21B1F27" CornerRadius="12" Padding="26,22,26,24"
+                                                    VerticalAlignment="Bottom">
+                                                <StackPanel>
+                                                    <TextBlock Text="Сейчас выбрано" Foreground="{StaticResource PsSecondaryText}" FontSize="17"
+                                                               FontFamily="{DynamicResource FontNotoLight}" />
+                                                    <TextBlock Text="{Binding SelectedGame.DisplayName}" Foreground="White" FontSize="26" Margin="0,6,0,0"
+                                                               FontFamily="{DynamicResource FontNotoSemiBold}" TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock Foreground="{StaticResource PsSecondaryText}" FontSize="18" Margin="0,8,0,0"
+                                                               FontFamily="{DynamicResource FontNotoLight}" TextTrimming="CharacterEllipsis">
+                                                        <Run Text="{DynamicResource LOCTimePlayed}" /><Run Text=": " /><Run Text="{Binding SelectedGame.Playtime, Mode=OneWay, Converter={StaticResource PlayTimeToStringConverter}}" />
+                                                    </TextBlock>
+                                                </StackPanel>
+                                            </Border>
+                                        </StackPanel>
+
+                                        <!-- Focused icon label + icon row -->
+                                        <TextBlock x:Name="NexusCcLabel" HorizontalAlignment="Center" Foreground="White" FontSize="22"
+                                                   FontFamily="{DynamicResource FontNoto}" Margin="0,0,0,10" Text=" " />
+                                        <StackPanel x:Name="NexusCcIcons" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,34">
+                                            <StackPanel.Resources>
+                                                <Style TargetType="ButtonEx" BasedOn="{StaticResource PsHeaderIconButton}">
+                                                    <Setter Property="Width" Value="64" />
+                                                    <Setter Property="Height" Value="64" />
+                                                    <Setter Property="Margin" Value="23,0,23,0" />
+                                                </Style>
+                                            </StackPanel.Resources>
+                                            <ButtonEx x:Name="NexusCcHome" Tag="Главная">
+                                                <TextBlock Text="&#xE80F;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
+                                            </ButtonEx>
+                                            <ButtonEx x:Name="NexusCcNotifications" Tag="Уведомления">
+                                                <TextBlock Text="&#xEA8F;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
+                                            </ButtonEx>
+                                            <ButtonEx x:Name="NexusCcGameMode" Tag="Игровой режим">
+                                                <TextBlock Text="&#xE945;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
+                                            </ButtonEx>
+                                            <ButtonEx x:Name="NexusCcFan" Tag="Вентиляторы">
+                                                <TextBlock Text="&#xE9CA;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
+                                            </ButtonEx>
+                                            <ButtonEx x:Name="NexusCcSearch" Tag="Поиск">
+                                                <TextBlock Text="&#xE721;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
+                                            </ButtonEx>
+                                            <ButtonEx x:Name="NexusCcSettings" Tag="Настройки">
+                                                <TextBlock Text="&#xE713;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
+                                            </ButtonEx>
+                                            <ButtonEx x:Name="NexusCcPower" Tag="Питание">
+                                                <TextBlock Text="&#xE7E8;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
+                                            </ButtonEx>
+                                        </StackPanel>
                                     </StackPanel>
-                                </Border>
+                                </Grid>
                             </Grid>
 
                             <!-- Filter panels slide in over the left side. -->

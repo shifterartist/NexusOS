@@ -19,17 +19,12 @@
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
 
-                            <Border Background="{DynamicResource CheckBoxCheckMarkBkBrush}"
-                                    VerticalAlignment="Center"
-                                    BorderThickness="2" BorderBrush="{DynamicResource ControlBackgroundBrush}"
-                                    Grid.Column="0" Margin="0,0,10,0" Width="24" Height="24">
-                                <Viewbox x:Name="CheckIcon" Visibility="Collapsed">
-                                    <TextBlock Text="b" FontFamily="Marlett" Foreground="White"
-                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                </Viewbox>
-                            </Border>
+                            <Grid x:Name="Switch" Width="58" Height="32" VerticalAlignment="Center" Margin="0,0,14,0" Grid.Column="0">
+                                <Border x:Name="Track" CornerRadius="16" Background="#40FFFFFF" />
+                                <Ellipse x:Name="Knob" Width="24" Height="24" Fill="White" HorizontalAlignment="Left" Margin="4,0,0,0" />
+                            </Grid>
                             <TextBlock Style="{DynamicResource TextBlockBaseStyle}"
-                                        FontFamily="{DynamicResource FontTitilliumWeb}"
+                                        FontFamily="{DynamicResource FontNoto}" FontSize="22"
                                         Foreground="{TemplateBinding Foreground}"
                                         HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                         VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
@@ -37,10 +32,7 @@
                                 <ContentPresenter RecognizesAccessKey="True" />
                             </TextBlock>
                         </Grid>
-                        <Border x:Name="BorderFocus" Margin="-3"
-                                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
-                                BorderBrush="{DynamicResource SelectionBrush}"
-                                BorderThickness="3" Visibility="Hidden" />
+                        <Border x:Name="BorderFocus" CornerRadius="12" Margin="-4" BorderBrush="#E6FFFFFF" BorderThickness="2.5" Visibility="Hidden" Grid.ColumnSpan="2" />
 
                     </Grid>
                     <ControlTemplate.Triggers>
@@ -48,7 +40,9 @@
                             <Setter Property="Opacity" Value="0.5" />
                         </Trigger>
                         <Trigger Property="IsChecked" Value="True">
-                            <Setter Property="Visibility" Value="Visible" TargetName="CheckIcon" />
+                            <Setter Property="Background" Value="#FF2D8CFF" TargetName="Track" />
+                            <Setter Property="HorizontalAlignment" Value="Right" TargetName="Knob" />
+                            <Setter Property="Margin" Value="0,0,4,0" TargetName="Knob" />
                         </Trigger>
                         <Trigger Property="IsFocused" Value="True">
                             <Setter Property="Background" Value="{DynamicResource ControlBackgroundDarkBrush}" />

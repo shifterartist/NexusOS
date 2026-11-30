@@ -15,13 +15,12 @@
                 <ControlTemplate TargetType="ListBoxItem">
                     <ControlTemplate.Resources>
                         <Storyboard x:Key="Grow">
-                            <DoubleAnimation Storyboard.TargetName="Tile" Storyboard.TargetProperty="Width" To="168" Duration="0:0:0.18">
+                            <DoubleAnimation Storyboard.TargetName="Tile" Storyboard.TargetProperty="Width" To="178" Duration="0:0:0.18">
                                 <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
                             </DoubleAnimation>
-                            <DoubleAnimation Storyboard.TargetName="Tile" Storyboard.TargetProperty="Height" To="168" Duration="0:0:0.18">
+                            <DoubleAnimation Storyboard.TargetName="Tile" Storyboard.TargetProperty="Height" To="178" Duration="0:0:0.18">
                                 <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
                             </DoubleAnimation>
-                            <DoubleAnimation Storyboard.TargetName="Outline" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.18" />
                         </Storyboard>
                         <Storyboard x:Key="Shrink">
                             <DoubleAnimation Storyboard.TargetName="Tile" Storyboard.TargetProperty="Width" To="106" Duration="0:0:0.18">
@@ -30,15 +29,15 @@
                             <DoubleAnimation Storyboard.TargetName="Tile" Storyboard.TargetProperty="Height" To="106" Duration="0:0:0.18">
                                 <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
                             </DoubleAnimation>
-                            <DoubleAnimation Storyboard.TargetName="Outline" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.12" />
                         </Storyboard>
                     </ControlTemplate.Resources>
                     <Grid x:Name="Tile" Width="106" Height="106" Margin="0"
                           d:DataContext="{x:Static DesignMainViewModel.DesignSelectedGameIntance}">
                         <ContentPresenter />
-                        <Border x:Name="Outline" Opacity="0" Margin="-4"
-                                CornerRadius="28" BorderThickness="2"
-                                BorderBrush="{DynamicResource TileStrokeBrush}" />
+                        <!-- PS5 focus ring: light outline with a 4px gap around the tile -->
+                        <Border x:Name="Outline" Opacity="0" Margin="-6.5"
+                                CornerRadius="26" BorderThickness="2.5"
+                                BorderBrush="#E6FFFFFF" />
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsSelected" Value="True">
@@ -50,9 +49,26 @@
                                 <BeginStoryboard Storyboard="{StaticResource Shrink}" />
                             </Trigger.ExitActions>
                         </Trigger>
-                        <Trigger Property="IsFocused" Value="False">
-                            <Setter Property="BorderBrush" Value="#66FFFFFF" TargetName="Outline" />
-                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsSelected" Value="True" />
+                                <Condition Property="IsKeyboardFocused" Value="True" />
+                            </MultiTrigger.Conditions>
+                            <MultiTrigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="Outline" Storyboard.TargetProperty="Opacity" To="1" BeginTime="0:0:0.08" Duration="0:0:0.15" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiTrigger.EnterActions>
+                            <MultiTrigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="Outline" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.1" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiTrigger.ExitActions>
+                        </MultiTrigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>

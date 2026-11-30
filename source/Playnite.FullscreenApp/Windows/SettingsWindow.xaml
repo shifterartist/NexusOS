@@ -77,8 +77,9 @@
                     <TextBlock Style="{StaticResource TextBlockBaseStyle}"
                                Text="{DynamicResource LOCSettingsRestartNotification}"
                                Visibility="{Binding IsSubMenuOpened, Converter={StaticResource BooleanToVisibilityConverter}}"
-                               HorizontalAlignment="Right"
-                               Margin="10,20,20,0"/>
+                               HorizontalAlignment="Stretch" TextWrapping="Wrap" MaxWidth="360"
+                               FontSize="18" Foreground="#FFA2A6B2"
+                               Margin="20,20,20,0"/>
 
                     <TextBlock Text="{Binding OptionDescription}"
                                Margin="20,50,20,10" TextWrapping="Wrap">

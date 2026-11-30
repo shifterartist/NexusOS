@@ -133,12 +133,58 @@ namespace Playnite.FullscreenApp.Controls.Views
 
             gameModePanel.PreviewKeyDown += (_, e) =>
             {
-                if (e.Key == Key.Escape || e.Key == Key.Back)
+                if (e.Key == Key.Escape || e.Key == Key.Back || e.Key == Key.F1)
                 {
                     CloseGameModePanel();
                     e.Handled = true;
                 }
             };
+
+            // Control Center: PS / Guide button on the gamepad or F1 on the keyboard toggles it.
+            var toggleCc = new RelayCommand(() =>
+            {
+                if (gameModePanel.Visibility == Visibility.Visible)
+                {
+                    CloseGameModePanel();
+                }
+                else
+                {
+                    OpenGameModePanel();
+                }
+            });
+            InputBindings.Add(new GameControllerInputBinding(toggleCc, ControllerInput.Guide));
+            InputBindings.Add(new KeyBinding(toggleCc, Key.F1, ModifierKeys.None));
+
+            var ccLabel = Template.FindName("NexusCcLabel", this) as TextBlock;
+            void WireCcButton(string name, Action action)
+            {
+                if (Template.FindName(name, this) is ButtonBase button)
+                {
+                    button.Click += (_, __) => action();
+                    button.GotKeyboardFocus += (_, __) =>
+                    {
+                        if (ccLabel != null)
+                        {
+                            ccLabel.Text = CcLabelFor(name, button.Tag as string);
+                        }
+                    };
+                    button.LostKeyboardFocus += (_, __) =>
+                    {
+                        if (ccLabel != null)
+                        {
+                            ccLabel.Text = " ";
+                        }
+                    };
+                }
+            }
+
+            WireCcButton("NexusCcHome", CloseGameModePanel);
+            WireCcButton("NexusCcNotifications", () => { CloseGameModePanel(); mainModel.OpenNotificationsMenuCommand.Execute(null); });
+            WireCcButton("NexusCcGameMode", async () => { await service.SetGameModeAsync(!service.IsGameMode); RefreshGameModeUi(); RefreshCcLabel(); });
+            WireCcButton("NexusCcFan", async () => { await service.SetMaxFanAsync(!service.IsMaxFan); RefreshGameModeUi(); RefreshCcLabel(); });
+            WireCcButton("NexusCcSearch", () => { CloseGameModePanel(); mainModel.OpenSearchCommand.Execute(null); });
+            WireCcButton("NexusCcSettings", () => { CloseGameModePanel(); mainModel.OpenMainMenuCommand.Execute(null); });
+            WireCcButton("NexusCcPower", () => { CloseGameModePanel(); mainModel.OpenMainMenuCommand.Execute(null); });
 
             if (toggleGameMode != null)
             {
@@ -194,17 +240,94 @@ namespace Playnite.FullscreenApp.Controls.Views
             }
         }
 
+        private static string CcLabelFor(string name, string baseLabel)
+        {
+            var service = GameMode.GameModeService.Instance;
+            switch (name)
+            {
+                case "NexusCcGameMode": return baseLabel + (service.IsGameMode ? ": вкл." : ": выкл.");
+                case "NexusCcFan": return baseLabel + (service.IsMaxFan ? ": максимум" : ": авто");
+                default: return baseLabel;
+            }
+        }
+
+        private void RefreshCcLabel()
+        {
+            if (Keyboard.FocusedElement is ButtonBase button && button.Name.StartsWith("NexusCc") &&
+                Template?.FindName("NexusCcLabel", this) is TextBlock label)
+            {
+                label.Text = CcLabelFor(button.Name, button.Tag as string);
+            }
+        }
+
+        private IInputElement focusBeforeCc;
+
+        // Slides up from the bottom (220 ms), like the PS5 Control Center.
         private void OpenGameModePanel()
         {
+            focusBeforeCc = Keyboard.FocusedElement;
             gameModePanel.Visibility = Visibility.Visible;
             RefreshGameModeUi();
-            Dispatcher.BeginInvoke(new Action(() => toggleGameMode?.Focus()), System.Windows.Threading.DispatcherPriority.Input);
+            var ease = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut };
+            gameModePanel.BeginAnimation(OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(200)));
+            if (Template?.FindName("NexusControlCenterContent", this) is FrameworkElement content)
+            {
+                var slide = new TranslateTransform(0, 40);
+                content.RenderTransform = slide;
+                slide.BeginAnimation(TranslateTransform.YProperty, new System.Windows.Media.Animation.DoubleAnimation(40, 0, TimeSpan.FromMilliseconds(220)) { EasingFunction = ease });
+            }
+
+            Dispatcher.BeginInvoke(new Action(() =>
+            {
+                (Template?.FindName("NexusCcGameMode", this) as UIElement)?.Focus();
+            }), System.Windows.Threading.DispatcherPriority.Input);
         }
 
         private void CloseGameModePanel()
         {
-            gameModePanel.Visibility = Visibility.Collapsed;
-            buttonGameMode?.Focus();
+            if (gameModePanel.Visibility != Visibility.Visible)
+            {
+                return;
+            }
+
+            var fade = new System.Windows.Media.Animation.DoubleAnimation(1, 0, TimeSpan.FromMilliseconds(150));
+            fade.Completed += (_, __) =>
+            {
+                gameModePanel.BeginAnimation(OpacityProperty, null);
+                gameModePanel.Visibility = Visibility.Collapsed;
+            };
+            gameModePanel.BeginAnimation(OpacityProperty, fade);
+            if (focusBeforeCc is UIElement previous && previous.IsVisible)
+            {
+                previous.Focus();
+            }
+            else if (ListGameItems != null && ListGameItems.SelectedIndex >= 0)
+            {
+                (ListGameItems.ItemContainerGenerator.ContainerFromIndex(ListGameItems.SelectedIndex) as UIElement)?.Focus();
+            }
+        }
+
+        // PS5 feel: key art settles from a slight zoom, the title next to the big tile fades in.
+        private void PlaySelectionTransition()
+        {
+            var ease = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut };
+            if (Template?.FindName("NexusBackgroundHost", this) is FrameworkElement bg && bg.RenderTransform is ScaleTransform scale)
+            {
+                if (scale.IsFrozen)
+                {
+                    scale = new ScaleTransform(1, 1);
+                    bg.RenderTransform = scale;
+                }
+
+                var zoom = new System.Windows.Media.Animation.DoubleAnimation(1.04, 1.0, TimeSpan.FromMilliseconds(700)) { EasingFunction = ease };
+                scale.BeginAnimation(ScaleTransform.ScaleXProperty, zoom);
+                scale.BeginAnimation(ScaleTransform.ScaleYProperty, zoom);
+            }
+
+            if (Template?.FindName("NexusSelectedTitle", this) is UIElement title)
+            {
+                title.BeginAnimation(OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(180)) { BeginTime = TimeSpan.FromMilliseconds(60) });
+            }
         }
 
         private void EnsureGameSelected()
@@ -510,8 +633,8 @@ namespace Playnite.FullscreenApp.Controls.Views
                         new XElement(pns + nameof(ItemsPanelTemplate),
                             // PS5 style home row: selected tile pinned at a fixed slot, row slides around it.
                             new XElement(pns + nameof(PsRowPanel),
-                                new XAttribute(nameof(PsRowPanel.AnchorX), "168"),
-                                new XAttribute(nameof(PsRowPanel.Gap), "8")))
+                                new XAttribute(nameof(PsRowPanel.AnchorX), "170"),
+                                new XAttribute(nameof(PsRowPanel.Gap), "10")))
                     ).ToString());
 
                     ListGameItems.ItemTemplate = Xaml.FromString<DataTemplate>(new XDocument(
@@ -544,6 +667,7 @@ namespace Playnite.FullscreenApp.Controls.Views
                     // PS5 style: there is always a selected game (first one by default).
                     ((System.Collections.Specialized.INotifyCollectionChanged)ListGameItems.Items).CollectionChanged += (_, __) => EnsureGameSelected();
                     ListGameItems.Loaded += (_, __) => EnsureGameSelected();
+                    ListGameItems.SelectionChanged += (_, __) => PlaySelectionTransition();
                     // Left/Right move along the single row (the custom row panel has no built-in navigation).
                     ListGameItems.PreviewKeyDown += (_, e) =>
                     {

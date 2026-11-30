@@ -13,7 +13,7 @@
                         <Grid.OpacityMask>
                             <VisualBrush Stretch="Fill">
                                 <VisualBrush.Visual>
-                                    <Border Width="106" Height="106" CornerRadius="15" Background="Black" />
+                                    <Border Width="106" Height="106" CornerRadius="12" Background="Black" />
                                 </VisualBrush.Visual>
                             </VisualBrush>
                         </Grid.OpacityMask>

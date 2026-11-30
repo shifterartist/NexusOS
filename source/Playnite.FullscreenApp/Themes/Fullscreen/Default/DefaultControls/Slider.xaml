@@ -19,8 +19,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Thumb">
-                    <Rectangle  Width="{TemplateBinding Width}" Height="Auto"
-                                Fill="{TemplateBinding Foreground}" />
+                    <Ellipse Width="22" Height="22" Fill="White" />
           
                 </ControlTemplate>
             </Setter.Value>
@@ -39,13 +38,13 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Slider">
                     <Grid Background="{TemplateBinding Background}">
-                        <Border Height="6" Background="{DynamicResource ControlBackgroundBrush}" />
-                        <Border Height="6" VerticalAlignment="Center" HorizontalAlignment="Left"
-                                Background="{DynamicResource GlyphBrush}" 
+                        <Border Height="6" CornerRadius="3" Background="#40FFFFFF" />
+                        <Border Height="6" CornerRadius="3" VerticalAlignment="Center" HorizontalAlignment="Left"
+                                Background="White" 
                                 Width="{Binding ActualWidth, ElementName=ButtonDecrease}" />
                         <Track Grid.Row="1" x:Name="PART_Track" Margin="0,3,0,3" >
                             <Track.Thumb>
-                                <Thumb Width="8" Foreground="{TemplateBinding Foreground}"
+                                <Thumb Width="22" Foreground="{TemplateBinding Foreground}"
                                        Style="{DynamicResource SliderThumb}"/>
                             </Track.Thumb>
                             <Track.DecreaseRepeatButton>
@@ -59,17 +58,16 @@
                                               Command="Slider.IncreaseLarge" />
                             </Track.IncreaseRepeatButton>
                         </Track>
-                        <Border x:Name="BorderFocus" Margin="-3" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
-                                BorderBrush="{DynamicResource SelectionBrush}"
-                                BorderThickness="3" Visibility="Hidden" />
+                        <Border x:Name="BorderFocus" Margin="-10,-4,-10,-4" CornerRadius="12"
+                                BorderBrush="#E6FFFFFF" BorderThickness="2.5" Visibility="Hidden" />
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsFocused" Value="True">
-                            <Setter Property="Foreground" Value="{DynamicResource GlyphBrush}" />
+                            
                             <Setter Property="Visibility" Value="Visible" TargetName="BorderFocus" />
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter Property="Foreground" Value="{DynamicResource GlyphBrush}" />
+                            
                             <Setter Property="Visibility" Value="Visible" TargetName="BorderFocus" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
