@@ -50,7 +50,7 @@ namespace Playnite.FullscreenApp.Controls
         private int version;
         private readonly DispatcherTimer settle = new DispatcherTimer(DispatcherPriority.Background)
         {
-            Interval = TimeSpan.FromMilliseconds(260)   // = фон (220) + ~40: логотип чуть после арта
+            Interval = TimeSpan.FromMilliseconds(300)   // = фон (220) + ~40: логотип чуть после арта
         };
 
         public GameLogo()

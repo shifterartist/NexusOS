@@ -360,6 +360,12 @@
                                        ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                                        ScrollViewer.VerticalScrollBarVisibility="Disabled"
                                        KeyboardNavigation.DirectionalNavigation="Once">
+                                <ListBoxEx.OpacityMask>
+                                    <LinearGradientBrush MappingMode="Absolute" StartPoint="104,0" EndPoint="164,0">
+                                        <GradientStop Color="#00000000" Offset="0" />
+                                        <GradientStop Color="#FF000000" Offset="1" />
+                                    </LinearGradientBrush>
+                                </ListBoxEx.OpacityMask>
                                 <ListBoxEx.Template>
                                     <ControlTemplate TargetType="ListBox">
                                         <ItemsPresenter />
@@ -371,7 +377,7 @@
                             <Border x:Name="NexusTileRing" IsHitTestVisible="False"
                                     HorizontalAlignment="Left" VerticalAlignment="Top"
                                     Margin="163.5,118.5,0,0" Width="191" Height="191"
-                                    CornerRadius="26" BorderThickness="2.5" BorderBrush="#E6FFFFFF"
+                                    CornerRadius="26" BorderThickness="2" BorderBrush="#B3FFFFFF"
                                     Opacity="0" RenderTransformOrigin="0.5,0.5">
                                 <Border.RenderTransform>
                                     <ScaleTransform ScaleX="0.96" ScaleY="0.96" />
@@ -434,10 +440,6 @@
                                 <ButtonEx x:Name="PART_ButtonGameOptions" Style="{StaticResource PsRoundButton}"
                                           Margin="10,0,0,0" VerticalAlignment="Center">
                                     <TextBlock Text="&#xE712;" FontFamily="{StaticResource PsIconFont}" FontSize="26" Foreground="White" />
-                                </ButtonEx>
-                                <ButtonEx x:Name="PART_ButtonDetails" Style="{StaticResource PsRoundButton}"
-                                          Margin="10,0,0,0" VerticalAlignment="Center">
-                                    <TextBlock Text="&#xE946;" FontFamily="{StaticResource PsIconFont}" FontSize="26" Foreground="White" />
                                 </ButtonEx>
                             </StackPanel>
 

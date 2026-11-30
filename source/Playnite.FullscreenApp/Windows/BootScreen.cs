@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Threading;
 using System.Windows;
@@ -221,10 +221,10 @@ namespace Playnite.FullscreenApp.Boot
             var bokeh = new Canvas { IsHitTestVisible = false };
             root.Children.Add(bokeh);
             var rnd = new Random(11);
-            for (int i = 0; i < 70; i++)
+            for (int i = 0; i < 160; i++)
             {
                 var depth = rnd.NextDouble();               // 0 = far, 1 = near
-                var size = 4 + depth * depth * 46;
+                var size = 2 + depth * depth * 22;
                 var warm = (byte)(170 + rnd.Next(70));
                 var dot = new Ellipse
                 {
@@ -316,7 +316,7 @@ namespace Playnite.FullscreenApp.Boot
 
             // Timeline: logo appears with the motif, then breathes slowly.
             var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
-            var logoIn = TimeSpan.FromSeconds(1.6);
+            var logoIn = TimeSpan.FromSeconds(0.4);
             logoHost.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromSeconds(1.2)) { BeginTime = logoIn, EasingFunction = ease });
             var breathe = new DoubleAnimationUsingKeyFrames { BeginTime = logoIn, RepeatBehavior = RepeatBehavior.Forever };
             breathe.KeyFrames.Add(new SplineDoubleKeyFrame(1.0, KeyTime.FromTimeSpan(TimeSpan.FromSeconds(1.4)), new KeySpline(0.2, 0, 0.2, 1)));
@@ -324,7 +324,7 @@ namespace Playnite.FullscreenApp.Boot
             breathe.KeyFrames.Add(new SplineDoubleKeyFrame(1.0, KeyTime.FromTimeSpan(TimeSpan.FromSeconds(3.9)), new KeySpline(0.4, 0, 0.6, 1)));
             logoScale.BeginAnimation(ScaleTransform.ScaleXProperty, breathe);
             logoScale.BeginAnimation(ScaleTransform.ScaleYProperty, breathe);
-            title.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromSeconds(1.0)) { BeginTime = TimeSpan.FromSeconds(2.4), EasingFunction = ease });
+            title.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromSeconds(1.0)) { BeginTime = TimeSpan.FromSeconds(1.3), EasingFunction = ease });
 
             w.Content = root;
             return w;

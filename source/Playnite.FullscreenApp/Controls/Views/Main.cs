@@ -178,13 +178,13 @@ namespace Playnite.FullscreenApp.Controls.Views
                 }
             }
 
-            WireCcButton("NexusCcHome", CloseGameModePanel);
-            WireCcButton("NexusCcNotifications", () => { CloseGameModePanel(); mainModel.OpenNotificationsMenuCommand.Execute(null); });
+            WireCcButton("NexusCcHome", () => CloseGameModePanel());
+            WireCcButton("NexusCcNotifications", () => { CloseGameModePanel(true); mainModel.OpenNotificationsMenuCommand.Execute(null); });
             WireCcButton("NexusCcGameMode", async () => { await service.SetGameModeAsync(!service.IsGameMode); RefreshGameModeUi(); RefreshCcLabel(); });
             WireCcButton("NexusCcFan", async () => { await service.SetMaxFanAsync(!service.IsMaxFan); RefreshGameModeUi(); RefreshCcLabel(); });
-            WireCcButton("NexusCcSearch", () => { CloseGameModePanel(); mainModel.OpenSearchCommand.Execute(null); });
-            WireCcButton("NexusCcSettings", () => { CloseGameModePanel(); mainModel.OpenMainMenuCommand.Execute(null); });
-            WireCcButton("NexusCcPower", () => { CloseGameModePanel(); mainModel.OpenMainMenuCommand.Execute(null); });
+            WireCcButton("NexusCcSearch", () => { CloseGameModePanel(true); mainModel.OpenSearchCommand.Execute(null); });
+            WireCcButton("NexusCcSettings", () => { CloseGameModePanel(true); mainModel.OpenMainMenuCommand.Execute(null); });
+            WireCcButton("NexusCcPower", () => { CloseGameModePanel(true); mainModel.OpenMainMenuCommand.Execute(null); });
 
             if (toggleGameMode != null)
             {
@@ -283,10 +283,17 @@ namespace Playnite.FullscreenApp.Controls.Views
             }), System.Windows.Threading.DispatcherPriority.Input);
         }
 
-        private void CloseGameModePanel()
+        private void CloseGameModePanel(bool instant = false)
         {
             if (gameModePanel.Visibility != Visibility.Visible)
             {
+                return;
+            }
+
+            if (instant)
+            {
+                gameModePanel.BeginAnimation(OpacityProperty, null);
+                gameModePanel.Visibility = Visibility.Collapsed;
                 return;
             }
 
@@ -452,7 +459,7 @@ namespace Playnite.FullscreenApp.Controls.Views
 
             if (mainModel.AppSettings.Fullscreen.EnableMainBackgroundImage)
             {
-                ImageBackground.SourceUpdateDelay = 220;
+                ImageBackground.SourceUpdateDelay = 180;
                 BindingTools.SetBinding(ImageBackground,
                     NexusBackdrop.SourceProperty,
                     mainModel,
@@ -507,7 +514,6 @@ namespace Playnite.FullscreenApp.Controls.Views
                 ViewHost = Template.FindName("PART_ViewHost", this) as FrameworkElement;
                 if (ViewHost != null)
                 {
-                    ViewHost.InputBindings.Add(new KeyBinding() { Command = mainModel.OpenMainMenuCommand, Key = Key.F1 });
                     ViewHost.InputBindings.Add(new KeyBinding() { Command = mainModel.SelectRandomGameCommand, Key = Key.F6 });
                     ViewHost.InputBindings.Add(new KeyBinding() { Command = mainModel.PrevFilterViewCommand, Key = Key.F2 });
                     ViewHost.InputBindings.Add(new KeyBinding() { Command = mainModel.NextFilterViewCommand, Key = Key.F3 });
@@ -681,13 +687,6 @@ namespace Playnite.FullscreenApp.Controls.Views
                     ListGameItems.SelectionChanged += (_, __) =>
                     {
                         PlaySelectionTransition();
-                        if (Template?.FindName("NexusActivity", this) is UIElement act)
-                        {
-                            act.BeginAnimation(OpacityProperty, NexusMotion.Anim(0, 100, NexusMotion.In));
-                        }
-
-                        heroSettle.Stop();
-                        heroSettle.Start();
                     };
                     // Left/Right move along the single row (the custom row panel has no built-in navigation).
                     ListGameItems.PreviewKeyDown += (_, e) =>
