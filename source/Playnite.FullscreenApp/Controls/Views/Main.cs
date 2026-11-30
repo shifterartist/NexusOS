@@ -347,6 +347,65 @@ namespace Playnite.FullscreenApp.Controls.Views
             }
         }
 
+        // PS5 "trophies" card from Steam achievements of the signed-in account.
+        private string achGame;
+
+        private async void UpdateAchievements()
+        {
+            var title = Template?.FindName("NexusAchTitle", this) as TextBlock;
+            var count = Template?.FindName("NexusAchCount", this) as TextBlock;
+            var percent = Template?.FindName("NexusAchPercent", this) as TextBlock;
+            var bar = Template?.FindName("NexusAchBar", this) as FrameworkElement;
+            var icons = Template?.FindName("NexusAchIcons", this) as Panel;
+            if (count == null || bar == null)
+            {
+                return;
+            }
+
+            var game = mainModel.SelectedGame;
+            var key = game?.Id.ToString();
+            achGame = key;
+            icons?.Children.Clear();
+            percent.Text = string.Empty;
+            bar.Width = 0;
+            if (game == null || game.PluginId != Guid.Parse("CB91DFC9-B977-43BF-8E70-55F46E410FAB") || string.IsNullOrEmpty(game.GameId))
+            {
+                title.Text = "Достижения";
+                count.Text = "нет данных";
+                return;
+            }
+
+            title.Text = "Достижения";
+            count.Text = "…";
+            var info = await SteamAchievements.GetAsync(game.GameId);
+            if (achGame != key)
+            {
+                return;
+            }
+
+            if (!info.Available)
+            {
+                count.Text = "нет достижений";
+                return;
+            }
+
+            count.Text = info.Unlocked + " из " + info.Total;
+            percent.Text = info.Percent + "%";
+            bar.Width = 332.0 * info.Unlocked / info.Total;
+            foreach (var url in info.LatestIcons)
+            {
+                var img = new Image { Width = 34, Height = 34, Margin = new Thickness(0, 0, 8, 0), Clip = new RectangleGeometry(new Rect(0, 0, 34, 34), 7, 7) };
+                var bmp = new System.Windows.Media.Imaging.BitmapImage();
+                bmp.BeginInit();
+                bmp.UriSource = new Uri(url);
+                bmp.DecodePixelWidth = 68;
+                bmp.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;
+                bmp.EndInit();
+                img.Source = bmp;
+                icons?.Children.Add(img);
+            }
+        }
+
         private void EnsureGameSelected()
         {
             Dispatcher.BeginInvoke(new Action(() =>
@@ -687,6 +746,7 @@ namespace Playnite.FullscreenApp.Controls.Views
                     ListGameItems.SelectionChanged += (_, __) =>
                     {
                         PlaySelectionTransition();
+                        UpdateAchievements();
                     };
                     // Left/Right move along the single row (the custom row panel has no built-in navigation).
                     ListGameItems.PreviewKeyDown += (_, e) =>

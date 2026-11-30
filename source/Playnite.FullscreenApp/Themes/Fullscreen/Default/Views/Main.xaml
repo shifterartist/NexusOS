@@ -214,6 +214,7 @@
 
                             <!-- Key art: debounced, decoded off the UI thread, new layer fades in over the old one and settles. -->
                             <NexusBackdrop x:Name="PART_ImageBackground" />
+                            <Rectangle Fill="#38000000" IsHitTestVisible="False" />
                             <!-- Readability: left and bottom gradients only, like the console. -->
                             <Rectangle IsHitTestVisible="False">
                                 <Rectangle.Fill>
@@ -473,13 +474,19 @@
                                     </Border>
                                     <Border Style="{StaticResource PsCard}" Width="380" Margin="16,0,0,0">
                                         <DockPanel>
-                                            <TextBlock DockPanel.Dock="Top" Text="&#xE7FC;" FontFamily="{StaticResource PsIconFont}"
-                                                       FontSize="30" Foreground="White" />
+                                            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Height="34">
+                                                <TextBlock Text="&#xE735;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="#FFE9C46A" VerticalAlignment="Center" />
+                                                <StackPanel x:Name="NexusAchIcons" Orientation="Horizontal" Margin="14,0,0,0" VerticalAlignment="Center" />
+                                            </StackPanel>
                                             <StackPanel VerticalAlignment="Bottom">
-                                                <TextBlock Style="{StaticResource PsCardLabel}" Text="{DynamicResource LOCSourceLabel}" />
-                                                <TextBlock Style="{StaticResource PsCardValue}">
-                                                    <Run Text="{Binding SelectedGame.Source.Name, Mode=OneWay}" /><Run Text="  ·  " Foreground="{StaticResource PsSecondaryText}" /><Run Text="{Binding SelectedGame.CompletionStatus.Name, Mode=OneWay}" Foreground="{StaticResource PsSecondaryText}" FontFamily="{DynamicResource FontNotoLight}" />
-                                                </TextBlock>
+                                                <DockPanel>
+                                                    <TextBlock x:Name="NexusAchPercent" DockPanel.Dock="Right" Style="{StaticResource PsCardValue}" Margin="0" Text="" />
+                                                    <TextBlock x:Name="NexusAchTitle" Style="{StaticResource PsCardLabel}" Text="Достижения" VerticalAlignment="Bottom" />
+                                                </DockPanel>
+                                                <TextBlock x:Name="NexusAchCount" Style="{StaticResource PsCardValue}" Text="—" />
+                                                <Border Height="4" CornerRadius="2" Background="#33FFFFFF" Margin="0,8,0,0">
+                                                    <Border x:Name="NexusAchBar" Height="4" CornerRadius="2" Background="White" HorizontalAlignment="Left" Width="0" />
+                                                </Border>
                                             </StackPanel>
                                         </DockPanel>
                                     </Border>
