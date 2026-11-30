@@ -41,7 +41,7 @@ Suosittelemme, että raportoit virheestä laajennuksen kehittäjälle. Jos ongel
     <sys:String x:Key="LOCCrashSaveLog">Tallenna lokitiedosto</sys:String>
     <sys:String x:Key="LOCCrashSendDiag">Lähetä diagnostiikkatiedot</sys:String>
     <sys:String x:Key="LOCCrashReportIssue">Ilmoita ohjelman kaatumisesta</sys:String>
-    <sys:String x:Key="LOCCrashRestartPlaynite">Uudelleenkäynnistä Playnite</sys:String>
+    <sys:String x:Key="LOCCrashRestartPlaynite">Uudelleenkäynnistä Nexus OS</sys:String>
     <sys:String x:Key="LOCCrashRestartSafe">Käynnistä uudelleen vikasietotilassa</sys:String>
     <sys:String x:Key="LOCCrashRestartSafeTooltip">Poistetaan kaikki kolmannen osapuolen laajennukset käytöstä ja käytetään oletusteemaa.</sys:String>
     <sys:String x:Key="LOCCrashClosePlaynite">Poistu Playnitesta</sys:String>
@@ -163,7 +163,7 @@ Jos valitset &quot;lisää ohituslistalle&quot; -valinnan näitä pelejä ei tuo
     <sys:String x:Key="LOCSpecialThanks">Erikois kiitos</sys:String>
     <sys:String x:Key="LOCLicenseLabel">Lisenssi</sys:String>
     <sys:String x:Key="LOCContributorsLabel">Avustajat</sys:String>
-    <sys:String x:Key="LOCClosingPlaynite">Playnite suljetaan…</sys:String>
+    <sys:String x:Key="LOCClosingPlaynite">Nexus OS suljetaan…</sys:String>
     <sys:String x:Key="LOCToday">Tänään</sys:String>
     <sys:String x:Key="LOCYesterday">Eilen</sys:String>
     <sys:String x:Key="LOCMonday">Maanantai</sys:String>
@@ -306,8 +306,8 @@ Jos valitset &quot;lisää ohituslistalle&quot; -valinnan näitä pelejä ei tuo
     <sys:String x:Key="LOCSettingsInvalidDBLocation">Virheellinen tietokannan sijainti, oikea polku vaaditaan.</sys:String>
     <sys:String x:Key="LOCSettingsInvalidAccountName">Tunnuksen nimi ei voi olla tyhjä.</sys:String>
     <sys:String x:Key="LOCSettingsDownloadMetadataOnImport">Lataa metadata pelien tuonnin jälkeen</sys:String>
-    <sys:String x:Key="LOCSettingsStartMinimized">Käynnistä Playnite pienennettynä</sys:String>
-    <sys:String x:Key="LOCSettingsStartOnBoot">Käynnistä Playnite kun tietokone käynnistyy</sys:String>
+    <sys:String x:Key="LOCSettingsStartMinimized">Käynnistä Nexus OS pienennettynä</sys:String>
+    <sys:String x:Key="LOCSettingsStartOnBoot">Käynnistä Nexus OS kun tietokone käynnistyy</sys:String>
     <sys:String x:Key="LOCSettingsStartOnBootClosedToTray">Aloita ilmoitusalueelle suljettuna</sys:String>
     <sys:String x:Key="LOCSettingsStartOnBootRegistrationError">Playniten asettaminen koneen käynnistykseen epäonnistui.</sys:String>
     <sys:String x:Key="LOCSettingsStartInFullscreen">Käynnistä kokoruututilassa</sys:String>
@@ -339,27 +339,27 @@ Jos valitset &quot;lisää ohituslistalle&quot; -valinnan näitä pelejä ei tuo
     <sys:String x:Key="LOCSettingsClearWebCache">Tyhjennä välimuisti</sys:String>
     <sys:String x:Key="LOCSettingsClearWebCacheTooltip">Saattaa ratkaista ongelmia tunnusten linkittämisessä.</sys:String>
     <sys:String x:Key="LOCSettingsShowTray">Näytä järjestelmäkuvake</sys:String>
-    <sys:String x:Key="LOCSettingsMinimizeToTray">Pienennä Playnite ilmoitusalueelle</sys:String>
-    <sys:String x:Key="LOCSettingsCloseToTray">Pienennä Playnite ilmoitusalueelle kun sovellusikkuna on suljettu</sys:String>
+    <sys:String x:Key="LOCSettingsMinimizeToTray">Pienennä Nexus OS ilmoitusalueelle</sys:String>
+    <sys:String x:Key="LOCSettingsCloseToTray">Pienennä Nexus OS ilmoitusalueelle kun sovellusikkuna on suljettu</sys:String>
     <sys:String x:Key="LOCSettingsAfterGameStart">Kun peli käynnistyy:</sys:String>
     <sys:String x:Key="LOCSettingsAfterGameClose">Kun peli sulkeutuu:</sys:String>
     <sys:String x:Key="LOCSettingsPlaytimeUseDaysFormatLabel"></sys:String>
     <sys:String x:Key="LOCSettingsDatesFormatsLabel">Päivämäärän esitystapa</sys:String>
     <sys:String x:Key="LOCSettingsClearCacheWarn">Tämä kirjaa sinut ulos kaikista linkitetyistä palveluista. Sovellus pitää käynnistää uudelleen, haluatko jatkaa?</sys:String>
     <sys:String x:Key="LOCSettingsClearCacheTitle">Tyhjennä välimuisti?</sys:String>
-    <sys:String x:Key="LOCSettingsSkinChangeRestart">Playnite pitää käynnistää uudelleen teeman käyttöönottamiseksi</sys:String>
+    <sys:String x:Key="LOCSettingsSkinChangeRestart">Nexus OS pitää käynnistää uudelleen teeman käyttöönottamiseksi</sys:String>
     <sys:String x:Key="LOCSettingsGetThemes">Hanki lisää teemoja</sys:String>
     <sys:String x:Key="LOCSettingsCreateThemes">Luo uusi teema</sys:String>
     <sys:String x:Key="LOCSettingsGetExtensions">Hanki lisää laajennuksia</sys:String>
     <sys:String x:Key="LOCSettingsCreateExtensions">Luo uusi laajennus</sys:String>
-    <sys:String x:Key="LOCSettingsCreateLocalization">Auta meitä kääntämään Playnite muille kielille</sys:String>
-    <sys:String x:Key="LOCSettingsRestartAskMessage" xml:space="preserve">Playnite pitää käynnistää uudelleen, jotta uudet asetukset tulevat voimaan. Käynnistä uudelleen nyt?
+    <sys:String x:Key="LOCSettingsCreateLocalization">Auta meitä kääntämään Nexus OS muille kielille</sys:String>
+    <sys:String x:Key="LOCSettingsRestartAskMessage" xml:space="preserve">Nexus OS pitää käynnistää uudelleen, jotta uudet asetukset tulevat voimaan. Käynnistä uudelleen nyt?
 
 Uudelleenkäynnistys peruuttaa kaikki käynnissä olevat aktiiviset tehtävät (lataukset).</sys:String>
-    <sys:String x:Key="LOCSettingsRestartTitle">Käynnistä Playnite uudelleen?</sys:String>
-    <sys:String x:Key="LOCSettingsDBPathNotification" xml:space="preserve">Playnite ei voi siirtää kirjaston tiedostoja automaattisesti. Sinun pitää itse siirtää tai kopioida tiedostot ennen sijainnin vaihtamista. Jos kohdehakemistossa ei ole kirjastoa, sinne luodaan uusi kirjasto.
+    <sys:String x:Key="LOCSettingsRestartTitle">Käynnistä Nexus OS uudelleen?</sys:String>
+    <sys:String x:Key="LOCSettingsDBPathNotification" xml:space="preserve">Nexus OS ei voi siirtää kirjaston tiedostoja automaattisesti. Sinun pitää itse siirtää tai kopioida tiedostot ennen sijainnin vaihtamista. Jos kohdehakemistossa ei ole kirjastoa, sinne luodaan uusi kirjasto.
 
-Tietokannan uusi sijainti ei tule käyttöön ennen kuin Playnite on käynnistetty uudelleen. </sys:String>
+Tietokannan uusi sijainti ei tule käyttöön ennen kuin Nexus OS on käynnistetty uudelleen. </sys:String>
     <sys:String x:Key="LOCSettingsClosePlaytimeNotif">Peliaikaa ei kirjata jos &quot;Sulje&quot;-toiminto on asetettu.</sys:String>
     <sys:String x:Key="LOCSettingsFullscreenRows">Rivien määrä</sys:String>
     <sys:String x:Key="LOCSettingsFullscreenColumns">Sarakkeiden määrä</sys:String>
@@ -401,7 +401,7 @@ Tietokannan uusi sijainti ei tule käyttöön ennen kuin Playnite on käynnistet
     <sys:String x:Key="LOCSettingsTextRenderingMode">Tekstin esitystila</sys:String>
     <sys:String x:Key="LOCSettingsTextRenderingNotice">Tekstin esitys- ja muotoilutapoja ei tällä hetkellä käytetä pelien kuvausteksteihin.</sys:String>
     <sys:String x:Key="LOCSettingsImmediateBackgroundDownload">Esilataa taustakuvat</sys:String>
-    <sys:String x:Key="LOCSettingsImmediateBackgroundDownloadTooltip" xml:space="preserve">Jos käytössä, Playnite lataa taustakuvat metatietoja ladatessaan, mikä vie enemmän levytilaa mutta kuvat voidaan näyttää myös offline-tilassa.
+    <sys:String x:Key="LOCSettingsImmediateBackgroundDownloadTooltip" xml:space="preserve">Jos käytössä, Nexus OS lataa taustakuvat metatietoja ladatessaan, mikä vie enemmän levytilaa mutta kuvat voidaan näyttää myös offline-tilassa.
 
 Jos ei käytössä, taustakuvat ladataan vain kun niitä ensimmäisen kerran tarvitaan, mikä vie vähemmän levytilaa, mutta taustakuvat saatetaan näyttää viiveellä eikä kaikkia kuvia ole välttämättä saatavilla offline-tilassa.</sys:String>
     <sys:String x:Key="LOCSettingsAutoCloseLauncherOption">Sulje automaattisesti kolmannen osapuolen sovellukset pelin sammuttua</sys:String>
@@ -440,9 +440,9 @@ Voidaan muuttaa myös sovelluksen asetuksista.</sys:String>
     <sys:String x:Key="LOCEmuWizardIntro">Tämä ohjattu toiminto opastaa sinua konsoliemulaattorien lataamisessa ja tuomisessa sekä emuloitujen pelien tuomisessa.</sys:String>
     <sys:String x:Key="LOCEmuWizardNotice">Pidä mielessä, että voit aina lisätä emulaattoreita ja/tai pelejä jälkeenpäin päävalikon kautta 
 (Kirjasto valikkon alta Emulaattori-asetuksista sekä &quot;Lisää peli&quot; valikosta emulaattoripelejä).</sys:String>
-    <sys:String x:Key="LOCEmuDownloadDescription">Alla on lista emulaattoreista, jotka Playnite voi tunnistaa ja konfiguroida automaattisesti. Voit ladata ja asentaa ne vierailemalla niiden verkkosivuilla. Kun olet asentanut emulaattorit, siirry seuraavaan ruutuun tuodaksesi ne Playniteen. Voit myös konfiguroida ja tuoda minkä tahansa emulaattorin myöhemmin konfiguraatiovalikon kautta.</sys:String>
-    <sys:String x:Key="LOCEmuWizardEmuImportIntro">Voit tuoda minkä tahansa tietokoneellesi asennetun emulaattorin painamalla &quot;Tunnista automaattisesti kansiosta…&quot; -nappia. Playnite etsii valitusta kansiosta tuntemiaan emulaattoreita ja tarjoaa mahdollisuuden tuoda ne. Voit tuoda useista kansioista käyttämällä em. nappia useamman kerran. Emulaattorit lisätään listan loppuun.</sys:String>
-    <sys:String x:Key="LOCEmuWizardGameImportIntro">Voit tuoda pelejä painamalla &quot;Skannaa hakemisto käyttäen emulaattoria&quot; -nappia. Valitsemalla sopivan emulaattorin Playnite tietää minkä tyyppisiä tiedostoja sen pitää skannata ja tuoda. Voit tuoda useista kansiosta käyttämällä em. nappia useamman kerran. Pelit lisätään listan loppuun.</sys:String>
+    <sys:String x:Key="LOCEmuDownloadDescription">Alla on lista emulaattoreista, jotka Nexus OS voi tunnistaa ja konfiguroida automaattisesti. Voit ladata ja asentaa ne vierailemalla niiden verkkosivuilla. Kun olet asentanut emulaattorit, siirry seuraavaan ruutuun tuodaksesi ne Playniteen. Voit myös konfiguroida ja tuoda minkä tahansa emulaattorin myöhemmin konfiguraatiovalikon kautta.</sys:String>
+    <sys:String x:Key="LOCEmuWizardEmuImportIntro">Voit tuoda minkä tahansa tietokoneellesi asennetun emulaattorin painamalla &quot;Tunnista automaattisesti kansiosta…&quot; -nappia. Nexus OS etsii valitusta kansiosta tuntemiaan emulaattoreita ja tarjoaa mahdollisuuden tuoda ne. Voit tuoda useista kansioista käyttämällä em. nappia useamman kerran. Emulaattorit lisätään listan loppuun.</sys:String>
+    <sys:String x:Key="LOCEmuWizardGameImportIntro">Voit tuoda pelejä painamalla &quot;Skannaa hakemisto käyttäen emulaattoria&quot; -nappia. Valitsemalla sopivan emulaattorin Nexus OS tietää minkä tyyppisiä tiedostoja sen pitää skannata ja tuoda. Voit tuoda useista kansiosta käyttämällä em. nappia useamman kerran. Pelit lisätään listan loppuun.</sys:String>
     <sys:String x:Key="LOCEmuWizardNoEmulatorWarning">Emulaattoreita ei ole valittu tuontia varten. Et voi automaattisesti tuoda emuloituja pelejä ilman että määrität emulaattorit ensin. Haluatko varmasti jatkaa ja lopettaa tuontiprosessin?</sys:String>
     <sys:String x:Key="LOCEmuWizardNoEmulatorForGamesWarning">Emulaattoreita ei ole määritetty Playnitessa. Et voi tuoda pelejä ilman että määrität emulaattorit ensin ja valitset sopivat tiedostotyypit. Haluatko lisätä joitakin emulaattoreita nyt?</sys:String>
     <sys:String x:Key="LOCEmuWizardButtonScanGames">Skannaa hakemisto käyttäen emulaattoria</sys:String>
@@ -453,16 +453,16 @@ Voidaan muuttaa myös sovelluksen asetuksista.</sys:String>
     <sys:String x:Key="LOCEmuWizardScanningSpecific">Skannataan {0}</sys:String>
     <!--FirstTime Wizard-->
     <sys:String x:Key="LOCFirstWindowTitle">Ensimmäisen käynnistyksen määritys</sys:String>
-    <sys:String x:Key="LOCFirstIntro" xml:space="preserve">Tämä ohjattu toiminto opastaa sinua ulkopuolisten pelikirjastojen automaattisessa tuonnissa sekä määrittämisessä. Playnite voi automaattisesti tuoda pelejä useista pelipalveluista, kuten Steam tai GOG, sekä pitää kirjastosi ajan tasalla päivittämällä sen automaattisesti sovelluksen käynnistyksen yhteydessä.
+    <sys:String x:Key="LOCFirstIntro" xml:space="preserve">Tämä ohjattu toiminto opastaa sinua ulkopuolisten pelikirjastojen automaattisessa tuonnissa sekä määrittämisessä. Nexus OS voi automaattisesti tuoda pelejä useista pelipalveluista, kuten Steam tai GOG, sekä pitää kirjastosi ajan tasalla päivittämällä sen automaattisesti sovelluksen käynnistyksen yhteydessä.
 
-Muista, että voit aina manuaalisesti lisätä minkä tahansa pelin mille tahansa alustalle klikkaamalla päävalikon &quot;Playnite&quot;-nappia.
+Muista, että voit aina manuaalisesti lisätä minkä tahansa pelin mille tahansa alustalle klikkaamalla päävalikon &quot;Nexus OS&quot;-nappia.
     </sys:String>
     <sys:String x:Key="LOCFirstExternalTitle">Kirjastointegrointi</sys:String>
     <sys:String x:Key="LOCFirstImportIntroduction" xml:space="preserve">Tuo pelejä automaattisesti oheisista palveluista. Myöhemmät muutokset peleihin (asennuksen tila) päivittyvät automaattisesti Playniten käynnistyessä tai manuaalisesti aloittaen. Valitut asetukset vaikuttavat ensimmäiseen ja kaikkiin myöhempiin tuonteihin.</sys:String>
     <sys:String x:Key="LOCFirstConfigFinishedTitle">Määritys suoritettu</sys:String>
     <sys:String x:Key="LOCFirstConfigFinishedText" xml:space="preserve">Esiasennus on nyt valmis. Muista, että myöhemmin voit vaihtaa kaikkia asetuksia 'Asetukset' valikosta.
 
-Voit myöhemmin myös lisätä minkä tahansa pelin painamalla Playnite-logoa.</sys:String>
+Voit myöhemmin myös lisätä minkä tahansa pelin painamalla Nexus OS-logoa.</sys:String>
     <sys:String x:Key="LOCFirstPluginDownloadError" xml:space="preserve"></sys:String>
     <sys:String x:Key="LOCFirstDownloadingAddon">Ladataan {0} integraatio</sys:String>
     <sys:String x:Key="LOCDefaultAddonListDownload"></sys:String>
@@ -606,7 +606,7 @@ Lisää oheinen tunniste raporttiisi:</sys:String>
     <sys:String x:Key="LOCScanFolder">Skannaa hakemisto…</sys:String>
     <sys:String x:Key="LOCDetectInstalled">Havaitse asennetut</sys:String>
     <sys:String x:Key="LOCBrowse">Selaa…</sys:String>
-    <sys:String x:Key="LOCOpenPlaynite">Avaa Playnite</sys:String>
+    <sys:String x:Key="LOCOpenPlaynite">Avaa Nexus OS</sys:String>
     <sys:String x:Key="LOCProfileSettings">Profiilin asetukset</sys:String>
     <sys:String x:Key="LOCEmptyGameNameError">Pelin nimi ei voi olla tyhjä.</sys:String>
     <sys:String x:Key="LOCEmptyTrackingFolderError"></sys:String>
@@ -807,7 +807,7 @@ Lisää oheinen tunniste raporttiisi:</sys:String>
     <sys:String x:Key="LOCPLaytime100to500">100-500 tuntia</sys:String>
     <sys:String x:Key="LOCPLaytime500to1000">500-1000 tuntia</sys:String>
     <sys:String x:Key="LOCPLaytime1000plus">1000+</sys:String>
-    <sys:String x:Key="LOCExtInstallationRestartNotif">Playnite pitää käynnistää uudelleen asennuksen viimeistelyä varten. Haluatko käynnistää uudelleen nyt?</sys:String>
+    <sys:String x:Key="LOCExtInstallationRestartNotif">Nexus OS pitää käynnistää uudelleen asennuksen viimeistelyä varten. Haluatko käynnistää uudelleen nyt?</sys:String>
     <sys:String x:Key="LOCGeneralExtensionPackageError">Laajennusta ei ole paketoitu oikein.</sys:String>
     <sys:String x:Key="LOCGeneralThemePackageError">Teemaa ei ole paketoitu oikein.</sys:String>
     <sys:String x:Key="LOCSpecificExtensionLoadError">Laajennuksen &quot;{0}&quot; oikein lataaminen epäonnistui.</sys:String>
@@ -894,7 +894,7 @@ Sovelluksen uudelleenkäynnistys vaaditaan. Haluatko varmasti nollata asetukset?
     <sys:String x:Key="LOCCommonLinksForum">Keskustelupalsta</sys:String>
     <sys:String x:Key="LOCCommonLinksNews">Uutiset</sys:String>
     <sys:String x:Key="LOCCommonLinksStorePage">Kaupan sivu</sys:String>
-    <sys:String x:Key="LOCFullscreenFirstTimeError">Alustava asennus ei ole valmis. Toiminnon viimeistelemiseksi Playnite käynnistyy nyt uudelleen työpöytätilassa.</sys:String>
+    <sys:String x:Key="LOCFullscreenFirstTimeError">Alustava asennus ei ole valmis. Toiminnon viimeistelemiseksi Nexus OS käynnistyy nyt uudelleen työpöytätilassa.</sys:String>
     <sys:String x:Key="LOCQuickFilterRecentlyPlayed">Viimeksi pelatut</sys:String>
     <sys:String x:Key="LOCQuickFilterFavorites">Suosikit</sys:String>
     <sys:String x:Key="LOCQuickFilterMostPlayed">Eniten pelatut</sys:String>
@@ -916,7 +916,7 @@ Sovelluksen uudelleenkäynnistys vaaditaan. Haluatko varmasti nollata asetukset?
     <sys:String x:Key="LOCAddonsThemesDesktop">Työpöytä-tilan teemat</sys:String>
     <sys:String x:Key="LOCAddonsThemesFullscren">Televisiotilan teemat</sys:String>
     <sys:String x:Key="LOCAddonsSearching">Etsitään...</sys:String>
-    <sys:String x:Key="LOCAddonErrorNotCompatible">Lisäosa ei ole yhteensopiva tämän Playnite-version kanssa</sys:String>
+    <sys:String x:Key="LOCAddonErrorNotCompatible">Lisäosa ei ole yhteensopiva tämän Nexus OS-version kanssa</sys:String>
     <sys:String x:Key="LOCAddonErrorDownloadFailed">Lisäosan asennuspaketin lataaminen epäonnistui</sys:String>
     <sys:String x:Key="LOCAddonErrorManifestDownloadError"></sys:String>
     <sys:String x:Key="LOCAddonChangesRestart"></sys:String>
@@ -987,7 +987,7 @@ Sovelluksen uudelleenkäynnistys vaaditaan. Haluatko varmasti nollata asetukset?
     <sys:String x:Key="LOCConfigure">Konfiguroi</sys:String>
     <sys:String x:Key="LOCFilterPresetSave">Tallenna esiasetus</sys:String>
     <sys:String x:Key="LOCSettingsMinimizeAfterStartingGame">Pienennä pelin käynnistämisen jälkeen</sys:String>
-    <sys:String x:Key="LOCSettingsMinimizeAfterStartingGameDescription" xml:space="preserve">Pienennä Playnite pelin käynnistyksen jälkeen.
+    <sys:String x:Key="LOCSettingsMinimizeAfterStartingGameDescription" xml:space="preserve">Pienennä Nexus OS pelin käynnistyksen jälkeen.
 
 Tämän asetuksen käytöstä pois ottaminen voi johtaa syötön ongelmiin peliä käynnistettäessä!</sys:String>
     <sys:String x:Key="LOCSettingsFontSize">Fonttikoko</sys:String>
@@ -1147,7 +1147,7 @@ Jos ongelmia ilmenee teeman tai laajennuksen asentamisen jälkeen, kokeile poist
     <sys:String x:Key="LOCSearchSettingsDefaultKeyword">Oletus avainsana</sys:String>
     <sys:String x:Key="LOCSearchSettingsCustomKeyword">Mukautettu avainsana</sys:String>
     <sys:String x:Key="LOCSearchSettingsSystemWideShortcut">Järjestelmän laajuinen pikanäppäin</sys:String>
-    <sys:String x:Key="LOCSearchTitle">Playnite haku</sys:String>
+    <sys:String x:Key="LOCSearchTitle">Nexus OS haku</sys:String>
     <sys:String x:Key="LOCExtensionSettingsMenu">Laajennuksen asetukset</sys:String>
     <sys:String x:Key="LOCExclusions">Poikkeukset</sys:String>
     <sys:String x:Key="LOCEmuScannerExcludedFiles"></sys:String>

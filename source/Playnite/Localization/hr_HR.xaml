@@ -4,7 +4,7 @@
     THIS FILE IS NOT PART OF THE THEME, DO NOT MODIFY!
     -->
     <sys:String x:Key="LanguageName">Hrvatski</sys:String>
-    <sys:String x:Key="LOCLanguageSettingsLabel">Playnite jezik</sys:String>
+    <sys:String x:Key="LOCLanguageSettingsLabel">Nexus OS jezik</sys:String>
     <sys:String x:Key="LOCExitAppLabel">Izlaz</sys:String>
     <sys:String x:Key="LOCFilterActiveLabel">Filtar je aktivan</sys:String>
     <sys:String x:Key="LOCFilterInactiveLabel">Filter isključen</sys:String>
@@ -43,7 +43,7 @@ Preporučujemo da isključite vanjske dodatke, izolirate problematični dodatak 
     <sys:String x:Key="LOCCrashSaveLog">Spremi datoteku zapisa</sys:String>
     <sys:String x:Key="LOCCrashSendDiag">Pošalji dijag. info</sys:String>
     <sys:String x:Key="LOCCrashReportIssue">Prijavi problem</sys:String>
-    <sys:String x:Key="LOCCrashRestartPlaynite">Restartujte Playnite</sys:String>
+    <sys:String x:Key="LOCCrashRestartPlaynite">Restartujte Nexus OS</sys:String>
     <sys:String x:Key="LOCCrashRestartSafe">Ponovno pokreni u sigurnom načinu rada</sys:String>
     <sys:String x:Key="LOCCrashRestartSafeTooltip">Onemogućavanje svih dodataka trećih strana i korištenje zadane teme.</sys:String>
     <sys:String x:Key="LOCCrashClosePlaynite">Izađite iz Playnitea</sys:String>
@@ -207,7 +207,7 @@ Odabir opcije &quot;dodaj na listu izuzetaka&quot; će spriječiti da igre budu 
     <sys:String x:Key="LOCMetaSourceStore">Zvanična radnja</sys:String>
     <sys:String x:Key="LOCMetaSourceIGDB">IGDB</sys:String>
     <sys:String x:Key="LOCMetaDescriptionFields">Molimo odaberite koja polja trebaju automatsko popunjavanje od strane Playnitea i koji izvori treba da se koriste da bi se iz njih uzeli podaci.</sys:String>
-    <sys:String x:Key="LOCMetaIgdbContribNotif">Molimo da ako želite kliknite na logo iznad i doprinesite nadopune na websiteu igdb.com da biste poboljšali podatke koje Playnite koristi.</sys:String>
+    <sys:String x:Key="LOCMetaIgdbContribNotif">Molimo da ako želite kliknite na logo iznad i doprinesite nadopune na websiteu igdb.com da biste poboljšali podatke koje Nexus OS koristi.</sys:String>
     <!--Progress string-->
     <sys:String x:Key="LOCProgressMetadata">Preuzimanje metapodataka…</sys:String>
     <sys:String x:Key="LOCProgressInstalledGames">Uvođenje instaliranih igara…</sys:String>
@@ -306,8 +306,8 @@ Odabir opcije &quot;dodaj na listu izuzetaka&quot; će spriječiti da igre budu 
     <sys:String x:Key="LOCSettingsInvalidDBLocation">Pogrešna lokacija fajla baze podataka, ispravna putanja se mora podesiti.</sys:String>
     <sys:String x:Key="LOCSettingsInvalidAccountName">Naziv računa ne može biti prazan.</sys:String>
     <sys:String x:Key="LOCSettingsDownloadMetadataOnImport">Preuzmi metapodatke nakon uvoženja igara</sys:String>
-    <sys:String x:Key="LOCSettingsStartMinimized">Pokreni Playnite smanjen</sys:String>
-    <sys:String x:Key="LOCSettingsStartOnBoot">Pokreni Playnite pri pokretanju računala</sys:String>
+    <sys:String x:Key="LOCSettingsStartMinimized">Pokreni Nexus OS smanjen</sys:String>
+    <sys:String x:Key="LOCSettingsStartOnBoot">Pokreni Nexus OS pri pokretanju računala</sys:String>
     <sys:String x:Key="LOCSettingsStartOnBootClosedToTray">Pokreni spušteno u programskoj traci</sys:String>
     <sys:String x:Key="LOCSettingsStartOnBootRegistrationError">Neuspjelo registriranje pokretanja Playnitea prilikom pokretanja kompjutera.</sys:String>
     <sys:String x:Key="LOCSettingsStartInFullscreen">Pokreni u Prikazu Punog Zaslona</sys:String>
@@ -335,12 +335,12 @@ Odabir opcije &quot;dodaj na listu izuzetaka&quot; će spriječiti da igre budu 
     <sys:String x:Key="LOCSettingsSkinColorFullscreen">Profil teme za cijeli zaslon</sys:String>
     <sys:String x:Key="LOCSettingsDBLocation">Lokacija baze podataka</sys:String>
     <sys:String x:Key="LOCSettingsLoginStatus">Status prijave:</sys:String>
-    <sys:String x:Key="LOCSettingsWindowTitle">Playnite postavke</sys:String>
+    <sys:String x:Key="LOCSettingsWindowTitle">Nexus OS postavke</sys:String>
     <sys:String x:Key="LOCSettingsClearWebCache">Očisti web predmemoriju</sys:String>
     <sys:String x:Key="LOCSettingsClearWebCacheTooltip">Možda popravi probleme pri spajanju računa.</sys:String>
     <sys:String x:Key="LOCSettingsShowTray">Prikaz sistemske ikone</sys:String>
-    <sys:String x:Key="LOCSettingsMinimizeToTray">Smanji Playnite u sistemsku traku</sys:String>
-    <sys:String x:Key="LOCSettingsCloseToTray">Smanji Playnite u sistemsku traku pri zatvaranju prozora aplikacije</sys:String>
+    <sys:String x:Key="LOCSettingsMinimizeToTray">Smanji Nexus OS u sistemsku traku</sys:String>
+    <sys:String x:Key="LOCSettingsCloseToTray">Smanji Nexus OS u sistemsku traku pri zatvaranju prozora aplikacije</sys:String>
     <sys:String x:Key="LOCSettingsAfterGameStart">Kada se igra pokrene:</sys:String>
     <sys:String x:Key="LOCSettingsAfterGameClose">Nakon što se igra zatvori:</sys:String>
     <sys:String x:Key="LOCSettingsPlaytimeUseDaysFormatLabel"></sys:String>
@@ -352,9 +352,9 @@ Odabir opcije &quot;dodaj na listu izuzetaka&quot; će spriječiti da igre budu 
     <sys:String x:Key="LOCSettingsCreateThemes">Kreiraj novu temu</sys:String>
     <sys:String x:Key="LOCSettingsGetExtensions">Nabavite više proširenja</sys:String>
     <sys:String x:Key="LOCSettingsCreateExtensions">Napravi novo proširenje</sys:String>
-    <sys:String x:Key="LOCSettingsCreateLocalization">Pomozi nam prevesti Playnite</sys:String>
+    <sys:String x:Key="LOCSettingsCreateLocalization">Pomozi nam prevesti Nexus OS</sys:String>
     <sys:String x:Key="LOCSettingsRestartAskMessage" xml:space="preserve"></sys:String>
-    <sys:String x:Key="LOCSettingsRestartTitle">Restartujte Playnite?</sys:String>
+    <sys:String x:Key="LOCSettingsRestartTitle">Restartujte Nexus OS?</sys:String>
     <sys:String x:Key="LOCSettingsDBPathNotification" xml:space="preserve"></sys:String>
     <sys:String x:Key="LOCSettingsClosePlaytimeNotif">Vreme igranja se neće brojati ako je &quot;Zatvori&quot; radnja postavljena.</sys:String>
     <sys:String x:Key="LOCSettingsFullscreenRows">Broj redova</sys:String>
@@ -397,7 +397,7 @@ Odabir opcije &quot;dodaj na listu izuzetaka&quot; će spriječiti da igre budu 
     <sys:String x:Key="LOCSettingsTextRenderingMode">Mod predstavljanja teksta</sys:String>
     <sys:String x:Key="LOCSettingsTextRenderingNotice"></sys:String>
     <sys:String x:Key="LOCSettingsImmediateBackgroundDownload">Učitaj pozadinske slike unaprijed</sys:String>
-    <sys:String x:Key="LOCSettingsImmediateBackgroundDownloadTooltip" xml:space="preserve">Ako je uključeno, Playnite će da preuzima pozadine tokom preuzimanja metapodataka, samim time koristiće i više prostora na hard disku i omogućiće da slike budu dostupne i kada niste na mreži.
+    <sys:String x:Key="LOCSettingsImmediateBackgroundDownloadTooltip" xml:space="preserve">Ako je uključeno, Nexus OS će da preuzima pozadine tokom preuzimanja metapodataka, samim time koristiće i više prostora na hard disku i omogućiće da slike budu dostupne i kada niste na mreži.
 
 Ako je isključeno, pozadine će se preuzimati samo kada su potrebne, samim time koristiće se i manje prostora, što će možda rezultirati zakašnjenjem prije nego što su slike prikazane i neke slike također neće biti dostupne kada niste na mreži.</sys:String>
     <sys:String x:Key="LOCSettingsAutoCloseLauncherOption">Automatski zatvori klijent nakon što se izađe iz igre</sys:String>
@@ -447,18 +447,18 @@ Ovo takođe može da se promjeni i u postavkama aplikacije.</sys:String>
     <sys:String x:Key="LOCEmuWizardScanning">Skeniranje…</sys:String>
     <sys:String x:Key="LOCEmuWizardScanningSpecific">Pretraživanje {0}…</sys:String>
     <!--FirstTime Wizard-->
-    <sys:String x:Key="LOCFirstWindowTitle">Konfiguriranje pri prvom ulasku u Playnite</sys:String>
-    <sys:String x:Key="LOCFirstIntro" xml:space="preserve">Ovaj postupak će te voditi kroz automatski uvoz i postavljanje vanjskih biblioteka igara. Playnite može automatski uvesti igre od više vanjskih biblioteka, kao što su Steam ili GOG.
+    <sys:String x:Key="LOCFirstWindowTitle">Konfiguriranje pri prvom ulasku u Nexus OS</sys:String>
+    <sys:String x:Key="LOCFirstIntro" xml:space="preserve">Ovaj postupak će te voditi kroz automatski uvoz i postavljanje vanjskih biblioteka igara. Nexus OS može automatski uvesti igre od više vanjskih biblioteka, kao što su Steam ili GOG.
 
 Imaj na umu da također možeš ručno dodati bilo koju po volji, ili emuliranu igru s bilo koje platforme kasnije kroz glavni izbornik.</sys:String>
     <sys:String x:Key="LOCFirstExternalTitle">Integracija biblioteke igara</sys:String>
-    <sys:String x:Key="LOCFirstImportIntroduction" xml:space="preserve">Sljedeće predstavlja popis provjerenih integracija biblioteka koje Playnite podržava. Molimo odaberite koje želite instalirati.
+    <sys:String x:Key="LOCFirstImportIntroduction" xml:space="preserve">Sljedeće predstavlja popis provjerenih integracija biblioteka koje Nexus OS podržava. Molimo odaberite koje želite instalirati.
 
 Moguće je instalirati više integracija kasnije kroz izbornik &quot;Dodatci&quot;.</sys:String>
     <sys:String x:Key="LOCFirstConfigFinishedTitle">Konfiguriranje završeno</sys:String>
     <sys:String x:Key="LOCFirstConfigFinishedText" xml:space="preserve">Inicijalno konfiguriranje je sada završeno. Zapamtite da možete uvek da promijenite sve postavke kasnije u &quot;Postavke&quot; meniju.
 
-Možete također i da dodati bilo koju drugu igru kasnije tako što kliknete na Playnite logo.</sys:String>
+Možete također i da dodati bilo koju drugu igru kasnije tako što kliknete na Nexus OS logo.</sys:String>
     <sys:String x:Key="LOCFirstPluginDownloadError" xml:space="preserve"></sys:String>
     <sys:String x:Key="LOCFirstDownloadingAddon">Preuzimanje {0} integracije…</sys:String>
     <sys:String x:Key="LOCDefaultAddonListDownload">Preuzimanje popisa preporučenih integracija…</sys:String>
@@ -578,7 +578,7 @@ Upravo je(ih) koristi {1} igra(e) i {2} emulator(a).</sys:String>
     <sys:String x:Key="LOCLibraryImportError">Neuspjeli uvod igara iz {0}.</sys:String>
     <sys:String x:Key="LOCLibraryImportEmulatedError"></sys:String>
     <sys:String x:Key="LOCScanEmulatorGamesEmptyProfileError">Ne može da se odradi pretraga igara sa odabranim emulatorskim profilom. Profil ne sadrži nikakve ekstenzije datoteka ili platforme.</sys:String>
-    <sys:String x:Key="LOCStartGenericError">Playnite se nije uspio pokrenuti. Molimo zatvorite ostale instance i pokušajte ponovno.</sys:String>
+    <sys:String x:Key="LOCStartGenericError">Nexus OS se nije uspio pokrenuti. Molimo zatvorite ostale instance i pokušajte ponovno.</sys:String>
     <sys:String x:Key="LOCSkinApplyError" xml:space="preserve">Neuspjelo apliciranje teme &quot;{0}&quot;, profil boje &quot;{1}&quot;
 
 {2}</sys:String>
@@ -601,7 +601,7 @@ Upravo je(ih) koristi {1} igra(e) i {2} emulator(a).</sys:String>
     <sys:String x:Key="LOCScanFolder">Skeniraj folder…</sys:String>
     <sys:String x:Key="LOCDetectInstalled">Detektiraj instalirane igre</sys:String>
     <sys:String x:Key="LOCBrowse">Istraži…</sys:String>
-    <sys:String x:Key="LOCOpenPlaynite">Otvori Playnite</sys:String>
+    <sys:String x:Key="LOCOpenPlaynite">Otvori Nexus OS</sys:String>
     <sys:String x:Key="LOCProfileSettings">Postavke profila</sys:String>
     <sys:String x:Key="LOCEmptyGameNameError">Naziv igre ne može biti prazan.</sys:String>
     <sys:String x:Key="LOCEmptyTrackingFolderError"></sys:String>
@@ -806,9 +806,9 @@ Upravo je(ih) koristi {1} igra(e) i {2} emulator(a).</sys:String>
     <sys:String x:Key="LOCGeneralExtensionPackageError">Proširenje nije ispravno zapakirano</sys:String>
     <sys:String x:Key="LOCGeneralThemePackageError">Tema nije ispravno zapakirana</sys:String>
     <sys:String x:Key="LOCSpecificExtensionLoadError">Proširenje &quot;{0}&quot; se nije ispravno učitalo</sys:String>
-    <sys:String x:Key="LOCSpecificExtensionLoadSDKError">Nije moguće učitati proširenje &quot;{0}&quot;, trenutna verzija Playnite-a nije podržana</sys:String>
+    <sys:String x:Key="LOCSpecificExtensionLoadSDKError">Nije moguće učitati proširenje &quot;{0}&quot;, trenutna verzija Nexus OS-a nije podržana</sys:String>
     <sys:String x:Key="LOCSpecificThemeLoadError">Tema &quot;{0}&quot; se nije uspjela ispravno učitati</sys:String>
-    <sys:String x:Key="LOCSpecificThemeLoadSDKError">Nije moguće učitati temu &quot;{0}&quot;, trenutna verzija Playnite-a nije podržana</sys:String>
+    <sys:String x:Key="LOCSpecificThemeLoadSDKError">Nije moguće učitati temu &quot;{0}&quot;, trenutna verzija Nexus OS-a nije podržana</sys:String>
     <sys:String x:Key="LOCGeneralExtensionLoadError">Proširenje se nije ispravno učitalo</sys:String>    
     <sys:String x:Key="LOCGeneralThemeLoadError">Tema se nije ispravno učitala</sys:String>
     <sys:String x:Key="LOCGeneralExtensionInstallApiVersionFails">Tema/proširenje koristi nepodržanu API verziju.</sys:String>
@@ -833,7 +833,7 @@ Verzija {2}</sys:String>
 
 Trenutna verzija: {1}
 Nova verzija: {2}</sys:String>
-    <sys:String x:Key="LOCUrlNavigationMessage" xml:space="preserve">Izaći ćete iz Playnite-a i uputiti se k navedenoj web stranici koristeći svoj zadani web preglednik. Želite li nastaviti?
+    <sys:String x:Key="LOCUrlNavigationMessage" xml:space="preserve">Izaći ćete iz Nexus OS-a i uputiti se k navedenoj web stranici koristeći svoj zadani web preglednik. Želite li nastaviti?
 
 {0}</sys:String>
     <sys:String x:Key="LOCGameImageSizeWarning" xml:space="preserve"></sys:String>
@@ -965,7 +965,7 @@ Nova verzija: {2}</sys:String>
     <sys:String x:Key="LOCConfigure">Postavi</sys:String>
     <sys:String x:Key="LOCFilterPresetSave">Spremi predložak</sys:String>
     <sys:String x:Key="LOCSettingsMinimizeAfterStartingGame">Smanji nakon pokretanja igre</sys:String>
-    <sys:String x:Key="LOCSettingsMinimizeAfterStartingGameDescription" xml:space="preserve">Smanji Playnite nakon pokretanja igre.
+    <sys:String x:Key="LOCSettingsMinimizeAfterStartingGameDescription" xml:space="preserve">Smanji Nexus OS nakon pokretanja igre.
 
 Isključivanje ove postavke može dovesti do poteškoća s igrama koje ne dobivaju fokus pri pokretanju!</sys:String>
     <sys:String x:Key="LOCSettingsFontSize">Veličina znakovlja</sys:String>

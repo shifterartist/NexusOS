@@ -4,7 +4,7 @@
     THIS FILE IS NOT PART OF THE THEME, DO NOT MODIFY!
     -->
     <sys:String x:Key="LanguageName">Lietuvių</sys:String>
-    <sys:String x:Key="LOCLanguageSettingsLabel">Playnite kalba</sys:String>
+    <sys:String x:Key="LOCLanguageSettingsLabel">Nexus OS kalba</sys:String>
     <sys:String x:Key="LOCExitAppLabel">Išeiti</sys:String>
     <sys:String x:Key="LOCFilterActiveLabel">Filtras aktyvus</sys:String>
     <sys:String x:Key="LOCFilterInactiveLabel">Filtras išjungtas</sys:String>
@@ -17,7 +17,7 @@
     <sys:String x:Key="LOCAboutSourceLink">Atvirąjį kodą rasite GitHub</sys:String>
     <sys:String x:Key="LOCAboutCreateDiagButton">Sukurti diagnostinį paketą</sys:String>
     <sys:String x:Key="LOCAboutSendDiagButton">Siųsti sistemos informaciją</sys:String>
-    <sys:String x:Key="LOCAboutWindowTitle">Apie Playnite</sys:String>
+    <sys:String x:Key="LOCAboutWindowTitle">Apie Nexus OS</sys:String>
     <sys:String x:Key="LOCAboutAuthor">Kūrėjas: Josef Němec</sys:String>
     <sys:String x:Key="LOCCategoryWindowTitle">Priskirti kategorijai</sys:String>
     <sys:String x:Key="LOCCategorySetButton">Nustatyti kategorijas</sys:String>
@@ -43,10 +43,10 @@ Rekomenduojame išjungti trečiūjų šalių priedus, izoliuoti problematiška p
     <sys:String x:Key="LOCCrashSaveLog">Išsaugoti &quot;log&quot; failą</sys:String>
     <sys:String x:Key="LOCCrashSendDiag">Siųsti diag. informaciją</sys:String>
     <sys:String x:Key="LOCCrashReportIssue">Pranešti apie problemą</sys:String>
-    <sys:String x:Key="LOCCrashRestartPlaynite">Iš naujo paleisti Playnite</sys:String>
+    <sys:String x:Key="LOCCrashRestartPlaynite">Iš naujo paleisti Nexus OS</sys:String>
     <sys:String x:Key="LOCCrashRestartSafe">Perkrauti saugumo režime</sys:String>
     <sys:String x:Key="LOCCrashRestartSafeTooltip">Išjunkite visas trečiujų šalių plėtinius ir naudoti numatytają tema.</sys:String>
-    <sys:String x:Key="LOCCrashClosePlaynite">Uždaryti Playnite</sys:String>
+    <sys:String x:Key="LOCCrashClosePlaynite">Uždaryti Nexus OS</sys:String>
     <sys:String x:Key="LOCCrashUserActionsDescription">Veiksmai padaryti prieš gedimą :</sys:String>
     <sys:String x:Key="LOCLibraryManager">Bibliotekos vedlys</sys:String>
     <sys:String x:Key="LOCGameRemoveAskTitle">Pašalinti žaidimą(us)?</sys:String>
@@ -165,7 +165,7 @@ Pasirinkus opciją &quot;pridėti į išimčių sąrašą&quot; programa neleis 
     <sys:String x:Key="LOCSpecialThanks">Ypatinga padėka</sys:String>
     <sys:String x:Key="LOCLicenseLabel">Licenzija</sys:String>
     <sys:String x:Key="LOCContributorsLabel">Prisidėję</sys:String>
-    <sys:String x:Key="LOCClosingPlaynite">Playnite išjungiamas...</sys:String>
+    <sys:String x:Key="LOCClosingPlaynite">Nexus OS išjungiamas...</sys:String>
     <sys:String x:Key="LOCToday">Šiandien</sys:String>
     <sys:String x:Key="LOCYesterday">Vakar</sys:String>
     <sys:String x:Key="LOCMonday">Pirmadienį</sys:String>
@@ -208,8 +208,8 @@ Pasirinkus opciją &quot;pridėti į išimčių sąrašą&quot; programa neleis 
     <sys:String x:Key="LOCMetaNoFieldsSelectedErrorMessage"></sys:String>
     <sys:String x:Key="LOCMetaSourceStore">Oficiali parduotuvė</sys:String>
     <sys:String x:Key="LOCMetaSourceIGDB">IGDB</sys:String>
-    <sys:String x:Key="LOCMetaDescriptionFields">Pasirinkite laukus, kuriuos Playnite užpildys automatiškai, ir  šaltinį, iš kurio Playnite gaus informaciją.</sys:String>
-    <sys:String x:Key="LOCMetaIgdbContribNotif">Apsvarstykite galimybę spustelėti aukščiau esantį logo ir atnaujinti igdb.com databazę, kad patobulintumėte Playnite duomenis.</sys:String>
+    <sys:String x:Key="LOCMetaDescriptionFields">Pasirinkite laukus, kuriuos Nexus OS užpildys automatiškai, ir  šaltinį, iš kurio Nexus OS gaus informaciją.</sys:String>
+    <sys:String x:Key="LOCMetaIgdbContribNotif">Apsvarstykite galimybę spustelėti aukščiau esantį logo ir atnaujinti igdb.com databazę, kad patobulintumėte Nexus OS duomenis.</sys:String>
     <!--Progress string-->
     <sys:String x:Key="LOCProgressMetadata">Siunčiami metaduomenys…</sys:String>
     <sys:String x:Key="LOCProgressInstalledGames">Importuojami neįrašyti žaidimai</sys:String>
@@ -240,7 +240,7 @@ Pasirinkus opciją &quot;pridėti į išimčių sąrašą&quot; programa neleis 
     <sys:String x:Key="LOCMenuAddGameInstalled">Skenuoti automatiškai...</sys:String>
     <sys:String x:Key="LOCMenuAddGameEmulated">Emuliuojamas žaidimas...</sys:String>
     <sys:String x:Key="LOCMenuAddWindowsStore">Microsoft Store aplikacija...</sys:String>
-    <sys:String x:Key="LOCMenuAbout">Apie Playnite</sys:String>
+    <sys:String x:Key="LOCMenuAbout">Apie Nexus OS</sys:String>
     <sys:String x:Key="LOCMenuIssues">Siųsti atsiliepimą</sys:String>
     <sys:String x:Key="LOCMenuOpenFullscreen">Perjungti į viso ekrano rėžimą</sys:String>
     <sys:String x:Key="LOCMenuLinksTitle">Nuorodos</sys:String>
@@ -308,10 +308,10 @@ Pasirinkus opciją &quot;pridėti į išimčių sąrašą&quot; programa neleis 
     <sys:String x:Key="LOCSettingsInvalidDBLocation">Neteisinga duombazės failo vieta, nurtodykite tikslų kelią iki failo.</sys:String>
     <sys:String x:Key="LOCSettingsInvalidAccountName">Vartotojo vardas negali būti tuščias.</sys:String>
     <sys:String x:Key="LOCSettingsDownloadMetadataOnImport">Atsisiųsti metaduomenis po žaidimų importavimo</sys:String>
-    <sys:String x:Key="LOCSettingsStartMinimized">Paleisti Playnite sumažintą</sys:String>
-    <sys:String x:Key="LOCSettingsStartOnBoot">Leisti Playnite įjungus kompiuterį</sys:String>
+    <sys:String x:Key="LOCSettingsStartMinimized">Paleisti Nexus OS sumažintą</sys:String>
+    <sys:String x:Key="LOCSettingsStartOnBoot">Leisti Nexus OS įjungus kompiuterį</sys:String>
     <sys:String x:Key="LOCSettingsStartOnBootClosedToTray">Pradėti uždaryta į užduočių juosta</sys:String>
-    <sys:String x:Key="LOCSettingsStartOnBootRegistrationError">Nepavyko užregistruoti Playnite paleidimo paleidžiant kompiuterį.</sys:String>
+    <sys:String x:Key="LOCSettingsStartOnBootRegistrationError">Nepavyko užregistruoti Nexus OS paleidimo paleidžiant kompiuterį.</sys:String>
     <sys:String x:Key="LOCSettingsStartInFullscreen">Paleisti viso ekrano rėžime</sys:String>
     <sys:String x:Key="LOCSettingsAsyncImageLoading">Asinchroninis paveikslėlių krovimas</sys:String>
     <sys:String x:Key="LOCSettingsAsyncImageLoadingTooltip">Pagreitina navigavimą žaidimų sąraše, bet sulėtina paveikslėlių krovimą.</sys:String>
@@ -337,42 +337,42 @@ Pasirinkus opciją &quot;pridėti į išimčių sąrašą&quot; programa neleis 
     <sys:String x:Key="LOCSettingsSkinColorFullscreen">Viso ekrano rėžimo temos profilis </sys:String>
     <sys:String x:Key="LOCSettingsDBLocation">Duomenų bazės vieta</sys:String>
     <sys:String x:Key="LOCSettingsLoginStatus">Prisijungimo būsena:</sys:String>
-    <sys:String x:Key="LOCSettingsWindowTitle">Playnite nustatymai</sys:String>
+    <sys:String x:Key="LOCSettingsWindowTitle">Nexus OS nustatymai</sys:String>
     <sys:String x:Key="LOCSettingsClearWebCache">Išvalyti talpyklą</sys:String>
     <sys:String x:Key="LOCSettingsClearWebCacheTooltip">Gali padėti išspręsti problemas, atsiradusias bandant susieti paskyras.</sys:String>
     <sys:String x:Key="LOCSettingsShowTray">Rodyti sistemos dėklo piktogramą</sys:String>
-    <sys:String x:Key="LOCSettingsMinimizeToTray">Sutraukti Playnite į sistemos dėklą</sys:String>
-    <sys:String x:Key="LOCSettingsCloseToTray">Sutraukti Playnite į sistemos dėklą kai programos langas yra uždarytas</sys:String>
+    <sys:String x:Key="LOCSettingsMinimizeToTray">Sutraukti Nexus OS į sistemos dėklą</sys:String>
+    <sys:String x:Key="LOCSettingsCloseToTray">Sutraukti Nexus OS į sistemos dėklą kai programos langas yra uždarytas</sys:String>
     <sys:String x:Key="LOCSettingsAfterGameStart">Kai žaidimas paleidžiamas:</sys:String>
     <sys:String x:Key="LOCSettingsAfterGameClose">Kai žaidimas uždaromas:</sys:String>
     <sys:String x:Key="LOCSettingsPlaytimeUseDaysFormatLabel">Rodyti žaidimo laiką dienomis</sys:String>
     <sys:String x:Key="LOCSettingsDatesFormatsLabel">Datos formatas</sys:String>
     <sys:String x:Key="LOCSettingsClearCacheWarn">Šis veiksmas atjungs Jus nuo visų paskyrų. Reikalingas programos paleidimas iš naujo, ar norite tęsti?</sys:String>
     <sys:String x:Key="LOCSettingsClearCacheTitle">Išvalyti Talpyklą?</sys:String>
-    <sys:String x:Key="LOCSettingsSkinChangeRestart">Pritaikius naują temą Playnite reikės paleisti iš naujo</sys:String>
+    <sys:String x:Key="LOCSettingsSkinChangeRestart">Pritaikius naują temą Nexus OS reikės paleisti iš naujo</sys:String>
     <sys:String x:Key="LOCSettingsGetThemes">Gauti daugiau temų</sys:String>
     <sys:String x:Key="LOCSettingsCreateThemes">Sukurti naują temą</sys:String>
     <sys:String x:Key="LOCSettingsGetExtensions">Gauti daugiau plėtinių</sys:String>
     <sys:String x:Key="LOCSettingsCreateExtensions">Sukurti naują plėtinį</sys:String>
-    <sys:String x:Key="LOCSettingsCreateLocalization">Padėk mums išversti Playnite</sys:String>
-    <sys:String x:Key="LOCSettingsRestartAskMessage" xml:space="preserve">Norint pritaikyti naujus nustatymus, Playnite reikia paleisti iš naujo. Paleisti iš naujo dabar?
+    <sys:String x:Key="LOCSettingsCreateLocalization">Padėk mums išversti Nexus OS</sys:String>
+    <sys:String x:Key="LOCSettingsRestartAskMessage" xml:space="preserve">Norint pritaikyti naujus nustatymus, Nexus OS reikia paleisti iš naujo. Paleisti iš naujo dabar?
 
 Paleidus iš naujo bus atšauktos visos šiuo metu vykdomos aktyvios užduotys (atsiuntimai).</sys:String>
-    <sys:String x:Key="LOCSettingsRestartTitle">Paleisti Playnite iš naujo?</sys:String>
-    <sys:String x:Key="LOCSettingsDBPathNotification" xml:space="preserve">Playnite negali automatiškai perkelti bibliotekos failų. Prieš keisdami vietą, turite rankiniu būdu perkelti / nukopijuoti failus. Jei tiksliname aplanke vietoje nėra bibliotekos, bus sukurta nauja.
+    <sys:String x:Key="LOCSettingsRestartTitle">Paleisti Nexus OS iš naujo?</sys:String>
+    <sys:String x:Key="LOCSettingsDBPathNotification" xml:space="preserve">Nexus OS negali automatiškai perkelti bibliotekos failų. Prieš keisdami vietą, turite rankiniu būdu perkelti / nukopijuoti failus. Jei tiksliname aplanke vietoje nėra bibliotekos, bus sukurta nauja.
 
-Nauja duomenų bazės vieta nebus naudojama, kol „Playnite“ nebus paleista iš naujo.</sys:String>
+Nauja duomenų bazės vieta nebus naudojama, kol „Nexus OS“ nebus paleista iš naujo.</sys:String>
     <sys:String x:Key="LOCSettingsClosePlaytimeNotif"> Žaidimo laikas nebus išsaugotas jei pasirinksite komandą &quot;Uždaryti&quot;.</sys:String>
     <sys:String x:Key="LOCSettingsFullscreenRows">Eilučių skaičius</sys:String>
     <sys:String x:Key="LOCSettingsFullscreenColumns">Stulpelių skaičius</sys:String>
     <sys:String x:Key="LOCSettingsFullscreenRowDetails">Detalaus rodinio eilučių skaičius</sys:String>
     <sys:String x:Key="LOCSettingsFullscreenBackgroundOnMainScreen">Rodyti fono paveikslėlį pagrindiniame lange</sys:String>
-    <sys:String x:Key="LOCBackgroundImageScreenOptionTooltip" xml:space="preserve">Playnite kaip foną naudos turimas žaidimo nuotraukas, o ne paveikslėlius gautus iš duombazės.
+    <sys:String x:Key="LOCBackgroundImageScreenOptionTooltip" xml:space="preserve">Nexus OS kaip foną naudos turimas žaidimo nuotraukas, o ne paveikslėlius gautus iš duombazės.
 Netaikoma žaidimams, kurie jau yra bibliotekoje.</sys:String>
     <sys:String x:Key="LOCSettingsPlaytimeImportMode">Importuoti žaidimo laika iš bibliotekos:</sys:String>
-    <sys:String x:Key="LOCSettingsPlaytimeImportModeTooltip" xml:space="preserve">Konfigūruojamas, kada Playnite turėtų importuoti žaidimo laiką, kurį praneša žaidimų bibliotekos priedai Playnite duomenų bazėje. Norint naudotis šia funkcija, reikalingas bibliotekos papildinių, atsakingų už žaidimo (-ų) tvarkymą, palaikymas.
+    <sys:String x:Key="LOCSettingsPlaytimeImportModeTooltip" xml:space="preserve">Konfigūruojamas, kada Nexus OS turėtų importuoti žaidimo laiką, kurį praneša žaidimų bibliotekos priedai Nexus OS duomenų bazėje. Norint naudotis šia funkcija, reikalingas bibliotekos papildinių, atsakingų už žaidimo (-ų) tvarkymą, palaikymas.
 
-Visada: importuoja naujų importuotų ir esamų žaidimų žaidimo laiką Playnite duomenų bazėje.
+Visada: importuoja naujų importuotų ir esamų žaidimų žaidimo laiką Nexus OS duomenų bazėje.
 Tik naujai importuotiems žaidimams: importuojamas tik naujų importuotų žaidimų žaidimo laikas.
 Niekada: neimportuoja žaidimo laiko jokiomis aplinkybėmis.</sys:String>
     <sys:String x:Key="LOCSettingsPlaytimeImportModeAlways">Visada</sys:String>
@@ -408,7 +408,7 @@ Niekada: neimportuoja žaidimo laiko jokiomis aplinkybėmis.</sys:String>
     <sys:String x:Key="LOCSettingsTextRenderingMode">Teksto atvaizdavimo būdas</sys:String>
     <sys:String x:Key="LOCSettingsTextRenderingNotice">Šiuo metu žaidimų aprašymams teksto atvaizdavimo ir formatavimo metodai nenaudojami.</sys:String>
     <sys:String x:Key="LOCSettingsImmediateBackgroundDownload">Iš anksto rodyti fono paveikslėlį</sys:String>
-    <sys:String x:Key="LOCSettingsImmediateBackgroundDownloadTooltip" xml:space="preserve">Jei įjungta, „Playnite“ atsisiųs fono meno kūrinius, kol atsisiųs metaduomenis, naudos daugiau vietos diske ir padarys meno kūrinius pasiekiamus neprisijungus.
+    <sys:String x:Key="LOCSettingsImmediateBackgroundDownloadTooltip" xml:space="preserve">Jei įjungta, „Nexus OS“ atsisiųs fono meno kūrinius, kol atsisiųs metaduomenis, naudos daugiau vietos diske ir padarys meno kūrinius pasiekiamus neprisijungus.
 
 Jei išjungta, fono meno kūriniai atsisiunčiami tik tada, kai reikia pirmą kartą, naudojant mažiau vietos, tačiau gali užtrukti, kol meno kūriniai bus rodomi, o kai kurie vaizdai gali būti nepasiekiami neprisijungus.</sys:String>
     <sys:String x:Key="LOCSettingsAutoCloseLauncherOption">Automatiškai išjungti trečiūjų šalių paleidiklį kai žaidimas išsijungs</sys:String>
@@ -607,7 +607,7 @@ Prašome įtraukti nurodytą ID į klaidos pranešimą:</sys:String>
     <sys:String x:Key="LOCScanFolder">Ieškoti aplanke…</sys:String>
     <sys:String x:Key="LOCDetectInstalled">Aptikti įrašytus</sys:String>
     <sys:String x:Key="LOCBrowse">Naršyti…</sys:String>
-    <sys:String x:Key="LOCOpenPlaynite">Atidaryti Playnite</sys:String>
+    <sys:String x:Key="LOCOpenPlaynite">Atidaryti Nexus OS</sys:String>
     <sys:String x:Key="LOCProfileSettings">Profilio nustatymai</sys:String>
     <sys:String x:Key="LOCEmptyGameNameError">Žaidimo pavadinimas negali būti tuščias.</sys:String>
     <sys:String x:Key="LOCEmptyTrackingFolderError"></sys:String>
@@ -655,7 +655,7 @@ Prašome įtraukti nurodytą ID į klaidos pranešimą:</sys:String>
     <sys:String x:Key="LOCNoGamesFound">Nepavyko rasti žaidimų pagal paieškos/filtro kriterijus</sys:String>
     <sys:String x:Key="LOCNoItemsFound">Nerasta elementų</sys:String>
     <sys:String x:Key="LOCBackToDesktopMode">Perjungti į darbalaukio rėžimą</sys:String>
-    <sys:String x:Key="LOCExitPlaynite">Uždaryti Playnite</sys:String>
+    <sys:String x:Key="LOCExitPlaynite">Uždaryti Nexus OS</sys:String>
     <sys:String x:Key="LOCLibraries">Bibliotekos</sys:String>
     <sys:String x:Key="LOCUpdateAll">Naujinti viską</sys:String>
     <sys:String x:Key="LOCExtensionCreatedBy">Sukurta:</sys:String>
@@ -710,7 +710,7 @@ Prašome įtraukti nurodytą ID į klaidos pranešimą:</sys:String>
     <sys:String x:Key="LOCUpdateProgressCancelAsk"></sys:String>
     <sys:String x:Key="LOCBackgroundProgressCancelAskExit"></sys:String>
     <sys:String x:Key="LOCBackgroundProgressCancelAskSwitchMode"></sys:String>
-    <sys:String x:Key="LOCUpdateIsAvailableNotificationBody">Yra pasiekiamas Playnite atnaujinimas</sys:String>
+    <sys:String x:Key="LOCUpdateIsAvailableNotificationBody">Yra pasiekiamas Nexus OS atnaujinimas</sys:String>
     <sys:String x:Key="LOCThemeTestReloadList">Atnaujinti temų sąrašą</sys:String>
     <sys:String x:Key="LOCThemeTestApplySkin">Pritaikyti pasirinktą temą</sys:String>
     <sys:String x:Key="LOCThemeTestWatchChanges">Ieškoti failų pakeitimų</sys:String>
@@ -766,7 +766,7 @@ Prašome įtraukti nurodytą ID į klaidos pranešimą:</sys:String>
     <sys:String x:Key="LOCDescriptionSizeBytes">Įdiegties dydis nurodytas baitais.</sys:String>
     <sys:String x:Key="LOCReleaseDateTooltip"></sys:String>
     <sys:String x:Key="LOCDescriptionScoreValues">Vertė nuo 0 iki 100 arba tuščią kai nėra rezultato.</sys:String>
-    <sys:String x:Key="LOCPatreonDevelopMessage">Playnite kūrimą remia šie Patron ir Ko-fi nariai:</sys:String>
+    <sys:String x:Key="LOCPatreonDevelopMessage">Nexus OS kūrimą remia šie Patron ir Ko-fi nariai:</sys:String>
     <sys:String x:Key="LOCAboutContributorsMessage">Prie kodo, lokalizacijos ir kito tobulinimo prisidėjo:</sys:String>
     <sys:String x:Key="LOCCancelMonitoringAskTitle">Stabdyti žaidimo stebėjimą?</sys:String>
     <sys:String x:Key="LOCCancelMonitoringSetupAsk">Šiuo metu stebimas žaidimo įrašymo procesas. Ar norite tai nutraukti ir gražinti žadimą į ankstesnę būseną?</sys:String>
@@ -812,9 +812,9 @@ Prašome įtraukti nurodytą ID į klaidos pranešimą:</sys:String>
     <sys:String x:Key="LOCGeneralExtensionPackageError"></sys:String>
     <sys:String x:Key="LOCGeneralThemePackageError"></sys:String>
     <sys:String x:Key="LOCSpecificExtensionLoadError">Plėtinio &quot;{0}&quot; nepavyko tinkamai įkelti.</sys:String>
-    <sys:String x:Key="LOCSpecificExtensionLoadSDKError">Nepavyko įkelti plėtinio &quot;{0}&quot;, dabartinė Playnite versija nepalaikoma.</sys:String>
+    <sys:String x:Key="LOCSpecificExtensionLoadSDKError">Nepavyko įkelti plėtinio &quot;{0}&quot;, dabartinė Nexus OS versija nepalaikoma.</sys:String>
     <sys:String x:Key="LOCSpecificThemeLoadError">Temos &quot;{0}&quot; nepavyko tinkamai įkelti.</sys:String>
-    <sys:String x:Key="LOCSpecificThemeLoadSDKError">Nepavyko įkelti temos &quot;{0}&quot;, dabartinė Playnite versija nepalaikoma.</sys:String>
+    <sys:String x:Key="LOCSpecificThemeLoadSDKError">Nepavyko įkelti temos &quot;{0}&quot;, dabartinė Nexus OS versija nepalaikoma.</sys:String>
     <sys:String x:Key="LOCGeneralExtensionLoadError">Plėtinio nepavyko tinkamai įkelti.</sys:String>    
     <sys:String x:Key="LOCGeneralThemeLoadError">Temos nepavyko tinkamai įkelti.</sys:String>
     <sys:String x:Key="LOCGeneralExtensionInstallApiVersionFails">Tema/Plėtinys naudoja nepalaikomą API versiją.</sys:String>
@@ -892,7 +892,7 @@ Prašome įtraukti nurodytą ID į klaidos pranešimą:</sys:String>
     <sys:String x:Key="LOCAddonsThemesDesktop"></sys:String>
     <sys:String x:Key="LOCAddonsThemesFullscren"></sys:String>
     <sys:String x:Key="LOCAddonsSearching">Ieškoma...</sys:String>
-    <sys:String x:Key="LOCAddonErrorNotCompatible">Plėtinys nesuderinamas su šia Playnite versija.</sys:String>
+    <sys:String x:Key="LOCAddonErrorNotCompatible">Plėtinys nesuderinamas su šia Nexus OS versija.</sys:String>
     <sys:String x:Key="LOCAddonErrorDownloadFailed">Nepavyko atsiųsti plėtinio diegimo paketo.</sys:String>
     <sys:String x:Key="LOCAddonErrorManifestDownloadError">Nepavyko atsiųsti plėtinio diegimo manifesto failo.</sys:String>
     <sys:String x:Key="LOCAddonChangesRestart"></sys:String>

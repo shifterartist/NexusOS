@@ -4,7 +4,7 @@
     THIS FILE IS NOT PART OF THE THEME, DO NOT MODIFY!
     -->
     <sys:String x:Key="LanguageName">עברית</sys:String>
-    <sys:String x:Key="LOCLanguageSettingsLabel">שפת התצוגה של Playnite</sys:String>
+    <sys:String x:Key="LOCLanguageSettingsLabel">שפת התצוגה של Nexus OS</sys:String>
     <sys:String x:Key="LOCExitAppLabel">יציאה</sys:String>
     <sys:String x:Key="LOCFilterActiveLabel">מסנן פעיל</sys:String>
     <sys:String x:Key="LOCFilterInactiveLabel">מסנן כבוי</sys:String>
@@ -17,7 +17,7 @@
     <sys:String x:Key="LOCAboutSourceLink">קוד המקור ב-Github</sys:String>
     <sys:String x:Key="LOCAboutCreateDiagButton">צור חבילה מאבחנת</sys:String>
     <sys:String x:Key="LOCAboutSendDiagButton">שלח מידע מאבחן</sys:String>
-    <sys:String x:Key="LOCAboutWindowTitle">אודות Playnite</sys:String>
+    <sys:String x:Key="LOCAboutWindowTitle">אודות Nexus OS</sys:String>
     <sys:String x:Key="LOCAboutAuthor">נוצר על ידי Josef Němec</sys:String>
     <sys:String x:Key="LOCCategoryWindowTitle">הצמד קטגוריה</sys:String>
     <sys:String x:Key="LOCCategorySetButton">הגדר קטגוריות</sys:String>
@@ -54,7 +54,7 @@
     <sys:String x:Key="LOCCrashRestartPlaynite">הפעל מחדש את פליינייט</sys:String>
     <sys:String x:Key="LOCCrashRestartSafe">התחל מחדש במצב בטוח</sys:String>
     <sys:String x:Key="LOCCrashRestartSafeTooltip">משבית את כל הרחבות הצד השלישי ומשתמש בערכת נושא ברירת מחדל</sys:String>
-    <sys:String x:Key="LOCCrashClosePlaynite">צא מ-Playnite</sys:String>
+    <sys:String x:Key="LOCCrashClosePlaynite">צא מ-Nexus OS</sys:String>
     <sys:String x:Key="LOCCrashUserActionsDescription">פעולות שקרו לפני הקריסה (באנגלית):</sys:String>
     <sys:String x:Key="LOCLibraryManager">מנהל ספריה</sys:String>
     <sys:String x:Key="LOCGameRemoveAskTitle">הסר משחק(ים)?</sys:String>
@@ -790,7 +790,7 @@ https://playnite.link/cefstartup</sys:String>
     <sys:String x:Key="LOCDescriptionSizeBytes">נפח ההתקנה מוצג בביטים</sys:String>
     <sys:String x:Key="LOCReleaseDateTooltip">תאריך השחרור חייב להיות בתצורה 'שנה-חודש-יום'. ערכי החודש והיום יכולים להיות מושמטים.</sys:String>
     <sys:String x:Key="LOCDescriptionScoreValues">ערכים בין 0 ל 100 או ריק לללא ציון.</sys:String>
-    <sys:String x:Key="LOCPatreonDevelopMessage">פיתוח Playnite מתאפשר באמצעות תמיכה של הפטרונים וחברי Ko-fi הבאים:</sys:String>
+    <sys:String x:Key="LOCPatreonDevelopMessage">פיתוח Nexus OS מתאפשר באמצעות תמיכה של הפטרונים וחברי Ko-fi הבאים:</sys:String>
     <sys:String x:Key="LOCAboutContributorsMessage">תורמים לקוד, תרגום ואחרים לא בסדר כלשהו:</sys:String>
     <sys:String x:Key="LOCCancelMonitoringAskTitle">בטל ניטור משחקים?</sys:String>
     <sys:String x:Key="LOCCancelMonitoringSetupAsk">ניתור התקנה כרגע רץ, הרם ברצונך לבטל את התהליך ולהחזיר את המשחק למצבו הקודם?</sys:String>
@@ -870,7 +870,7 @@ https://playnite.link/cefstartup</sys:String>
 
 גרסה נוכחית: {1}
 גרסה חדשה: {2}</sys:String>
-    <sys:String x:Key="LOCUrlNavigationMessage" xml:space="preserve">אתם עומדים לעזוב את Playnite ולנווט לדף אינטרנט על ידי דפדפן ברירת המחדל. האם ברצונך להמשיך?
+    <sys:String x:Key="LOCUrlNavigationMessage" xml:space="preserve">אתם עומדים לעזוב את Nexus OS ולנווט לדף אינטרנט על ידי דפדפן ברירת המחדל. האם ברצונך להמשיך?
  
 {0}</sys:String>
     <sys:String x:Key="LOCGameImageSizeWarning" xml:space="preserve">תמונה/תמונות שנבחרו עשויות להיות גדולות מדי לביצוע מיטבי. שימוש בתמונות גדולות מאוד עלול לגרום לתגובה הרבה פחות טובה של ממשק המשתמש ולשיפור השימוש בזיכרון.
@@ -1126,7 +1126,7 @@ https://playnite.link/cefstartup</sys:String>
 
 במידה ונתקלת בתקלות גרפיות או תקלות תצוגה כלשהן בפליינייט, אנחנו ממליצים על כיבוי או הסרה לחלוטין של Nahimic.
 
-מידע נוסף זמין בכתובת https://playnite.link/nahimicsucksPlaynite (מידע באנגלית)</sys:String>
+מידע נוסף זמין בכתובת https://playnite.link/nahimicsucksNexus OS (מידע באנגלית)</sys:String>
     <sys:String x:Key="LOCElevatedProcessWarning" xml:space="preserve">פליינייט רץ עם הרשאות חזקות (כמו למשל administrator). דבר זה אינו מומלץ מכיוון שכל התוספים, המשחקים והתוכנות אפשר יופעלו דרך פליינייט יקבלו הרשאות כאלו גם כן!
 
 מידע נוסף זמין בכתובת https://playnite.link/adminfaq (מידע באנגלית)</sys:String>

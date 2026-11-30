@@ -4,7 +4,7 @@
     THIS FILE IS NOT PART OF THE THEME, DO NOT MODIFY!
     -->
     <sys:String x:Key="LanguageName">Português Brasileiro</sys:String>
-    <sys:String x:Key="LOCLanguageSettingsLabel">Idioma do Playnite</sys:String>
+    <sys:String x:Key="LOCLanguageSettingsLabel">Idioma do Nexus OS</sys:String>
     <sys:String x:Key="LOCExitAppLabel">Sair</sys:String>
     <sys:String x:Key="LOCFilterActiveLabel">Filtro ativado</sys:String>
     <sys:String x:Key="LOCFilterInactiveLabel">Filtro desativado</sys:String>
@@ -17,7 +17,7 @@
     <sys:String x:Key="LOCAboutSourceLink">Código fonte no GitHub</sys:String>
     <sys:String x:Key="LOCAboutCreateDiagButton">Criar pacote de diagnóstico</sys:String>
     <sys:String x:Key="LOCAboutSendDiagButton">Enviar informações de diagnóstico</sys:String>
-    <sys:String x:Key="LOCAboutWindowTitle">Sobre o Playnite</sys:String>
+    <sys:String x:Key="LOCAboutWindowTitle">Sobre o Nexus OS</sys:String>
     <sys:String x:Key="LOCAboutAuthor">Criado por Josef Němec</sys:String>
     <sys:String x:Key="LOCCategoryWindowTitle">Atribuir categorias</sys:String>
     <sys:String x:Key="LOCCategorySetButton">Definir categorias</sys:String>
@@ -49,10 +49,10 @@ Se quiser nos ajudar a corrigir este problema, envie as informações de diagnó
     <sys:String x:Key="LOCCrashSaveLog">Salvar arquivo de log</sys:String>
     <sys:String x:Key="LOCCrashSendDiag">Enviar diagnóstico</sys:String>
     <sys:String x:Key="LOCCrashReportIssue">Reportar Falha</sys:String>
-    <sys:String x:Key="LOCCrashRestartPlaynite">Reiniciar o Playnite</sys:String>
+    <sys:String x:Key="LOCCrashRestartPlaynite">Reiniciar o Nexus OS</sys:String>
     <sys:String x:Key="LOCCrashRestartSafe">Reiniciar no modo de segurança</sys:String>
     <sys:String x:Key="LOCCrashRestartSafeTooltip">Desabilitando todas as extensões de terceiros e usando o tema padrão.</sys:String>
-    <sys:String x:Key="LOCCrashClosePlaynite">Sair do Playnite</sys:String>
+    <sys:String x:Key="LOCCrashClosePlaynite">Sair do Nexus OS</sys:String>
     <sys:String x:Key="LOCCrashUserActionsDescription">Ações executadas antes do travamento (em inglês):</sys:String>
     <sys:String x:Key="LOCLibraryManager">Gerenciador da biblioteca</sys:String>
     <sys:String x:Key="LOCGameRemoveAskTitle">Remover jogo(s)?</sys:String>
@@ -171,7 +171,7 @@ Selecionar a opção &quot;adicionar a lista de exclusão&quot; impedirá que o 
     <sys:String x:Key="LOCSpecialThanks">Agradecimentos especiais</sys:String>
     <sys:String x:Key="LOCLicenseLabel">Licença</sys:String>
     <sys:String x:Key="LOCContributorsLabel">Colaboradores</sys:String>
-    <sys:String x:Key="LOCClosingPlaynite">Saindo do Playnite…</sys:String>
+    <sys:String x:Key="LOCClosingPlaynite">Saindo do Nexus OS…</sys:String>
     <sys:String x:Key="LOCToday">Hoje</sys:String>
     <sys:String x:Key="LOCYesterday">Ontem</sys:String>
     <sys:String x:Key="LOCMonday">Segunda-feira</sys:String>
@@ -214,7 +214,7 @@ Selecionar a opção &quot;adicionar a lista de exclusão&quot; impedirá que o 
     <sys:String x:Key="LOCMetaNoFieldsSelectedErrorMessage">Não há campos de metadados selecionados para download. Por favor, selecione pelo menos um e ative pelo menos um provedor de metadados para ele.</sys:String>
     <sys:String x:Key="LOCMetaSourceStore">Loja oficial</sys:String>
     <sys:String x:Key="LOCMetaSourceIGDB">IGDB</sys:String>
-    <sys:String x:Key="LOCMetaDescriptionFields">Selecione quais campos devem ser preenchidos automaticamente pelo Playnite e quais fontes devem ser usadas para obter os dados.</sys:String>
+    <sys:String x:Key="LOCMetaDescriptionFields">Selecione quais campos devem ser preenchidos automaticamente pelo Nexus OS e quais fontes devem ser usadas para obter os dados.</sys:String>
     <sys:String x:Key="LOCMetaIgdbContribNotif">Por favor, considere clicar no logo acima e contribuir com informações para o banco de dados do igdb.com para melhorar os dados utilizados pelo Playnite.</sys:String>
     <!--Progress string-->
     <sys:String x:Key="LOCProgressMetadata">Baixando metadados…</sys:String>
@@ -246,7 +246,7 @@ Selecionar a opção &quot;adicionar a lista de exclusão&quot; impedirá que o 
     <sys:String x:Key="LOCMenuAddGameInstalled">Escanear automaticamente…</sys:String>
     <sys:String x:Key="LOCMenuAddGameEmulated">Jogo emulado…</sys:String>
     <sys:String x:Key="LOCMenuAddWindowsStore">Aplicativo da Microsoft Store…</sys:String>
-    <sys:String x:Key="LOCMenuAbout">Sobre o Playnite</sys:String>
+    <sys:String x:Key="LOCMenuAbout">Sobre o Nexus OS</sys:String>
     <sys:String x:Key="LOCMenuIssues">Enviar comentários</sys:String>
     <sys:String x:Key="LOCMenuOpenFullscreen">Mudar para o modo tela cheia</sys:String>
     <sys:String x:Key="LOCMenuLinksTitle">Links</sys:String>
@@ -314,10 +314,10 @@ Selecionar a opção &quot;adicionar a lista de exclusão&quot; impedirá que o 
     <sys:String x:Key="LOCSettingsInvalidDBLocation">Local do arquivo do banco de dados inválido, o caminho correto do arquivo deve ser configurado.</sys:String>
     <sys:String x:Key="LOCSettingsInvalidAccountName">O nome da conta não pode estar vazio.</sys:String>
     <sys:String x:Key="LOCSettingsDownloadMetadataOnImport">Baixar metadados depois de importar jogos</sys:String>
-    <sys:String x:Key="LOCSettingsStartMinimized">Abrir o Playnite minimizado</sys:String>
-    <sys:String x:Key="LOCSettingsStartOnBoot">Abrir o Playnite quando o seu computador for iniciado</sys:String>
+    <sys:String x:Key="LOCSettingsStartMinimized">Abrir o Nexus OS minimizado</sys:String>
+    <sys:String x:Key="LOCSettingsStartOnBoot">Abrir o Nexus OS quando o seu computador for iniciado</sys:String>
     <sys:String x:Key="LOCSettingsStartOnBootClosedToTray">Iniciar minimizado para a bandeja</sys:String>
-    <sys:String x:Key="LOCSettingsStartOnBootRegistrationError">Falha ao registrar o Playnite para ser executado ao iniciar o sistema.</sys:String>
+    <sys:String x:Key="LOCSettingsStartOnBootRegistrationError">Falha ao registrar o Nexus OS para ser executado ao iniciar o sistema.</sys:String>
     <sys:String x:Key="LOCSettingsStartInFullscreen">Abrir no modo tela inteira</sys:String>
     <sys:String x:Key="LOCSettingsAsyncImageLoading">Carregamento de imagens assíncrono</sys:String>
     <sys:String x:Key="LOCSettingsAsyncImageLoadingTooltip">Melhora a suavidade da rolagem nas listas de jogos, mas as imagens podem carregar mais lentamente.</sys:String>
@@ -343,31 +343,31 @@ Selecionar a opção &quot;adicionar a lista de exclusão&quot; impedirá que o 
     <sys:String x:Key="LOCSettingsSkinColorFullscreen">Perfil do tema em tela cheia</sys:String>
     <sys:String x:Key="LOCSettingsDBLocation">Local do banco de dados</sys:String>
     <sys:String x:Key="LOCSettingsLoginStatus">Estado da sessão:</sys:String>
-    <sys:String x:Key="LOCSettingsWindowTitle">Configurações do Playnite</sys:String>
+    <sys:String x:Key="LOCSettingsWindowTitle">Configurações do Nexus OS</sys:String>
     <sys:String x:Key="LOCSettingsClearWebCache">Limpar o cache web</sys:String>
     <sys:String x:Key="LOCSettingsClearWebCacheTooltip">Pode resolver problemas encontrados ao vincular contas.</sys:String>
     <sys:String x:Key="LOCSettingsShowTray">Mostrar ícone da bandeja de sistema</sys:String>
-    <sys:String x:Key="LOCSettingsMinimizeToTray">Minimizar Playnite para a bandeja de sistema</sys:String>
-    <sys:String x:Key="LOCSettingsCloseToTray">Minimizar Playnite para a bandeja de sistema quando a janela for fechada</sys:String>
+    <sys:String x:Key="LOCSettingsMinimizeToTray">Minimizar Nexus OS para a bandeja de sistema</sys:String>
+    <sys:String x:Key="LOCSettingsCloseToTray">Minimizar Nexus OS para a bandeja de sistema quando a janela for fechada</sys:String>
     <sys:String x:Key="LOCSettingsAfterGameStart">Ao iniciar um jogo:</sys:String>
     <sys:String x:Key="LOCSettingsAfterGameClose">Ao fechar um jogo:</sys:String>
     <sys:String x:Key="LOCSettingsPlaytimeUseDaysFormatLabel">Formatar tempo jogado para indicar o número de dias jogados</sys:String>
     <sys:String x:Key="LOCSettingsDatesFormatsLabel">Formatos de datas:</sys:String>
     <sys:String x:Key="LOCSettingsClearCacheWarn">Todas as contas de serviços configuradas serão desvinculadas. Será necessário reiniciar o aplicativo, você deseja continuar?</sys:String>
     <sys:String x:Key="LOCSettingsClearCacheTitle">Limpar o cache?</sys:String>
-    <sys:String x:Key="LOCSettingsSkinChangeRestart">É necessário reiniciar o Playnite para aplicar um novo tema</sys:String>
+    <sys:String x:Key="LOCSettingsSkinChangeRestart">É necessário reiniciar o Nexus OS para aplicar um novo tema</sys:String>
     <sys:String x:Key="LOCSettingsGetThemes">Baixar mais temas</sys:String>
     <sys:String x:Key="LOCSettingsCreateThemes">Como criar um novo tema</sys:String>
     <sys:String x:Key="LOCSettingsGetExtensions">Obter mais extensões</sys:String>
     <sys:String x:Key="LOCSettingsCreateExtensions">Criar uma nova extensão</sys:String>
-    <sys:String x:Key="LOCSettingsCreateLocalization">Ajude-nos a traduzir Playnite</sys:String>
-    <sys:String x:Key="LOCSettingsRestartAskMessage" xml:space="preserve">Playnite precisar ser reiniciado para aplicar as novas configurações. Reiniciar agora?
+    <sys:String x:Key="LOCSettingsCreateLocalization">Ajude-nos a traduzir Nexus OS</sys:String>
+    <sys:String x:Key="LOCSettingsRestartAskMessage" xml:space="preserve">Nexus OS precisar ser reiniciado para aplicar as novas configurações. Reiniciar agora?
 
 Reiniciar cancelará qualquer tarefa ativa (downloads) atualmente em andamento.</sys:String>
-    <sys:String x:Key="LOCSettingsRestartTitle">Reiniciar o Playnite?</sys:String>
-    <sys:String x:Key="LOCSettingsDBPathNotification" xml:space="preserve">Playnite não pode mover os arquivos da biblioteca automaticamente. Você deve mover/copiar os arquivos manualmente antes de alterar o local. Se não houver nenhuma biblioteca no local selecionado, uma nova será criada.
+    <sys:String x:Key="LOCSettingsRestartTitle">Reiniciar o Nexus OS?</sys:String>
+    <sys:String x:Key="LOCSettingsDBPathNotification" xml:space="preserve">Nexus OS não pode mover os arquivos da biblioteca automaticamente. Você deve mover/copiar os arquivos manualmente antes de alterar o local. Se não houver nenhuma biblioteca no local selecionado, uma nova será criada.
 
-O novo local do banco de dados não será utilizado até Playnite ser reiniciado.</sys:String>
+O novo local do banco de dados não será utilizado até Nexus OS ser reiniciado.</sys:String>
     <sys:String x:Key="LOCSettingsClosePlaytimeNotif">O tempo de jogo não será gravado se a ação de fechar for definida.</sys:String>
     <sys:String x:Key="LOCSettingsFullscreenRows">Número de linhas</sys:String>
     <sys:String x:Key="LOCSettingsFullscreenColumns">Número de colunas</sys:String>
@@ -375,7 +375,7 @@ O novo local do banco de dados não será utilizado até Playnite ser reiniciado
     <sys:String x:Key="LOCSettingsFullscreenBackgroundOnMainScreen">Mostrar imagem de fundo na tela principal</sys:String>
     <sys:String x:Key="LOCBackgroundImageScreenOptionTooltip" xml:space="preserve">Não se aplica retroativamente a jogos existentes sem baixar novamente os metadados.</sys:String>
     <sys:String x:Key="LOCSettingsPlaytimeImportMode">Importar tempo jogado de jogos na biblioteca:</sys:String>
-    <sys:String x:Key="LOCSettingsPlaytimeImportModeTooltip" xml:space="preserve">Configura quando o Playnite deve importar o tempo de jogo relatado pelos plugins da biblioteca para jogos no banco de dados do Playnite. O suporte pelos plugins da biblioteca responsáveis por lidar com o(s) jogo(s) é necessário para poder usar este recurso.
+    <sys:String x:Key="LOCSettingsPlaytimeImportModeTooltip" xml:space="preserve">Configura quando o Nexus OS deve importar o tempo de jogo relatado pelos plugins da biblioteca para jogos no banco de dados do Playnite. O suporte pelos plugins da biblioteca responsáveis por lidar com o(s) jogo(s) é necessário para poder usar este recurso.
 
 Sempre: Importe o tempo de jogo para jogos recém-importados e para jogos existentes no banco de dados do Playnite.
 Somente para jogos recém-importados: Importe o tempo de jogo somente para novos jogos importados.
@@ -413,7 +413,7 @@ Nunca: Não importe o tempo de jogo sob nenhuma circunstância.</sys:String>
     <sys:String x:Key="LOCSettingsTextRenderingMode">Modo de renderização de texto</sys:String>
     <sys:String x:Key="LOCSettingsTextRenderingNotice">Atualmente, as opções de renderização e formatação de texto não se aplicam ao texto na descrição dos jogos.</sys:String>
     <sys:String x:Key="LOCSettingsImmediateBackgroundDownload">Pré-carregar imagens de fundo</sys:String>
-    <sys:String x:Key="LOCSettingsImmediateBackgroundDownloadTooltip" xml:space="preserve">Se habilitado, o Playnite baixará as imagens de fundo enquanto baixa os metadados. Mais espaço em disco será usado e disponibilizando as imagens mesmo quando estiver offline.
+    <sys:String x:Key="LOCSettingsImmediateBackgroundDownloadTooltip" xml:space="preserve">Se habilitado, o Nexus OS baixará as imagens de fundo enquanto baixa os metadados. Mais espaço em disco será usado e disponibilizando as imagens mesmo quando estiver offline.
  
 Se desabilitado, as imagens de fundo só serão baixadas quando necessário. Menos espaço será usado, mas pode resultar em atrasos na exibição das imagens e algumas imagens podem não estar disponíveis quando estiver offline.</sys:String>
     <sys:String x:Key="LOCSettingsAutoCloseLauncherOption">Fechar automaticamente lançadores de terceiros ao sair do jogo</sys:String>
@@ -453,9 +453,9 @@ Esta opção também pode ser alterada nas configurações do aplicativo.</sys:S
     <sys:String x:Key="LOCEmuWizardWindowTitle">Assistente de importação de emuladores</sys:String>
     <sys:String x:Key="LOCEmuWizardIntro">Este assistente irá guiá-lo no processo de baixar e importar emuladores de consoles e jogos de console emulados.</sys:String>
     <sys:String x:Key="LOCEmuWizardNotice">Tenha em mente que você sempre pode adicionar outros emuladores e/ou jogos mais tarde através do menu principal (no menu &quot;Biblioteca&quot; para configurações de emuladores e no menu &quot;Adicionar jogos&quot; para jogos emulados).</sys:String>
-    <sys:String x:Key="LOCEmuDownloadDescription">Abaixo está alista de emuladores que Playnite pode reconhecer e configurar automaticamente. Você pode baixar os instaladores de seus respectivos websites. Depois de ter os emuladores instalados (manualmente), você pode importa-los no diálogo de configuração de emulador.</sys:String>
-    <sys:String x:Key="LOCEmuWizardEmuImportIntro">Você pode importar qualquer emulador que esteja instalado em seu computador clicando no botão 'Detectar automaticamente da pasta…'. Playnite irá pesquisar a pasta selecionada por qualquer emulador conhecido e fornecerá a opção de importá-los. Você pode usar este botão várias vezes para importar emuladores de pastas diferentes. Emuladores serão adicionados na parte inferior da lista atual.</sys:String>
-    <sys:String x:Key="LOCEmuWizardGameImportIntro">Você pode importar jogos clicando no botão 'Escanear Pasta Usando Emulador'. Selecionando o emulador apropriado dirá para Playnite quais tipos de arquivo devem ser escaneados e importados. Você pode usar este botão várias vezes para importar jogos de pastas diferentes. Jogos serão adicionados na parte inferior da lista atual.</sys:String>
+    <sys:String x:Key="LOCEmuDownloadDescription">Abaixo está alista de emuladores que Nexus OS pode reconhecer e configurar automaticamente. Você pode baixar os instaladores de seus respectivos websites. Depois de ter os emuladores instalados (manualmente), você pode importa-los no diálogo de configuração de emulador.</sys:String>
+    <sys:String x:Key="LOCEmuWizardEmuImportIntro">Você pode importar qualquer emulador que esteja instalado em seu computador clicando no botão 'Detectar automaticamente da pasta…'. Nexus OS irá pesquisar a pasta selecionada por qualquer emulador conhecido e fornecerá a opção de importá-los. Você pode usar este botão várias vezes para importar emuladores de pastas diferentes. Emuladores serão adicionados na parte inferior da lista atual.</sys:String>
+    <sys:String x:Key="LOCEmuWizardGameImportIntro">Você pode importar jogos clicando no botão 'Escanear Pasta Usando Emulador'. Selecionando o emulador apropriado dirá para Nexus OS quais tipos de arquivo devem ser escaneados e importados. Você pode usar este botão várias vezes para importar jogos de pastas diferentes. Jogos serão adicionados na parte inferior da lista atual.</sys:String>
     <sys:String x:Key="LOCEmuWizardNoEmulatorWarning">Não há emuladores selecionados para importação. Você não poderá importar automaticamente nenhum jogo emulado sem configurar os emuladores primeiro. Tem certeza de que deseja continuar e sair do processo de importação?</sys:String>
     <sys:String x:Key="LOCEmuWizardNoEmulatorForGamesWarning">Não há emuladores configurados no Playnite. Você não pode importar jogos sem antes configurar o emulador e selecionar os tipos de arquivo apropriados. Deseja adicionar alguns emuladores agora?</sys:String>
     <sys:String x:Key="LOCEmuWizardButtonScanGames">Escanear pasta usando um emulador</sys:String>
@@ -466,11 +466,11 @@ Esta opção também pode ser alterada nas configurações do aplicativo.</sys:S
     <sys:String x:Key="LOCEmuWizardScanningSpecific">Escaneando {0}…</sys:String>
     <!--FirstTime Wizard-->
     <sys:String x:Key="LOCFirstWindowTitle">Configuração inicial</sys:String>
-    <sys:String x:Key="LOCFirstIntro" xml:space="preserve">Este assistente irá guiá-lo no processo de importação e configuração automático de bibliotecas de jogos externas. O Playnite pode importar jogos automaticamente de vários serviços, como Steam ou GOG, além de manter a sua biblioteca atualizada, atualizando automaticamente quando a aplicação é iniciada.
+    <sys:String x:Key="LOCFirstIntro" xml:space="preserve">Este assistente irá guiá-lo no processo de importação e configuração automático de bibliotecas de jogos externas. O Nexus OS pode importar jogos automaticamente de vários serviços, como Steam ou GOG, além de manter a sua biblioteca atualizada, atualizando automaticamente quando a aplicação é iniciada.
 
-Tenha em mente que você pode adicionar qualquer jogo personalizado de qualquer plataforma manualmente através do botão 'Playnite' no menu principal.</sys:String>
+Tenha em mente que você pode adicionar qualquer jogo personalizado de qualquer plataforma manualmente através do botão 'Nexus OS' no menu principal.</sys:String>
     <sys:String x:Key="LOCFirstExternalTitle">Integração com a biblioteca</sys:String>
-    <sys:String x:Key="LOCFirstImportIntroduction" xml:space="preserve">Abaixo temos uma lista curada de algumas integrações de biblioteca que o Playnite suporta. Por favor selecione as que você deseja instalar.
+    <sys:String x:Key="LOCFirstImportIntroduction" xml:space="preserve">Abaixo temos uma lista curada de algumas integrações de biblioteca que o Nexus OS suporta. Por favor selecione as que você deseja instalar.
 
 Mais integrações poderão ser instaladas posteriormente a partir do menu de &quot;Extensões&quot;.</sys:String>
     <sys:String x:Key="LOCFirstConfigFinishedTitle">Configuração concluída</sys:String>
@@ -606,7 +606,7 @@ Anexe a seguinte ID ao seu relatório de falha:</sys:String>
 {2}</sys:String>
     <sys:String x:Key="LOCURLFormatError">Não foi possível abrir o link, o URL não está em um formato válido.</sys:String>
     <sys:String x:Key="LOCAppStartupError">Falha ao iniciar o aplicativo.</sys:String>
-    <sys:String x:Key="LOCCefSharpInitError" xml:space="preserve">Falha ao inicializar a visualização do componente da web. Playnite não pode continuar com o processo de inicialização.
+    <sys:String x:Key="LOCCefSharpInitError" xml:space="preserve">Falha ao inicializar a visualização do componente da web. Nexus OS não pode continuar com o processo de inicialização.
 
 Mais informações em https://playnite.link/cefstartup</sys:String>
     <sys:String x:Key="LOCEmulatorImportNoDefinitionsError">Não foi possível importar os emuladores devido ao arquivo de definição ausente ou corrompido.</sys:String>
@@ -625,7 +625,7 @@ Mais informações em https://playnite.link/cefstartup</sys:String>
     <sys:String x:Key="LOCScanFolder">Escanear pasta…</sys:String>
     <sys:String x:Key="LOCDetectInstalled">Detectar instalação</sys:String>
     <sys:String x:Key="LOCBrowse">Procurar…</sys:String>
-    <sys:String x:Key="LOCOpenPlaynite">Abrir o Playnite</sys:String>
+    <sys:String x:Key="LOCOpenPlaynite">Abrir o Nexus OS</sys:String>
     <sys:String x:Key="LOCProfileSettings">Configurações do perfil</sys:String>
     <sys:String x:Key="LOCEmptyGameNameError">O nome do jogo não pode estar vazio..</sys:String>
     <sys:String x:Key="LOCEmptyTrackingFolderError">Diretório de monitoramento de ação de jogo não pode estar vazia.</sys:String>
@@ -673,7 +673,7 @@ Mais informações em https://playnite.link/cefstartup</sys:String>
     <sys:String x:Key="LOCNoGamesFound">Não foram encontrados jogos para os critérios de pesquisa/filtragem especificados</sys:String>
     <sys:String x:Key="LOCNoItemsFound">Nenhum item encontrado</sys:String>
     <sys:String x:Key="LOCBackToDesktopMode">Mudar para o modo janela</sys:String>
-    <sys:String x:Key="LOCExitPlaynite">Sair do Playnite</sys:String>
+    <sys:String x:Key="LOCExitPlaynite">Sair do Nexus OS</sys:String>
     <sys:String x:Key="LOCLibraries">Bibliotecas</sys:String>
     <sys:String x:Key="LOCUpdateAll">Atualizar tudo</sys:String>
     <sys:String x:Key="LOCExtensionCreatedBy">Criada por:</sys:String>
@@ -726,9 +726,9 @@ Mais informações em https://playnite.link/cefstartup</sys:String>
     <sys:String x:Key="LOCUpdateNoNewUpdateMessage">Nenhuma nova versão encontrada, você está na mais recente.</sys:String>
     <sys:String x:Key="LOCGeneralUpdateFailMessage">Falha ao baixar e instalar a atualização.</sys:String>
     <sys:String x:Key="LOCUpdateProgressCancelAsk">Alguma tarefa de plano de fundo está atualmente em andamento. Deseja cancelar e continuar com a atualização?</sys:String>
-    <sys:String x:Key="LOCBackgroundProgressCancelAskExit">Alguma tarefa de plano de fundo está atualmente em andamento. Deseja cancelar e e sair do Playnite?</sys:String>
+    <sys:String x:Key="LOCBackgroundProgressCancelAskExit">Alguma tarefa de plano de fundo está atualmente em andamento. Deseja cancelar e e sair do Nexus OS?</sys:String>
     <sys:String x:Key="LOCBackgroundProgressCancelAskSwitchMode">Alguma tarefa de plano de fundo está atualmente em andamento. Alternar modos cancelará a tarefa, quer alterar de qualquer forma?</sys:String>
-    <sys:String x:Key="LOCUpdateIsAvailableNotificationBody">Uma atualização para o Playnite está disponível</sys:String>
+    <sys:String x:Key="LOCUpdateIsAvailableNotificationBody">Uma atualização para o Nexus OS está disponível</sys:String>
     <sys:String x:Key="LOCThemeTestReloadList">Recarregar lista de temas</sys:String>
     <sys:String x:Key="LOCThemeTestApplySkin">Aplicar o tema selecionado</sys:String>
     <sys:String x:Key="LOCThemeTestWatchChanges">Verificar alterações em arquivos</sys:String>
@@ -784,7 +784,7 @@ Mais informações em https://playnite.link/cefstartup</sys:String>
     <sys:String x:Key="LOCDescriptionSizeBytes">O tamanho da instalação é indicado em bytes.</sys:String>
     <sys:String x:Key="LOCReleaseDateTooltip">A data de lançamento precisa estar no formato &quot;ano-mês-dia&quot;. Os campos de mês e dia podem ser omitidos.</sys:String>
     <sys:String x:Key="LOCDescriptionScoreValues">Valores de 0 a 100. Deixe vazio para não definir uma avaliação.</sys:String>
-    <sys:String x:Key="LOCPatreonDevelopMessage">O desenvolvimento do Playnite é apoiado por estes patronos:</sys:String>
+    <sys:String x:Key="LOCPatreonDevelopMessage">O desenvolvimento do Nexus OS é apoiado por estes patronos:</sys:String>
     <sys:String x:Key="LOCAboutContributorsMessage">Programadores, tradutores e demais colaboradores sem uma ordem específica:</sys:String>
     <sys:String x:Key="LOCCancelMonitoringAskTitle">Cancelar o monitoramento do jogo?</sys:String>
     <sys:String x:Key="LOCCancelMonitoringSetupAsk">O monitoramento de instalação está atualmente em execução. Você deseja cancelar o processo e retornar o jogo ao estado anterior?</sys:String>
@@ -826,13 +826,13 @@ Mais informações em https://playnite.link/cefstartup</sys:String>
     <sys:String x:Key="LOCPLaytime100to500">100 a 500 horas</sys:String>
     <sys:String x:Key="LOCPLaytime500to1000">500 a 1000 horas</sys:String>
     <sys:String x:Key="LOCPLaytime1000plus">1000+</sys:String>
-    <sys:String x:Key="LOCExtInstallationRestartNotif">Playnite precisa ser reiniciado para completar a instalação. Deseja reiniciar agora?</sys:String>
+    <sys:String x:Key="LOCExtInstallationRestartNotif">Nexus OS precisa ser reiniciado para completar a instalação. Deseja reiniciar agora?</sys:String>
     <sys:String x:Key="LOCGeneralExtensionPackageError">Extensão não foi empacotada corretamente.</sys:String>
     <sys:String x:Key="LOCGeneralThemePackageError">O tema não foi empacotado corretamente.</sys:String>
     <sys:String x:Key="LOCSpecificExtensionLoadError">Falha ao carregar extensão &quot;{0}&quot;.</sys:String>
-    <sys:String x:Key="LOCSpecificExtensionLoadSDKError">Impossível carregar  extensão &quot;{0}&quot; , versão atual do Playnite não suportada.</sys:String>
+    <sys:String x:Key="LOCSpecificExtensionLoadSDKError">Impossível carregar  extensão &quot;{0}&quot; , versão atual do Nexus OS não suportada.</sys:String>
     <sys:String x:Key="LOCSpecificThemeLoadError">Falha ao carregar tema &quot;{0}&quot;</sys:String>
-    <sys:String x:Key="LOCSpecificThemeLoadSDKError">Impossível carregar  tema &quot;{0}&quot; , versão atual do Playnite não suportada.</sys:String>
+    <sys:String x:Key="LOCSpecificThemeLoadSDKError">Impossível carregar  tema &quot;{0}&quot; , versão atual do Nexus OS não suportada.</sys:String>
     <sys:String x:Key="LOCGeneralExtensionLoadError">Falha ao carregar extensão.</sys:String>    
     <sys:String x:Key="LOCGeneralThemeLoadError">Falha ao carregar tema.</sys:String>
     <sys:String x:Key="LOCGeneralExtensionInstallApiVersionFails">O tema ou extensão está usando uma versão não compatível da API.</sys:String>
@@ -864,7 +864,7 @@ Versão {2}</sys:String>
 
 Versão atual: {1}
 Nova versão: {2}</sys:String>
-    <sys:String x:Key="LOCUrlNavigationMessage" xml:space="preserve">Você está prestes a deixar o Playnite e abrir a seguinte página da web usando o seu navegador padrão. Você deseja continuar?
+    <sys:String x:Key="LOCUrlNavigationMessage" xml:space="preserve">Você está prestes a deixar o Nexus OS e abrir a seguinte página da web usando o seu navegador padrão. Você deseja continuar?
  
 {0}</sys:String>
     <sys:String x:Key="LOCGameImageSizeWarning" xml:space="preserve">As imagens selecionadas podem ser grandes demais para desempenho ideal. O uso de imagens muito grandes pode resultar em uma perda significativa na responsividade da interface e um aumento no uso de memória.
@@ -913,7 +913,7 @@ O reinicio da aplicação será necessário para terminar o processo. Você dese
     <sys:String x:Key="LOCCommonLinksForum">Fórum</sys:String>
     <sys:String x:Key="LOCCommonLinksNews">Notícias</sys:String>
     <sys:String x:Key="LOCCommonLinksStorePage">Página na loja</sys:String>
-    <sys:String x:Key="LOCFullscreenFirstTimeError">A configuração inicial não foi concluída. O Playnite irá reiniciar no modo janela para que o processo seja concluído.</sys:String>
+    <sys:String x:Key="LOCFullscreenFirstTimeError">A configuração inicial não foi concluída. O Nexus OS irá reiniciar no modo janela para que o processo seja concluído.</sys:String>
     <sys:String x:Key="LOCQuickFilterRecentlyPlayed">Jogados recentemente</sys:String>
     <sys:String x:Key="LOCQuickFilterFavorites">Favoritos</sys:String>
     <sys:String x:Key="LOCQuickFilterMostPlayed">Mais jogados</sys:String>
@@ -1008,14 +1008,14 @@ Se você deseja instalar ou desinstalar integrações adicionais, use a opção 
     <sys:String x:Key="LOCConfigure">Configurar</sys:String>
     <sys:String x:Key="LOCFilterPresetSave">Salvar predefinição</sys:String>
     <sys:String x:Key="LOCSettingsMinimizeAfterStartingGame">Minimizar após iniciar o jogo</sys:String>
-    <sys:String x:Key="LOCSettingsMinimizeAfterStartingGameDescription" xml:space="preserve">Minimize o Playnite após um jogo ser iniciado.
+    <sys:String x:Key="LOCSettingsMinimizeAfterStartingGameDescription" xml:space="preserve">Minimize o Nexus OS após um jogo ser iniciado.
 
 Desabilitar essa opção pode levar a problemas com os jogos não recebendo comandos ao iniciar!</sys:String>
     <sys:String x:Key="LOCSettingsFontSize">Tamanho da fonte</sys:String>
     <sys:String x:Key="LOCSettingsFontSizeSmall">Tamanho da fonte pequena</sys:String>
     <sys:String x:Key="LOCSettingsControllerApi">Ativar suporte a API para controles de jogo</sys:String>
     <sys:String x:Key="LOCSettingsXInputProcessing">Suporte para controles de jogo</sys:String>
-    <sys:String x:Key="LOCSettingsXInputProcessingDescription" xml:space="preserve">Se desativado, o Playnite não aceitará nenhuma entrada do controle de jogo.
+    <sys:String x:Key="LOCSettingsXInputProcessingDescription" xml:space="preserve">Se desativado, o Nexus OS não aceitará nenhuma entrada do controle de jogo.
         
 Desative se você usar ferramentas que traduzem entradas de controle de jogo para inserir mouse/teclados, e você está recebendo entradas duplas no Playnite.</sys:String>
     <sys:String x:Key="LOCSettingsShowItemsMainMenuHeader">Mostrar itens no menu principal:</sys:String>
@@ -1025,7 +1025,7 @@ Desative se você usar ferramentas que traduzem entradas de controle de jogo par
     <sys:String x:Key="LOCSettingsSwapConfirmCancelButtonsDescriptions">Inverte o botão A/B para confirmação e cancelamento.</sys:String>
     <sys:String x:Key="LOCSettingsPrimaryControllerOnly">Apenas o controlador primário</sys:String>
     <sys:String x:Key="LOCSettingsPrimaryControllerOnlyDescription">Apenas aceitar as entradas do controlador primário quando habilitado.</sys:String>
-    <sys:String x:Key="LOCSettingsRefocusOnGuidButton">O botão Guia foca no Playnite</sys:String>
+    <sys:String x:Key="LOCSettingsRefocusOnGuidButton">O botão Guia foca no Nexus OS</sys:String>
     <sys:String x:Key="LOCSettingsRefocusOnGuidButtonOnlyWhenNoGame">Focar apenas se nenhum jogo estiver em execução</sys:String>
     <sys:String x:Key="LOCSettingsInterfaceVolume">Volume da interface</sys:String>
     <sys:String x:Key="LOCSettingsMusiVolume">Volume em segundo plano</sys:String>
@@ -1099,7 +1099,7 @@ Se você começar a experienciar problemas após a instalação de um tema ou ex
     <sys:String x:Key="LOCEmuSaveScanConfig">Salvar como uma configuração de escaneamento automático</sys:String>
     <sys:String x:Key="LOCEmuSaveScanConfigTooltip">Salve a configuração para um uso posterior durante a atualização da biblioteca. Configurações salvas podem ser gerenciadas pelo menu de &quot;configurar emuladores&quot;.</sys:String>
     <sys:String x:Key="LOCEmuImportWithRelativePaths">Importar usando caminhos relativos</sys:String>
-    <sys:String x:Key="LOCEmuImportWithRelativePathsTooltip">Se possível, importar arquivos de jogos usando caminhos relativos à pasta de instalação do Playnite ou à pasta de instalação do emulador.</sys:String>
+    <sys:String x:Key="LOCEmuImportWithRelativePathsTooltip">Se possível, importar arquivos de jogos usando caminhos relativos à pasta de instalação do Nexus OS ou à pasta de instalação do emulador.</sys:String>
     <sys:String x:Key="LOCEmuImportScanSubfolders">Analisar subpastas</sys:String>
     <sys:String x:Key="LOCEmuImportScanInsideArchives">Analisar dentro dos arquivos</sys:String>
     <sys:String x:Key="LOCEmuMergeRelatedFiles">Combine arquivos relacionados</sys:String>
@@ -1119,15 +1119,15 @@ Se você começar a experienciar problemas após a instalação de um tema ou ex
     <sys:String x:Key="LOCSortingNameAutofillButton">Preencher Nome de Classificação para jogos que não possuam nenhum</sys:String>
     <sys:String x:Key="LOCSettingsSortingLabel">Classificação</sys:String>
     <sys:String x:Key="LOCSortingNameAutofillProgress">Preenchendo valores de Nome de Classificação…</sys:String>
-    <sys:String x:Key="LOCNahimicServiceWarning" xml:space="preserve">Serviço Nahimic foi detectado rodando em seu sistema. Sabemos que serviço causa problemas de renderização no Playnite (e outros apps).
+    <sys:String x:Key="LOCNahimicServiceWarning" xml:space="preserve">Serviço Nahimic foi detectado rodando em seu sistema. Sabemos que serviço causa problemas de renderização no Nexus OS (e outros apps).
 
-Se você tiver quaisquer problemas de renderização ou gráficos corrompidos no Playnite, recomendamos desabilitá-lo ou desinstalá-lo completamente o serviço Nahimic.
+Se você tiver quaisquer problemas de renderização ou gráficos corrompidos no Nexus OS, recomendamos desabilitá-lo ou desinstalá-lo completamente o serviço Nahimic.
 
 Mais informações em https://playnite.link/nahimicsucks</sys:String>
-    <sys:String x:Key="LOCElevatedProcessWarning" xml:space="preserve">Playnite está rodando com privilégios elevados (como administrador). Não é a recomendação já que dá privilégios elevados para todas as extensões instaladas e todos os jogos/apps iniciados pelo Playnite!
+    <sys:String x:Key="LOCElevatedProcessWarning" xml:space="preserve">Nexus OS está rodando com privilégios elevados (como administrador). Não é a recomendação já que dá privilégios elevados para todas as extensões instaladas e todos os jogos/apps iniciados pelo Nexus OS!
 
 Mais informações em https://playnite.link/adminfaq</sys:String>
-    <sys:String x:Key="LOCElevatedProcessWarningShowOption">Mostrar aviso se Playnite estiver rodando com privilégios elevados</sys:String>
+    <sys:String x:Key="LOCElevatedProcessWarningShowOption">Mostrar aviso se Nexus OS estiver rodando com privilégios elevados</sys:String>
     <sys:String x:Key="LOCInstallSizeScanUseSizeOnDiskOption">Obter o tamanho real na unidade de armazenamento ao calcular o tamanho dos jogos</sys:String>
     <sys:String x:Key="LOCInstallSizeScanUseSizeOnDiskOptionTooltip" xml:space="preserve">Se ativado, as varreduras serão mais lentas e obterão o tamanho real que os arquivos ocupam na unidade de armazenamento.
 Se desativado, as varreduras serão mais rápidas e utilizarão o tamanho dos próprios arquivos.</sys:String>
@@ -1142,7 +1142,7 @@ Suporte somente para: Google Drive, DropBox, OneDrive</sys:String>
     <sys:String x:Key="LOCEmuUseSimplifiedOnlineFileScanTooltip">Arquivos serão importados, mas usando método menos preciso que não requer que o conteúdo do arquivo seja baixado.</sys:String>
     <sys:String x:Key="LOCMetadatSetAllFieldsToValue">Aplicar a todos</sys:String>
     <sys:String x:Key="LOCOverrideInstallState">Sobrescrever estado da instalação</sys:String>
-    <sys:String x:Key="LOCOverrideInstallStateTooltip" xml:space="preserve">Quando definido, o Playnite ignorará o estado de instalação (incluindo o diretório de instalação) definido pelo plugin de integração que importa esse jogo.
+    <sys:String x:Key="LOCOverrideInstallStateTooltip" xml:space="preserve">Quando definido, o Nexus OS ignorará o estado de instalação (incluindo o diretório de instalação) definido pelo plugin de integração que importa esse jogo.
         
 Esta opção pode não funcionar totalmente com plugins que usam método específico de importação de jogos, a menos que levem esta opção em conta.</sys:String>
     <sys:String x:Key="LOCOptionOnlyManually">Apenas manualmente</sys:String>
@@ -1189,7 +1189,7 @@ SHIFT-ENTER: abrir menu de itens</sys:String>
     <sys:String x:Key="LOCSearchSettingsDefaultKeyword">Palavras-chave padrão</sys:String>
     <sys:String x:Key="LOCSearchSettingsCustomKeyword">Palavra-chave personalizada</sys:String>
     <sys:String x:Key="LOCSearchSettingsSystemWideShortcut">Atalho de sistema</sys:String>
-    <sys:String x:Key="LOCSearchTitle">Pesquisa Playnite</sys:String>
+    <sys:String x:Key="LOCSearchTitle">Pesquisa Nexus OS</sys:String>
     <sys:String x:Key="LOCExtensionSettingsMenu">Configurações de extensão</sys:String>
     <sys:String x:Key="LOCExclusions">Exclusões</sys:String>
     <sys:String x:Key="LOCEmuScannerExcludedFiles">Arquivos excluídos relativos à pasta de escaneamento</sys:String>
@@ -1222,10 +1222,10 @@ Uma filtragem mais rigorosa pode ser imposta em um caso individual, prefixando o
     <sys:String x:Key="LOCBackupOptionThemes">Temas instalados</sys:String>
     <sys:String x:Key="LOCBackupRestoreMessage" xml:space="preserve">Selecione os dados a serem restaurados do arquivo de backup especificado.
     
-O Playnite reiniciará automaticamente para iniciar o processo de restauração do backup.</sys:String>
+O Nexus OS reiniciará automaticamente para iniciar o processo de restauração do backup.</sys:String>
     <sys:String x:Key="LOCBackupDataBackupMessage" xml:space="preserve">Selecione os itens a serem incluídos no backup de dados. As configurações de aplicativo e os dados da biblioteca do jogo são incluídos por padrão.
     
-O Playnite será automaticamente reiniciado para iniciar o processo de backup.</sys:String>
+O Nexus OS será automaticamente reiniciado para iniciar o processo de backup.</sys:String>
     <sys:String x:Key="LOCSettingsEnableAutomaticBackup">Backup automático de dados</sys:String>
     <sys:String x:Key="LOCSettingsAutoBackupFrequency">Frequência de backup automático</sys:String>
     <sys:String x:Key="LOCSettingsBackupFolder">Pasta de backup</sys:String>
@@ -1258,9 +1258,9 @@ O formato de data especificado será usado em todas as outras datas.</sys:String
     <sys:String x:Key="LOCGameMenu">Menu do jogo</sys:String>
     <sys:String x:Key="LOCProgramFolder">Pasta do programa</sys:String>
     <sys:String x:Key="LOCUserDataFolder">Pasta do usuário</sys:String>
-    <sys:String x:Key="LOCDBCorruptionCrashMessage" xml:space="preserve">Corrupção em arquivo da biblioteca foi detectada. O Playnite será fechado.
+    <sys:String x:Key="LOCDBCorruptionCrashMessage" xml:space="preserve">Corrupção em arquivo da biblioteca foi detectada. O Nexus OS será fechado.
     
-Avise do problema na página do Playnite no GitHub com um pedido de correção.</sys:String>
+Avise do problema na página do Nexus OS no GitHub com um pedido de correção.</sys:String>
     <sys:String x:Key="LOCUnsavedChangesAskMessage">Você quer salvar as alterações feitas?</sys:String>
     <sys:String x:Key="LOCPortableInstallation">Instalação portátil</sys:String>
     <sys:String x:Key="LOCNoControllersDetected">Nenhum controle detectado</sys:String>

@@ -1377,6 +1377,8 @@ namespace Playnite
 
         private void CheckForUpdates(bool checkProgram, bool checkAddons)
         {
+            // Nexus OS is a fork: official Playnite updates would overwrite it, so program updates are disabled.
+            checkProgram = false;
             if (checkProgram)
             {
                 try

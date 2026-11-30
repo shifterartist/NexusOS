@@ -4,7 +4,7 @@
     THIS FILE IS NOT PART OF THE THEME, DO NOT MODIFY!
     -->
     <sys:String x:Key="LanguageName">Eesti</sys:String>
-    <sys:String x:Key="LOCLanguageSettingsLabel">Playnite'i keel</sys:String>
+    <sys:String x:Key="LOCLanguageSettingsLabel">Nexus OS'i keel</sys:String>
     <sys:String x:Key="LOCExitAppLabel">Välju</sys:String>
     <sys:String x:Key="LOCFilterActiveLabel">Filter aktiivne</sys:String>
     <sys:String x:Key="LOCFilterInactiveLabel">Filter keelatud</sys:String>
@@ -17,7 +17,7 @@
     <sys:String x:Key="LOCAboutSourceLink">Lähtekood GitHub'is</sys:String>
     <sys:String x:Key="LOCAboutCreateDiagButton">Loo diagn. pakk</sys:String>
     <sys:String x:Key="LOCAboutSendDiagButton">Saada diagn. teave</sys:String>
-    <sys:String x:Key="LOCAboutWindowTitle">Playnite'i teave</sys:String>
+    <sys:String x:Key="LOCAboutWindowTitle">Nexus OS'i teave</sys:String>
     <sys:String x:Key="LOCAboutAuthor">Lõi Josef Němec</sys:String>
     <sys:String x:Key="LOCCategoryWindowTitle">Kategooria määramine</sys:String>
     <sys:String x:Key="LOCCategorySetButton">Määra kategooriad</sys:String>
@@ -43,10 +43,10 @@ Soovitame keelata 3. osapoole lisad, isoleerida problemaatilise ja teavitada sel
     <sys:String x:Key="LOCCrashSaveLog">Salvesta logifail</sys:String>
     <sys:String x:Key="LOCCrashSendDiag">Saada diagn. teave</sys:String>
     <sys:String x:Key="LOCCrashReportIssue">Teavita krahhist</sys:String>
-    <sys:String x:Key="LOCCrashRestartPlaynite">Taaskäivita Playnite</sys:String>
+    <sys:String x:Key="LOCCrashRestartPlaynite">Taaskäivita Nexus OS</sys:String>
     <sys:String x:Key="LOCCrashRestartSafe">Taaskäivita turvarežiimis</sys:String>
     <sys:String x:Key="LOCCrashRestartSafeTooltip">Keelates kõik 3. osapoole laiendused ja kasutades vaikimisi teemat.</sys:String>
-    <sys:String x:Key="LOCCrashClosePlaynite">Sulge Playnite</sys:String>
+    <sys:String x:Key="LOCCrashClosePlaynite">Sulge Nexus OS</sys:String>
     <sys:String x:Key="LOCCrashUserActionsDescription">Enne krahhi tehtud toimingud (inglise keeles):</sys:String>
     <sys:String x:Key="LOCLibraryManager">Teegihaldur</sys:String>
     <sys:String x:Key="LOCGameRemoveAskTitle">Eemalda mäng(ud)?</sys:String>
@@ -165,7 +165,7 @@ Kui valid valiku &quot;lisa välistamiste loendisse&quot;, ei impordita mänge u
     <sys:String x:Key="LOCSpecialThanks">Erilised tänud</sys:String>
     <sys:String x:Key="LOCLicenseLabel">Litsents</sys:String>
     <sys:String x:Key="LOCContributorsLabel">Panustajad</sys:String>
-    <sys:String x:Key="LOCClosingPlaynite">Playnite'i sulgemine…</sys:String>
+    <sys:String x:Key="LOCClosingPlaynite">Nexus OS'i sulgemine…</sys:String>
     <sys:String x:Key="LOCToday">Täna</sys:String>
     <sys:String x:Key="LOCYesterday">Eile</sys:String>
     <sys:String x:Key="LOCMonday">Esmaspäev</sys:String>
@@ -208,8 +208,8 @@ Kui valid valiku &quot;lisa välistamiste loendisse&quot;, ei impordita mänge u
     <sys:String x:Key="LOCMetaNoFieldsSelectedErrorMessage">Allalaadimiseks pole valitud ühtegi metaandmete välja. Valige vähemalt üks ja aktiveerige selle jaoks vähemalt üks metaandmete pakkuja.</sys:String>
     <sys:String x:Key="LOCMetaSourceStore">Ametlik pood</sys:String>
     <sys:String x:Key="LOCMetaSourceIGDB">IGDB</sys:String>
-    <sys:String x:Key="LOCMetaDescriptionFields">Palun vali, millised väljad peaks Playnite automaatselt andmetega täitma ja millistest allikatest andmeid hankima.</sys:String>
-    <sys:String x:Key="LOCMetaIgdbContribNotif">Palun kaalu ülaloleval logol klõpsamist ja teenuse igdb.com andmebaasi täiendamist, et täiustada Playnite'i kasutatavaid andmeid.</sys:String>
+    <sys:String x:Key="LOCMetaDescriptionFields">Palun vali, millised väljad peaks Nexus OS automaatselt andmetega täitma ja millistest allikatest andmeid hankima.</sys:String>
+    <sys:String x:Key="LOCMetaIgdbContribNotif">Palun kaalu ülaloleval logol klõpsamist ja teenuse igdb.com andmebaasi täiendamist, et täiustada Nexus OS'i kasutatavaid andmeid.</sys:String>
     <!--Progress string-->
     <sys:String x:Key="LOCProgressMetadata">Metaandmete allalaadimine…</sys:String>
     <sys:String x:Key="LOCProgressInstalledGames">Paigaldatud mängude importimine…</sys:String>
@@ -240,7 +240,7 @@ Kui valid valiku &quot;lisa välistamiste loendisse&quot;, ei impordita mänge u
     <sys:String x:Key="LOCMenuAddGameInstalled">Skanni automaatselt…</sys:String>
     <sys:String x:Key="LOCMenuAddGameEmulated">Emuleeritud mäng…</sys:String>
     <sys:String x:Key="LOCMenuAddWindowsStore">Microsoft Store'i rakendus…</sys:String>
-    <sys:String x:Key="LOCMenuAbout">Playnite'i teave</sys:String>
+    <sys:String x:Key="LOCMenuAbout">Nexus OS'i teave</sys:String>
     <sys:String x:Key="LOCMenuIssues">Saada tagasiside</sys:String>
     <sys:String x:Key="LOCMenuOpenFullscreen">Lülitu täisekraani režiimi</sys:String>
     <sys:String x:Key="LOCMenuLinksTitle">Viited</sys:String>
@@ -308,10 +308,10 @@ Kui valid valiku &quot;lisa välistamiste loendisse&quot;, ei impordita mänge u
     <sys:String x:Key="LOCSettingsInvalidDBLocation">Vigane andmebaasifaili asukoht, sisestama peab õige failiraja.</sys:String>
     <sys:String x:Key="LOCSettingsInvalidAccountName">Konto nimi ei saa olla tühi.</sys:String>
     <sys:String x:Key="LOCSettingsDownloadMetadataOnImport">Pärast mängude importimist laadi alla metaandmed</sys:String>
-    <sys:String x:Key="LOCSettingsStartMinimized">Käivita Playnite minimeerituna</sys:String>
-    <sys:String x:Key="LOCSettingsStartOnBoot">Arvuti käivitamisel käivita Playnite</sys:String>
+    <sys:String x:Key="LOCSettingsStartMinimized">Käivita Nexus OS minimeerituna</sys:String>
+    <sys:String x:Key="LOCSettingsStartOnBoot">Arvuti käivitamisel käivita Nexus OS</sys:String>
     <sys:String x:Key="LOCSettingsStartOnBootClosedToTray">Käivita süsteemisalve minimeerituna</sys:String>
-    <sys:String x:Key="LOCSettingsStartOnBootRegistrationError">Playnite'i registreerimine arvuti käivitumisel käivituma ebaõnnestus.</sys:String>
+    <sys:String x:Key="LOCSettingsStartOnBootRegistrationError">Nexus OS'i registreerimine arvuti käivitumisel käivituma ebaõnnestus.</sys:String>
     <sys:String x:Key="LOCSettingsStartInFullscreen">Käivita täisekraanirežiimis</sys:String>
     <sys:String x:Key="LOCSettingsAsyncImageLoading">Asünkrooniline piltide laadimine</sys:String>
     <sys:String x:Key="LOCSettingsAsyncImageLoadingTooltip">Võib parandada mänguloendite kerimise sujuvust, vastutasuks aeglasema piltide laadimisaja eest.</sys:String>
@@ -337,31 +337,31 @@ Kui valid valiku &quot;lisa välistamiste loendisse&quot;, ei impordita mänge u
     <sys:String x:Key="LOCSettingsSkinColorFullscreen">Täisekraani teema profiil</sys:String>
     <sys:String x:Key="LOCSettingsDBLocation">Andmebaasi asukoht</sys:String>
     <sys:String x:Key="LOCSettingsLoginStatus">Sisselogimise olek:</sys:String>
-    <sys:String x:Key="LOCSettingsWindowTitle">Playnite'i seaded</sys:String>
+    <sys:String x:Key="LOCSettingsWindowTitle">Nexus OS'i seaded</sys:String>
     <sys:String x:Key="LOCSettingsClearWebCache">Tühjenda veebi vahemälu</sys:String>
     <sys:String x:Key="LOCSettingsClearWebCacheTooltip">Võib lahendada kontode linkimisel ilmnenud probleeme.</sys:String>
     <sys:String x:Key="LOCSettingsShowTray">Kuva süsteemisalves ikoon</sys:String>
-    <sys:String x:Key="LOCSettingsMinimizeToTray">Minimeeri Playnite süsteemisalve</sys:String>
-    <sys:String x:Key="LOCSettingsCloseToTray">Minimeeri Playnite süsteemisalve, kui rakenduse aken on suletud</sys:String>
+    <sys:String x:Key="LOCSettingsMinimizeToTray">Minimeeri Nexus OS süsteemisalve</sys:String>
+    <sys:String x:Key="LOCSettingsCloseToTray">Minimeeri Nexus OS süsteemisalve, kui rakenduse aken on suletud</sys:String>
     <sys:String x:Key="LOCSettingsAfterGameStart">Kui mäng käivitub:</sys:String>
     <sys:String x:Key="LOCSettingsAfterGameClose">Pärast mängu sulgemist:</sys:String>
     <sys:String x:Key="LOCSettingsPlaytimeUseDaysFormatLabel">Mängimisaegu kuvades näita mängitud päevade arvu</sys:String>
     <sys:String x:Key="LOCSettingsDatesFormatsLabel">Kuupäevade formaadid:</sys:String>
     <sys:String x:Key="LOCSettingsClearCacheWarn">See logib sind välja kõikidest lingitud teenustest. Vajalik on rakenduse taaskäivitamine, kas tahad jätkata?</sys:String>
     <sys:String x:Key="LOCSettingsClearCacheTitle">Tühjenda vahemälu?</sys:String>
-    <sys:String x:Key="LOCSettingsSkinChangeRestart">Uue teema rakendamiseks on vajalik Playnite'i taaskäivitamine</sys:String>
+    <sys:String x:Key="LOCSettingsSkinChangeRestart">Uue teema rakendamiseks on vajalik Nexus OS'i taaskäivitamine</sys:String>
     <sys:String x:Key="LOCSettingsGetThemes">Hangi rohkem teemasid</sys:String>
     <sys:String x:Key="LOCSettingsCreateThemes">Loo uus teema</sys:String>
     <sys:String x:Key="LOCSettingsGetExtensions">Hangi rohkem laiendusi</sys:String>
     <sys:String x:Key="LOCSettingsCreateExtensions">Loo uus laiendus</sys:String>
-    <sys:String x:Key="LOCSettingsCreateLocalization">Aidake meil tõlkida Playnite'i</sys:String>
-    <sys:String x:Key="LOCSettingsRestartAskMessage" xml:space="preserve">Uute seadete rakendamiseks tuleb Playnite taaskäivitada. Taaskäivitada kohe?
+    <sys:String x:Key="LOCSettingsCreateLocalization">Aidake meil tõlkida Nexus OS'i</sys:String>
+    <sys:String x:Key="LOCSettingsRestartAskMessage" xml:space="preserve">Uute seadete rakendamiseks tuleb Nexus OS taaskäivitada. Taaskäivitada kohe?
 
 Taaskäivitamine tühistab kõik käimasolevad aktiivsed toimingud (allalaadimised).</sys:String>
-    <sys:String x:Key="LOCSettingsRestartTitle">Taaskäivita Playnite?</sys:String>
-    <sys:String x:Key="LOCSettingsDBPathNotification" xml:space="preserve">Playnite ei saa teegi faile automaatselt teisaldada. Sa pead enne asukoha muutmist failid käsitsi teisaldama/kopeerima. Kui sihtkohas pole mingit teeki, luuakse uus.
+    <sys:String x:Key="LOCSettingsRestartTitle">Taaskäivita Nexus OS?</sys:String>
+    <sys:String x:Key="LOCSettingsDBPathNotification" xml:space="preserve">Nexus OS ei saa teegi faile automaatselt teisaldada. Sa pead enne asukoha muutmist failid käsitsi teisaldama/kopeerima. Kui sihtkohas pole mingit teeki, luuakse uus.
 
-Uut andmebaasi asukohta hakatakse kasutama pärast Playnite'i taaskäivitamist. </sys:String>
+Uut andmebaasi asukohta hakatakse kasutama pärast Nexus OS'i taaskäivitamist. </sys:String>
     <sys:String x:Key="LOCSettingsClosePlaytimeNotif">Mänguaega ei salvestata, kui on valitud &quot;Sulge&quot;.</sys:String>
     <sys:String x:Key="LOCSettingsFullscreenRows">Ridade arv</sys:String>
     <sys:String x:Key="LOCSettingsFullscreenColumns">Veergude arv</sys:String>
@@ -369,9 +369,9 @@ Uut andmebaasi asukohta hakatakse kasutama pärast Playnite'i taaskäivitamist. 
     <sys:String x:Key="LOCSettingsFullscreenBackgroundOnMainScreen">Näita peaekraanil taustapilti</sys:String>
     <sys:String x:Key="LOCBackgroundImageScreenOptionTooltip" xml:space="preserve">Ei rakendu tagasiulatuvalt olemasolevatele mängudele ilma metaandmete uuesti allalaadimiseta.</sys:String>
     <sys:String x:Key="LOCSettingsPlaytimeImportMode">Impordi teegis olevate mängude mänguaeg:</sys:String>
-    <sys:String x:Key="LOCSettingsPlaytimeImportModeTooltip" xml:space="preserve">Seadistab, millal peaks Playnite importima Playnite'i andmebaasis olevate mängude teegi pluginate poolt teatatud mänguaja. Selle funktsiooni kasutamiseks peavad mängude haldamise eest vastutavad teegi pluginad seda toetama.
+    <sys:String x:Key="LOCSettingsPlaytimeImportModeTooltip" xml:space="preserve">Seadistab, millal peaks Nexus OS importima Nexus OS'i andmebaasis olevate mängude teegi pluginate poolt teatatud mänguaja. Selle funktsiooni kasutamiseks peavad mängude haldamise eest vastutavad teegi pluginad seda toetama.
 
-Alati: Impordib äsja imporditud ja Playnite'i andmebaasis olemasolevate mängude mänguaja.
+Alati: Impordib äsja imporditud ja Nexus OS'i andmebaasis olemasolevate mängude mänguaja.
 Ainult äsja imporditud mängudel: Impordib ainult äsja imporditud mängude mänguaja.
 Mitte kunagi: Ei impordi mänguaega mitte mingil juhul.</sys:String>
     <sys:String x:Key="LOCSettingsPlaytimeImportModeAlways">Alati</sys:String>
@@ -407,7 +407,7 @@ Mitte kunagi: Ei impordi mänguaega mitte mingil juhul.</sys:String>
     <sys:String x:Key="LOCSettingsTextRenderingMode">Teksti renderdusrežiim</sys:String>
     <sys:String x:Key="LOCSettingsTextRenderingNotice">Mängude kirjeldustes ei kasutata praegu teksti renderdamise ja vormindamise meetodeid.</sys:String>
     <sys:String x:Key="LOCSettingsImmediateBackgroundDownload">Eellaadi taustapildid</sys:String>
-    <sys:String x:Key="LOCSettingsImmediateBackgroundDownloadTooltip" xml:space="preserve">Kui lubatud, laadib Playnite taustapildi alla metaandmete allalaadimise ajal, kasutades rohkem kettaruumi ja tehes kujutised võrguühenduseta kättesaadavaks.
+    <sys:String x:Key="LOCSettingsImmediateBackgroundDownloadTooltip" xml:space="preserve">Kui lubatud, laadib Nexus OS taustapildi alla metaandmete allalaadimise ajal, kasutades rohkem kettaruumi ja tehes kujutised võrguühenduseta kättesaadavaks.
 
 Kui see on keelatud, laaditakse taustapildid alla ainult esmavajadusel, kasutades vähem ruumi, kuid kujutiste kuvamisel võib tekkida viivitus ja mõned pildid ei pruugi olla võrguühenduseta saadaval.</sys:String>
     <sys:String x:Key="LOCSettingsAutoCloseLauncherOption">Pärast mängust väljumist sulge automaatselt kolmanda osapoole klient</sys:String>
@@ -447,11 +447,11 @@ Seda saab muuta ka rakenduse sätetes.</sys:String>
     <sys:String x:Key="LOCEmuWizardWindowTitle">Emulatsioonide importimise abiline</sys:String>
     <sys:String x:Key="LOCEmuWizardIntro">See abiline juhendab sind läbi konsooli emulaatorite allalaadimise ja importimise ning emuleeritud mängude importimise protsessi.</sys:String>
     <sys:String x:Key="LOCEmuWizardNotice">Pea meeles, et rohkem emulaatoreid ja/või mänge saab hiljem lisada peamenüü kaudu (emulaatori sätete jaoks menüü &quot;Teek&quot; ja emuleeritud mängude jaoks &quot;Lisa mänge&quot;).</sys:String>
-    <sys:String x:Key="LOCEmuDownloadDescription">Allpool on loend emulaatoritest, mida Playnite suudab tuvastada ja automaatselt seadistada. Emulaatorite installijaid saab alla laadida nende veebisaitidelt. Kui oled emulaatorid (käsitsi) installinud, saad need importida emulaatori seadistamise dialoogiaknas.</sys:String>
-    <sys:String x:Key="LOCEmuWizardEmuImportIntro">Mis tahes emulaatori, mis arvutis installitud, importimiseks klõpsa nupul 'Automaatselt tuvasta kaustast…'. Playnite otsib valitud kaustast tuntud emulaatoreid ja pakub võimalust neid importida. Emulaatorite importimiseks erinevatest kaustadest kasuta seda nuppu mitu korda. Emulaatorid lisatakse praeguse loendi lõppu. </sys:String>
-    <sys:String x:Key="LOCEmuWizardGameImportIntro">Sa saad mänge importida nupul 'Skanni kausta Emulaatorit kasutades' klõpsates. Sobiva emulaatori valimine ütleb Playnite'ile, milliseid failitüüpe tuleks skannida ja importida. Kui tahad mänge importida mitmest erinevast kaustast, võid seda nuppu kasutada mitu korda. Mängud lisatakse praeguse loendi lõppu.</sys:String>
+    <sys:String x:Key="LOCEmuDownloadDescription">Allpool on loend emulaatoritest, mida Nexus OS suudab tuvastada ja automaatselt seadistada. Emulaatorite installijaid saab alla laadida nende veebisaitidelt. Kui oled emulaatorid (käsitsi) installinud, saad need importida emulaatori seadistamise dialoogiaknas.</sys:String>
+    <sys:String x:Key="LOCEmuWizardEmuImportIntro">Mis tahes emulaatori, mis arvutis installitud, importimiseks klõpsa nupul 'Automaatselt tuvasta kaustast…'. Nexus OS otsib valitud kaustast tuntud emulaatoreid ja pakub võimalust neid importida. Emulaatorite importimiseks erinevatest kaustadest kasuta seda nuppu mitu korda. Emulaatorid lisatakse praeguse loendi lõppu. </sys:String>
+    <sys:String x:Key="LOCEmuWizardGameImportIntro">Sa saad mänge importida nupul 'Skanni kausta Emulaatorit kasutades' klõpsates. Sobiva emulaatori valimine ütleb Nexus OS'ile, milliseid failitüüpe tuleks skannida ja importida. Kui tahad mänge importida mitmest erinevast kaustast, võid seda nuppu kasutada mitu korda. Mängud lisatakse praeguse loendi lõppu.</sys:String>
     <sys:String x:Key="LOCEmuWizardNoEmulatorWarning">Importimiseks pole emulaatorit valitud. Enne emulaatorite seadistamist ei saa emuleeritud mänge automaatselt importida. Kas oled kindel, et tahad jätkata ja importimise protsessist väljuda?</sys:String>
-    <sys:String x:Key="LOCEmuWizardNoEmulatorForGamesWarning">Playnite'is pole emulaatoreid seadistatud. Mänge ei saa importida, kui pole esmalt emulaatorit seadistanud ja sobivaid failitüüpe valinud. Kas tahad kohe emulaatoreid lisada?</sys:String>
+    <sys:String x:Key="LOCEmuWizardNoEmulatorForGamesWarning">Nexus OS'is pole emulaatoreid seadistatud. Mänge ei saa importida, kui pole esmalt emulaatorit seadistanud ja sobivaid failitüüpe valinud. Kas tahad kohe emulaatoreid lisada?</sys:String>
     <sys:String x:Key="LOCEmuWizardButtonScanGames">Skanni kausta Emulaatorit kasutades</sys:String>
     <sys:String x:Key="LOCEmuWizardButtonSelectFiles">Vali failid</sys:String>
     <sys:String x:Key="LOCEmuWizardButtonScanEmulator">Automaatselt tuvasta kaustast…</sys:String>
@@ -460,11 +460,11 @@ Seda saab muuta ka rakenduse sätetes.</sys:String>
     <sys:String x:Key="LOCEmuWizardScanningSpecific">Skannitakse: {0}…</sys:String>
     <!--FirstTime Wizard-->
     <sys:String x:Key="LOCFirstWindowTitle">Esmakordne seadistamine</sys:String>
-    <sys:String x:Key="LOCFirstIntro" xml:space="preserve">See protsess juhendab väliste mänguteekide automaatsel importimisel ja konfigureerimisel. Playnite suudab mänge automaatselt importida mitmest mänguteenusest, näiteks Steam või GOG.
+    <sys:String x:Key="LOCFirstIntro" xml:space="preserve">See protsess juhendab väliste mänguteekide automaatsel importimisel ja konfigureerimisel. Nexus OS suudab mänge automaatselt importida mitmest mänguteenusest, näiteks Steam või GOG.
 
 Pea meeles, et hiljem saab peamenüüst mis tahes kohandatud või emuleeritud mängu mis tahes platvormi jaoks käsitsi lisada.</sys:String>
     <sys:String x:Key="LOCFirstExternalTitle">Teegi integratsioon</sys:String>
-    <sys:String x:Key="LOCFirstImportIntroduction" xml:space="preserve">Järgnevalt on loetletud mõned Playnite'i teotatud teegi integratsioonid. Valige need, mida soovite paigaldada.
+    <sys:String x:Key="LOCFirstImportIntroduction" xml:space="preserve">Järgnevalt on loetletud mõned Nexus OS'i teotatud teegi integratsioonid. Valige need, mida soovite paigaldada.
 
 Rohkem integratsioone saab hiljem paigaldada menüüst &quot;Lisad&quot;.</sys:String>
     <sys:String x:Key="LOCFirstConfigFinishedTitle">Seadistamine on lõpetatud</sys:String>
@@ -592,13 +592,13 @@ Palun lisa oma probleemi raportile järgnev ID:</sys:String>
     <sys:String x:Key="LOCLibraryImportError">Ei saanud importida mänge kohast {0}.</sys:String>
     <sys:String x:Key="LOCLibraryImportEmulatedError">Ei saanud importida emuleeritud mänge kohast {0}.</sys:String>
     <sys:String x:Key="LOCScanEmulatorGamesEmptyProfileError">Valitud emulaatori profiili järgi ei saa mänge otsida. Profiil ei sisalda faililaiendeid või platvorme.</sys:String>
-    <sys:String x:Key="LOCStartGenericError">Playnite ei saanud käivituda. Palun sulge kõik muud programmi eksemplarid ja proovi uuesti.</sys:String>
+    <sys:String x:Key="LOCStartGenericError">Nexus OS ei saanud käivituda. Palun sulge kõik muud programmi eksemplarid ja proovi uuesti.</sys:String>
     <sys:String x:Key="LOCSkinApplyError" xml:space="preserve">Ei saanud rakendada teemat &quot;{0}&quot;, värviprofiil &quot;{1}&quot;
 
 {2}</sys:String>
     <sys:String x:Key="LOCURLFormatError">Ei saaviidet avada, URL on sobimatus vormingus.</sys:String>
     <sys:String x:Key="LOCAppStartupError">Ei saanud rakendust käivitada.</sys:String>
-    <sys:String x:Key="LOCCefSharpInitError" xml:space="preserve">Veebivaate komponendi käivitamine ebaõnnestus. Playnite ei saa käivitumise protsessiga edasi minna.
+    <sys:String x:Key="LOCCefSharpInitError" xml:space="preserve">Veebivaate komponendi käivitamine ebaõnnestus. Nexus OS ei saa käivitumise protsessiga edasi minna.
 
 Rohkem teavet lehel https://playnite.link/cefstartup</sys:String>
     <sys:String x:Key="LOCEmulatorImportNoDefinitionsError">Ei saa emulaatoreid importida puuduva või vigase definitsioonifaili tõttu.</sys:String>
@@ -617,7 +617,7 @@ Rohkem teavet lehel https://playnite.link/cefstartup</sys:String>
     <sys:String x:Key="LOCScanFolder">Skanni kausta…</sys:String>
     <sys:String x:Key="LOCDetectInstalled">Tuvasta installitud</sys:String>
     <sys:String x:Key="LOCBrowse">Sirvi…</sys:String>
-    <sys:String x:Key="LOCOpenPlaynite">Ava Playnite</sys:String>
+    <sys:String x:Key="LOCOpenPlaynite">Ava Nexus OS</sys:String>
     <sys:String x:Key="LOCProfileSettings">Profiili seaded</sys:String>
     <sys:String x:Key="LOCEmptyGameNameError">Mängu nimi ei või olla tühi.</sys:String>
     <sys:String x:Key="LOCEmptyTrackingFolderError">Mängutegevuste jälgimise kaust ei tohi olla tühi.</sys:String>
@@ -665,7 +665,7 @@ Rohkem teavet lehel https://playnite.link/cefstartup</sys:String>
     <sys:String x:Key="LOCNoGamesFound">Mängud ei vastanud määratud otsingu-/filtrikriteeriumitele</sys:String>
     <sys:String x:Key="LOCNoItemsFound">Ühtegi üksust ei leitud</sys:String>
     <sys:String x:Key="LOCBackToDesktopMode">Lülitu töölaua režiimile</sys:String>
-    <sys:String x:Key="LOCExitPlaynite">Sulge Playnite</sys:String>
+    <sys:String x:Key="LOCExitPlaynite">Sulge Nexus OS</sys:String>
     <sys:String x:Key="LOCLibraries">Teegid</sys:String>
     <sys:String x:Key="LOCUpdateAll">Värskenda kõiki</sys:String>
     <sys:String x:Key="LOCExtensionCreatedBy">Autor:</sys:String>
@@ -718,9 +718,9 @@ Rohkem teavet lehel https://playnite.link/cefstartup</sys:String>
     <sys:String x:Key="LOCUpdateNoNewUpdateMessage">Uut versiooni ei leitud, sul on ajakohane versioon.</sys:String>
     <sys:String x:Key="LOCGeneralUpdateFailMessage">Värskenduse allalaadimine ja installimine ebaõnnestus.</sys:String>
     <sys:String x:Key="LOCUpdateProgressCancelAsk">Mõni taustatöö on praegu pooleli. Kas tahad selle katkestada ja värskendamisega edasi minna?</sys:String>
-    <sys:String x:Key="LOCBackgroundProgressCancelAskExit">Mõni taustatöö on praegu pooleli. Kas tahad selle katkestada ja Playnite'i sulgeda?</sys:String>
+    <sys:String x:Key="LOCBackgroundProgressCancelAskExit">Mõni taustatöö on praegu pooleli. Kas tahad selle katkestada ja Nexus OS'i sulgeda?</sys:String>
     <sys:String x:Key="LOCBackgroundProgressCancelAskSwitchMode">Mõni taustatöö on praegu pooleli. Režiimide lülitamisel see töö katkestatakse, kas tahad ikkagi režiimi lülitada?</sys:String>
-    <sys:String x:Key="LOCUpdateIsAvailableNotificationBody">Playnite'ile on saadaval värskendus</sys:String>
+    <sys:String x:Key="LOCUpdateIsAvailableNotificationBody">Nexus OS'ile on saadaval värskendus</sys:String>
     <sys:String x:Key="LOCThemeTestReloadList">Laadi teemade loend uuesti</sys:String>
     <sys:String x:Key="LOCThemeTestApplySkin">Rakenda valitud teema</sys:String>
     <sys:String x:Key="LOCThemeTestWatchChanges">Jälgi failide muudatusi</sys:String>
@@ -776,7 +776,7 @@ Rohkem teavet lehel https://playnite.link/cefstartup</sys:String>
     <sys:String x:Key="LOCDescriptionSizeBytes">Installi suurus on näidatud baitides.</sys:String>
     <sys:String x:Key="LOCReleaseDateTooltip">Väljalaske kuupäev tuleb määrata 'aasta-kuu-päev' formaadis. Kuu ja päeva väärtused saab välja jätta.</sys:String>
     <sys:String x:Key="LOCDescriptionScoreValues">Skoori väärtus vahemikus 0 kuni 100 või tühi.</sys:String>
-    <sys:String x:Key="LOCPatreonDevelopMessage">Playnite'i arendamist on toetanud järgnevad patroonid ja Ko-fi liikmed:</sys:String>
+    <sys:String x:Key="LOCPatreonDevelopMessage">Nexus OS'i arendamist on toetanud järgnevad patroonid ja Ko-fi liikmed:</sys:String>
     <sys:String x:Key="LOCAboutContributorsMessage">Koodi, lokaliseerimise ja muud kaasautorid mitte kindlas järjestuses:</sys:String>
     <sys:String x:Key="LOCCancelMonitoringAskTitle">Kas tühistada mängu jälgimine?</sys:String>
     <sys:String x:Key="LOCCancelMonitoringSetupAsk">Installimise jälgimine on praegu käimas. Kas soovid protsessi tühistada ja mängu tagasi eelmisele olekule viia?</sys:String>
@@ -818,13 +818,13 @@ Rohkem teavet lehel https://playnite.link/cefstartup</sys:String>
     <sys:String x:Key="LOCPLaytime100to500">100 kuni 500 tundi</sys:String>
     <sys:String x:Key="LOCPLaytime500to1000">500 kuni 1000 tundi</sys:String>
     <sys:String x:Key="LOCPLaytime1000plus">1000+</sys:String>
-    <sys:String x:Key="LOCExtInstallationRestartNotif">Installimise lõpuleviimiseks tuleb Playnite taaskäivitada. Kas tahad kohe taaskäivitada?</sys:String>
+    <sys:String x:Key="LOCExtInstallationRestartNotif">Installimise lõpuleviimiseks tuleb Nexus OS taaskäivitada. Kas tahad kohe taaskäivitada?</sys:String>
     <sys:String x:Key="LOCGeneralExtensionPackageError">Laiendus pole õigesti pakitud.</sys:String>
     <sys:String x:Key="LOCGeneralThemePackageError">Teema pole õigesti pakitud.</sys:String>
     <sys:String x:Key="LOCSpecificExtensionLoadError">Laienduse &quot;{0}&quot; laadimine ebaõnnestus.</sys:String>
-    <sys:String x:Key="LOCSpecificExtensionLoadSDKError">Ei saa laadida laiendust &quot;{0}&quot;, see ei toeta praegust Playnite'i versiooni.</sys:String>
+    <sys:String x:Key="LOCSpecificExtensionLoadSDKError">Ei saa laadida laiendust &quot;{0}&quot;, see ei toeta praegust Nexus OS'i versiooni.</sys:String>
     <sys:String x:Key="LOCSpecificThemeLoadError">Teema &quot;{0}&quot; laadimine ebaõnnestus.</sys:String>
-    <sys:String x:Key="LOCSpecificThemeLoadSDKError">Ei saa laadida teemat &quot;{0}&quot;, see ei toeta praegust Playnite'i versiooni.</sys:String>
+    <sys:String x:Key="LOCSpecificThemeLoadSDKError">Ei saa laadida teemat &quot;{0}&quot;, see ei toeta praegust Nexus OS'i versiooni.</sys:String>
     <sys:String x:Key="LOCGeneralExtensionLoadError">Laienduse laadimine ebaõnnestus.</sys:String>    
     <sys:String x:Key="LOCGeneralThemeLoadError">Teema laadimine ebaõnnestus.</sys:String>
     <sys:String x:Key="LOCGeneralExtensionInstallApiVersionFails">Teema/Laiendus kasutab mittetoetatud API versiooni.</sys:String>
@@ -856,7 +856,7 @@ Versioon {2}</sys:String>
 
 Praegune versioon: {1}
 Uus versioon: {2}</sys:String>
-    <sys:String x:Key="LOCUrlNavigationMessage" xml:space="preserve">Sa oled Playnite'ist lahkumas ja avamas järgnevat veebiaadressi oma vaikimisi veebibrauseris. Kas tahad jätkata?
+    <sys:String x:Key="LOCUrlNavigationMessage" xml:space="preserve">Sa oled Nexus OS'ist lahkumas ja avamas järgnevat veebiaadressi oma vaikimisi veebibrauseris. Kas tahad jätkata?
 
 {0}</sys:String>
     <sys:String x:Key="LOCGameImageSizeWarning" xml:space="preserve">Valitud pilt/pildid võivad optimaalse jõudluse jaoks olla liiga suured. Väga suurte piltide kasutamine võib halvendada kasutajaliidese reageerimist ja suurendada mälukasutust. 
@@ -872,10 +872,10 @@ Taustapildid: {2} megapikslit</sys:String>
     <sys:String x:Key="LOCLargeMediaWarningTooltip">Valitud pilt võib optimaalse jõudluse jaoks olla liiga suur.</sys:String>
     <sys:String x:Key="LOCThemeUninstallQuestion">Kas oled kindel, et soovid valitud teema desinstallida? Desinstallimine teostatakse rakenduse järgmisel käivitumisel.</sys:String>
     <sys:String x:Key="LOCThemeBuiltInUninstallHint">Integreeritud teemasid ei saa desinstallida.</sys:String>
-    <sys:String x:Key="LOCThemeUnsupported">See teema ei toeta seda Playnite'i versiooni.</sys:String>
+    <sys:String x:Key="LOCThemeUnsupported">See teema ei toeta seda Nexus OS'i versiooni.</sys:String>
     <sys:String x:Key="LOCExtensionUninstallQuestion">Kas oled kindel, et soovid valitud laienduse desinstallida? Desinstallimine teostatakse rakenduse järgmisel käivitumisel.</sys:String>
     <sys:String x:Key="LOCExtensionBuiltInUninstallHint">Integreeritud laiendusi ei saa desinstallida.</sys:String>
-    <sys:String x:Key="LOCExtensionUnsupported">See laiendus ei toeta seda Playnite'i versiooni.</sys:String>
+    <sys:String x:Key="LOCExtensionUnsupported">See laiendus ei toeta seda Nexus OS'i versiooni.</sys:String>
     <sys:String x:Key="LOCExtensionInstallDir">Paigalduse asukoht</sys:String>
     <sys:String x:Key="LOCExtensionDataDir">Andmete kaust</sys:String>
     <sys:String x:Key="LOCDiagGenerating">Diagnostikapaki loomine…</sys:String>
@@ -905,7 +905,7 @@ Protsessi lõpetamiseks on vajalik rakenduse taaskäivitamine. Kas tahad sätete
     <sys:String x:Key="LOCCommonLinksForum">Foorum</sys:String>
     <sys:String x:Key="LOCCommonLinksNews">Uudised</sys:String>
     <sys:String x:Key="LOCCommonLinksStorePage">Poeleht</sys:String>
-    <sys:String x:Key="LOCFullscreenFirstTimeError">Esmane seadistamine on lõpetamata. Playnite taaskäivitub Töölaua režiimis, et toiming lõpuni viia.</sys:String>
+    <sys:String x:Key="LOCFullscreenFirstTimeError">Esmane seadistamine on lõpetamata. Nexus OS taaskäivitub Töölaua režiimis, et toiming lõpuni viia.</sys:String>
     <sys:String x:Key="LOCQuickFilterRecentlyPlayed">Viimati mängitud</sys:String>
     <sys:String x:Key="LOCQuickFilterFavorites">Lemmikud</sys:String>
     <sys:String x:Key="LOCQuickFilterMostPlayed">Enim mängitud</sys:String>
@@ -929,7 +929,7 @@ Kui tahad integratsioone installida või desinstallida, kasuta menüüd &quot;Li
     <sys:String x:Key="LOCAddonsThemesDesktop">Töölaua teemad</sys:String>
     <sys:String x:Key="LOCAddonsThemesFullscren">Täisekraani teemad</sys:String>
     <sys:String x:Key="LOCAddonsSearching">Otsimine…</sys:String>
-    <sys:String x:Key="LOCAddonErrorNotCompatible">Lisa ei ühildu Playnite'i selle versiooniga.</sys:String>
+    <sys:String x:Key="LOCAddonErrorNotCompatible">Lisa ei ühildu Nexus OS'i selle versiooniga.</sys:String>
     <sys:String x:Key="LOCAddonErrorDownloadFailed">Lisa installimispaki allalaadimine ebaõnnestus.</sys:String>
     <sys:String x:Key="LOCAddonErrorManifestDownloadError">Lisa installimismanifesti allalaadimine ebaõnnestus.</sys:String>
     <sys:String x:Key="LOCAddonChangesRestart">Ootel muudatuste rakendamiseks on vaja rakendus taaskäivitada.</sys:String>
@@ -1007,9 +1007,9 @@ Selle keelamine võib kaasa tuua olukorra, kus mängud ei saa käivitumisel sise
     <sys:String x:Key="LOCSettingsFontSizeSmall">Fondi suurus väike</sys:String>
     <sys:String x:Key="LOCSettingsControllerApi"></sys:String>
     <sys:String x:Key="LOCSettingsXInputProcessing">Juhtpuldi tugi</sys:String>
-    <sys:String x:Key="LOCSettingsXInputProcessingDescription" xml:space="preserve">Kui keelatud, ei võta Playnite vastu mitte mingisuguseid juhtpuldi sisendeid.
+    <sys:String x:Key="LOCSettingsXInputProcessingDescription" xml:space="preserve">Kui keelatud, ei võta Nexus OS vastu mitte mingisuguseid juhtpuldi sisendeid.
         
-Keela, kui kasutad vahendeid, mis tõlgivad juhtpuldi sisendeid hiire/klaviatuuri sisenditeks ja sa koged Playnite'is topelt sisendeid.</sys:String>
+Keela, kui kasutad vahendeid, mis tõlgivad juhtpuldi sisendeid hiire/klaviatuuri sisenditeks ja sa koged Nexus OS'is topelt sisendeid.</sys:String>
     <sys:String x:Key="LOCSettingsShowItemsMainMenuHeader">Näita peamenüüs:</sys:String>
     <sys:String x:Key="LOCSettingsSwapMainViewXAButtons">Pööratud X/A nupu seostamine peamises vaates</sys:String>
     <sys:String x:Key="LOCSettingsSwapMainViewXAButtonsDescriptions">Vahetab mängu käivitamise ja mängu üksikasjade näitamise nuppude seostamised peamises vaates.</sys:String>
@@ -1017,7 +1017,7 @@ Keela, kui kasutad vahendeid, mis tõlgivad juhtpuldi sisendeid hiire/klaviatuur
     <sys:String x:Key="LOCSettingsSwapConfirmCancelButtonsDescriptions">Pöörab A/B nuppude seostamise kinnitamiseks ja tühistamiseks.</sys:String>
     <sys:String x:Key="LOCSettingsPrimaryControllerOnly">Ainult esmane juhtpult</sys:String>
     <sys:String x:Key="LOCSettingsPrimaryControllerOnlyDescription">Kui lubatud, lubatakse ainult esmase juhtpuldi sisendid.</sys:String>
-    <sys:String x:Key="LOCSettingsRefocusOnGuidButton">Nupp Guide toob Playnite'i esile</sys:String>
+    <sys:String x:Key="LOCSettingsRefocusOnGuidButton">Nupp Guide toob Nexus OS'i esile</sys:String>
     <sys:String x:Key="LOCSettingsRefocusOnGuidButtonOnlyWhenNoGame"></sys:String>
     <sys:String x:Key="LOCSettingsInterfaceVolume">Liidese helitugevus</sys:String>
     <sys:String x:Key="LOCSettingsMusiVolume">Tausta helitugevus</sys:String>
@@ -1050,7 +1050,7 @@ Parem kvaliteet, keskmine kiirus, madal mälukasutus.</sys:String>
     <sys:String x:Key="LOCSelectFileTooltip">Vali fail…</sys:String>
     <sys:String x:Key="LOCSelectDirectoryTooltip">Vali kaust…</sys:String>
     <sys:String x:Key="LOCStartupScript">Käivitusaegne skript</sys:String>
-    <sys:String x:Key="LOCAddonPerfNotice" xml:space="preserve">Pane tähele, et nii laiendused kui ka teemad võivad Playnite'i jõudlust, stabiilsust ja turvalisust oluliselt mõjutada.
+    <sys:String x:Key="LOCAddonPerfNotice" xml:space="preserve">Pane tähele, et nii laiendused kui ka teemad võivad Nexus OS'i jõudlust, stabiilsust ja turvalisust oluliselt mõjutada.
     
 Kui pärast teema või laienduse installimist ilmnevad probleemid, proovi need esmalt keelata/desinstallida, et näha, kas need on probleemi põhjustajaks.</sys:String>
     <sys:String x:Key="LOCGameActionSelectOnStart">Vali käivitumisel</sys:String>
@@ -1091,7 +1091,7 @@ Kui pärast teema või laienduse installimist ilmnevad probleemid, proovi need e
     <sys:String x:Key="LOCEmuSaveScanConfig">Salvesta automaat-skannimise seadistusena</sys:String>
     <sys:String x:Key="LOCEmuSaveScanConfigTooltip">Salvesta seadistus hilisemaks kasutamiseks teegi värskendamisel. Salvestatud seadistusi saab hallata menüü &quot;Seadista amulaatoreid&quot; kaudu.</sys:String>
     <sys:String x:Key="LOCEmuImportWithRelativePaths">Impordi suhtelisi radasid kasutades</sys:String>
-    <sys:String x:Key="LOCEmuImportWithRelativePathsTooltip">Võimalusel impordi mängufailid, kasutades Playnite'i installimiskausta või emulaatori installimiskausta suhtes suhtelisi radasid.</sys:String>
+    <sys:String x:Key="LOCEmuImportWithRelativePathsTooltip">Võimalusel impordi mängufailid, kasutades Nexus OS'i installimiskausta või emulaatori installimiskausta suhtes suhtelisi radasid.</sys:String>
     <sys:String x:Key="LOCEmuImportScanSubfolders">Skanni alamkaustu</sys:String>
     <sys:String x:Key="LOCEmuImportScanInsideArchives">Skanni arhiividest</sys:String>
     <sys:String x:Key="LOCEmuMergeRelatedFiles">Ühenda seotud failid</sys:String>
@@ -1111,15 +1111,15 @@ Kui pärast teema või laienduse installimist ilmnevad probleemid, proovi need e
     <sys:String x:Key="LOCSortingNameAutofillButton">Täida Sortimisnimi ilma selleta mängudel</sys:String>
     <sys:String x:Key="LOCSettingsSortingLabel">Sortimine</sys:String>
     <sys:String x:Key="LOCSortingNameAutofillProgress">Sortimisnime väärtuste täitmine…</sys:String>
-    <sys:String x:Key="LOCNahimicServiceWarning" xml:space="preserve">Sinu süsteemis on tuvastatud teenus Nahimic. On teada, et see teenus põhjustab Playnite'ile (ja muudele rakendustele) renderdamisprobleeme.
+    <sys:String x:Key="LOCNahimicServiceWarning" xml:space="preserve">Sinu süsteemis on tuvastatud teenus Nahimic. On teada, et see teenus põhjustab Nexus OS'ile (ja muudele rakendustele) renderdamisprobleeme.
 
-Kui avastad Playnite'is vigase graafika või muid renderdusprobleeme, soovitame Nahimici teenuse keelata või täielikult desinstallida.
+Kui avastad Nexus OS'is vigase graafika või muid renderdusprobleeme, soovitame Nahimici teenuse keelata või täielikult desinstallida.
 
 Lisateavet aadressil https://playnite.link/nahimicsucks</sys:String>
-    <sys:String x:Key="LOCElevatedProcessWarning" xml:space="preserve">Playnite töötab kõrgendatud õigustega (administraatorina). See pole soovitatav, kuna see annab kõrgendatud õigused kõigile paigaldatud laiendustele ja Playnite'i kaudu käivitatud mängudele/rakendustele!
+    <sys:String x:Key="LOCElevatedProcessWarning" xml:space="preserve">Nexus OS töötab kõrgendatud õigustega (administraatorina). See pole soovitatav, kuna see annab kõrgendatud õigused kõigile paigaldatud laiendustele ja Nexus OS'i kaudu käivitatud mängudele/rakendustele!
 
 Rohkem teavet lehel https://playnite.link/adminfaq</sys:String>
-    <sys:String x:Key="LOCElevatedProcessWarningShowOption">Näita hoiatust, kui Playnite töötab administraatori õigustega</sys:String>
+    <sys:String x:Key="LOCElevatedProcessWarningShowOption">Näita hoiatust, kui Nexus OS töötab administraatori õigustega</sys:String>
     <sys:String x:Key="LOCInstallSizeScanUseSizeOnDiskOption">Mängude suuruse arvutamisel hangi tegelik suurus kettal</sys:String>
     <sys:String x:Key="LOCInstallSizeScanUseSizeOnDiskOptionTooltip" xml:space="preserve">Kui lubatud, on skannimised aeglasemad ja hangitakse tegelik suurus, mida failid kettal enda alla võtavad.
 Kui keelatud, on skannimised kiiremad ja kasutatakse failide endi suurust.</sys:String>
@@ -1134,7 +1134,7 @@ Toetatud ainult teenustes: Google Drive, DropBox, OneDrive</sys:String>
     <sys:String x:Key="LOCEmuUseSimplifiedOnlineFileScanTooltip">Failid imporditakse, aga kasutatakse vähem täpset meetodit, mis ei nõua faili sisu allalaadimist ega kohalikku olemasolu.</sys:String>
     <sys:String x:Key="LOCMetadatSetAllFieldsToValue">Rakenda kõigile</sys:String>
     <sys:String x:Key="LOCOverrideInstallState">Alista installituse olek</sys:String>
-    <sys:String x:Key="LOCOverrideInstallStateTooltip" xml:space="preserve">Kui märgistatud, eirab Playnite mängu importiva integratsiooni plugina poolt määratud installituse olekut (sh. installikaust).
+    <sys:String x:Key="LOCOverrideInstallStateTooltip" xml:space="preserve">Kui märgistatud, eirab Nexus OS mängu importiva integratsiooni plugina poolt määratud installituse olekut (sh. installikaust).
         
 See suvand ei pruugi täielikult töötada pluginatega, mis kasutavad kindlat mängude importimise meetodit, välja arvatud juhul kui need võtavad arvesse seda alistamise suvandit.</sys:String>
     <sys:String x:Key="LOCOptionOnlyManually">Ainult käsitsi</sys:String>
@@ -1181,7 +1181,7 @@ SHIFT-ENTER: avab üksuse menüü</sys:String>
     <sys:String x:Key="LOCSearchSettingsDefaultKeyword">Vaikimisi märksõna</sys:String>
     <sys:String x:Key="LOCSearchSettingsCustomKeyword">Kohandatud märksõna</sys:String>
     <sys:String x:Key="LOCSearchSettingsSystemWideShortcut">Süsteemiülene otseklahv</sys:String>
-    <sys:String x:Key="LOCSearchTitle">Playnite'i otsing</sys:String>
+    <sys:String x:Key="LOCSearchTitle">Nexus OS'i otsing</sys:String>
     <sys:String x:Key="LOCExtensionSettingsMenu">Laienduste sätted</sys:String>
     <sys:String x:Key="LOCExclusions">Välistamised</sys:String>
     <sys:String x:Key="LOCEmuScannerExcludedFiles">Välistatud failid, skannimiskaustaga suhtelised</sys:String>
@@ -1214,10 +1214,10 @@ Range vastendamise kasutamist saab sundida, lisades filtri ette ! tähemärgi.</
     <sys:String x:Key="LOCBackupOptionThemes">Paigaldatud teemad</sys:String>
     <sys:String x:Key="LOCBackupRestoreMessage" xml:space="preserve">Vali, millised andmed taastada määratletud varukoopiast.
     
-Playnite taaskäivitub automaatselt, et varukoopia taastamisega alustada.</sys:String>
+Nexus OS taaskäivitub automaatselt, et varukoopia taastamisega alustada.</sys:String>
     <sys:String x:Key="LOCBackupDataBackupMessage" xml:space="preserve">Vali, millised andmed varundamisse kaasata. Rakenduse sätted ja mängude teegi andmed kaasatakse vaikimisi.
     
-Playnite taaskäivitub automaatselt, et varundamisega alustada.</sys:String>
+Nexus OS taaskäivitub automaatselt, et varundamisega alustada.</sys:String>
     <sys:String x:Key="LOCSettingsEnableAutomaticBackup">Automaatne andmete varundamine</sys:String>
     <sys:String x:Key="LOCSettingsAutoBackupFrequency">Automaatsete varundamiste sagedus</sys:String>
     <sys:String x:Key="LOCSettingsBackupFolder">Varunduste kaust</sys:String>
@@ -1250,9 +1250,9 @@ Kõigi teiste kuupäevade puhul kasutatakse määratud kuupäeva formaati.</sys:
     <sys:String x:Key="LOCGameMenu">Mängu menüü</sys:String>
     <sys:String x:Key="LOCProgramFolder">Programmi kaust</sys:String>
     <sys:String x:Key="LOCUserDataFolder">Kasutaja andmete kaust</sys:String>
-    <sys:String x:Key="LOCDBCorruptionCrashMessage" xml:space="preserve">Tuvastati rikutud teegifailid, Playnite nüüd sulgub.
+    <sys:String x:Key="LOCDBCorruptionCrashMessage" xml:space="preserve">Tuvastati rikutud teegifailid, Nexus OS nüüd sulgub.
     
-Ava Playnite'i GitHubi lehel uus vearaport taotlusega parandada oma rikutud failid.</sys:String>
+Ava Nexus OS'i GitHubi lehel uus vearaport taotlusega parandada oma rikutud failid.</sys:String>
     <sys:String x:Key="LOCUnsavedChangesAskMessage">Kas tahad tehtud muudatused salvestada?</sys:String>
     <sys:String x:Key="LOCPortableInstallation">Portatiivne paigaldus</sys:String>
     <sys:String x:Key="LOCNoControllersDetected">Juhtpulte ei tuvastatud</sys:String>

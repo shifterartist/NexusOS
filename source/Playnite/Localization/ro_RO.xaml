@@ -4,7 +4,7 @@
     THIS FILE IS NOT PART OF THE THEME, DO NOT MODIFY!
     -->
     <sys:String x:Key="LanguageName">Română</sys:String>
-    <sys:String x:Key="LOCLanguageSettingsLabel">Limbă Playnite</sys:String>
+    <sys:String x:Key="LOCLanguageSettingsLabel">Limbă Nexus OS</sys:String>
     <sys:String x:Key="LOCExitAppLabel">Iesire</sys:String>
     <sys:String x:Key="LOCFilterActiveLabel">Filtru activ</sys:String>
     <sys:String x:Key="LOCFilterInactiveLabel">Filtru dezactivat</sys:String>
@@ -17,7 +17,7 @@
     <sys:String x:Key="LOCAboutSourceLink">Codul sursă pe GitHub</sys:String>
     <sys:String x:Key="LOCAboutCreateDiagButton">Creează pachet de diagnostic</sys:String>
     <sys:String x:Key="LOCAboutSendDiagButton">Trimite informaţiile despre sistem</sys:String>
-    <sys:String x:Key="LOCAboutWindowTitle">Despre Playnite</sys:String>
+    <sys:String x:Key="LOCAboutWindowTitle">Despre Nexus OS</sys:String>
     <sys:String x:Key="LOCAboutAuthor">Creat de Josef Němec</sys:String>
     <sys:String x:Key="LOCCategoryWindowTitle">Alocă categorie</sys:String>
     <sys:String x:Key="LOCCategorySetButton">Setează Categorii</sys:String>
@@ -43,10 +43,10 @@ Vă recomandăm să dezactivați extensiile de la terțe părți, să izolați e
     <sys:String x:Key="LOCCrashSaveLog">Salvează fișierul jurnal...</sys:String>
     <sys:String x:Key="LOCCrashSendDiag">Trimite informațiile de diagnosticare</sys:String>
     <sys:String x:Key="LOCCrashReportIssue">Raportează o eroare</sys:String>
-    <sys:String x:Key="LOCCrashRestartPlaynite">Restartează Playnite</sys:String>
+    <sys:String x:Key="LOCCrashRestartPlaynite">Restartează Nexus OS</sys:String>
     <sys:String x:Key="LOCCrashRestartSafe">Repornire în Safe Mode</sys:String>
     <sys:String x:Key="LOCCrashRestartSafeTooltip">Dezactivând toate extensiile 3rd party și folosind tema prestabilită</sys:String>
-    <sys:String x:Key="LOCCrashClosePlaynite">Ieșire Playnite</sys:String>
+    <sys:String x:Key="LOCCrashClosePlaynite">Ieșire Nexus OS</sys:String>
     <sys:String x:Key="LOCCrashUserActionsDescription">Acțiuni luate înaintea crash-ului (în engleză):</sys:String>
     <sys:String x:Key="LOCLibraryManager">Managerul Librăriei</sys:String>
     <sys:String x:Key="LOCGameRemoveAskTitle">Înlătură Joc(uri)?</sys:String>
@@ -165,7 +165,7 @@ Selectarea opțiunii „adaugă la lista de excludere” va împiedica jocurile 
     <sys:String x:Key="LOCSpecialThanks">Mulțumiri speciale</sys:String>
     <sys:String x:Key="LOCLicenseLabel">Licenţă</sys:String>
     <sys:String x:Key="LOCContributorsLabel">Contribuitori</sys:String>
-    <sys:String x:Key="LOCClosingPlaynite">Playnite se închide...</sys:String>
+    <sys:String x:Key="LOCClosingPlaynite">Nexus OS se închide...</sys:String>
     <sys:String x:Key="LOCToday">Astăzi</sys:String>
     <sys:String x:Key="LOCYesterday">Ieri</sys:String>
     <sys:String x:Key="LOCMonday">Luni</sys:String>
@@ -208,7 +208,7 @@ Selectarea opțiunii „adaugă la lista de excludere” va împiedica jocurile 
     <sys:String x:Key="LOCMetaNoFieldsSelectedErrorMessage">Niciun câmp metadata selectat pentru descărcare. Vă rugăm sa selectați cel puțin unul, și activați cel puțin un furnizor de metadata pentru acesta</sys:String>
     <sys:String x:Key="LOCMetaSourceStore">Magazin Oficial</sys:String>
     <sys:String x:Key="LOCMetaSourceIGDB">IGDB</sys:String>
-    <sys:String x:Key="LOCMetaDescriptionFields">Selectați câmpurile dorite pentru ca Playnite să le populeze automat și ce surse vreți să utilizați pentru a obține datele.</sys:String>
+    <sys:String x:Key="LOCMetaDescriptionFields">Selectați câmpurile dorite pentru ca Nexus OS să le populeze automat și ce surse vreți să utilizați pentru a obține datele.</sys:String>
     <sys:String x:Key="LOCMetaIgdbContribNotif">Te rog consideră să apeși sigla de mai sus și să contribui cu actualizări la data de baze igdb.com ca să îmbunătătim funcționalițatea Playnite.</sys:String>
     <!--Progress string-->
     <sys:String x:Key="LOCProgressMetadata">Se descarcă metadata...</sys:String>
@@ -240,7 +240,7 @@ Selectarea opțiunii „adaugă la lista de excludere” va împiedica jocurile 
     <sys:String x:Key="LOCMenuAddGameInstalled">Scanare Automată...</sys:String>
     <sys:String x:Key="LOCMenuAddGameEmulated">Joc Emulat...</sys:String>
     <sys:String x:Key="LOCMenuAddWindowsStore">Aplicație Microsoft Store…</sys:String>
-    <sys:String x:Key="LOCMenuAbout">Despre Playnite</sys:String>
+    <sys:String x:Key="LOCMenuAbout">Despre Nexus OS</sys:String>
     <sys:String x:Key="LOCMenuIssues">Exprimați-vă Părerea</sys:String>
     <sys:String x:Key="LOCMenuOpenFullscreen">Schimbă în mod Fullscreen</sys:String>
     <sys:String x:Key="LOCMenuLinksTitle">Link-uri</sys:String>
@@ -308,10 +308,10 @@ Selectarea opțiunii „adaugă la lista de excludere” va împiedica jocurile 
     <sys:String x:Key="LOCSettingsInvalidDBLocation">Locație către baza de date este invalidă, trebuie setată în mod corect.</sys:String>
     <sys:String x:Key="LOCSettingsInvalidAccountName">Numele contului nu poate fi gol.</sys:String>
     <sys:String x:Key="LOCSettingsDownloadMetadataOnImport">Descarcă metadata după ce imporți jocurile</sys:String>
-    <sys:String x:Key="LOCSettingsStartMinimized">Lansează Playnite la bară</sys:String>
-    <sys:String x:Key="LOCSettingsStartOnBoot">Lansează Playnite la pornirea calculatorului</sys:String>
+    <sys:String x:Key="LOCSettingsStartMinimized">Lansează Nexus OS la bară</sys:String>
+    <sys:String x:Key="LOCSettingsStartOnBoot">Lansează Nexus OS la pornirea calculatorului</sys:String>
     <sys:String x:Key="LOCSettingsStartOnBootClosedToTray">Deschidere în bara de procese</sys:String>
-    <sys:String x:Key="LOCSettingsStartOnBootRegistrationError">Nu s-a putut seta Playnite pentru pornirea deodată cu calculatorul.</sys:String>
+    <sys:String x:Key="LOCSettingsStartOnBootRegistrationError">Nu s-a putut seta Nexus OS pentru pornirea deodată cu calculatorul.</sys:String>
     <sys:String x:Key="LOCSettingsStartInFullscreen">Lansează în mod Fullscreen</sys:String>
     <sys:String x:Key="LOCSettingsAsyncImageLoading">Încărcarea asincronă a imaginilor</sys:String>
     <sys:String x:Key="LOCSettingsAsyncImageLoadingTooltip">Îmbunătățește performanța în scroll-ul listelor de jocuri, dar imaginile se vor încărca mai incet.</sys:String>
@@ -337,12 +337,12 @@ Selectarea opțiunii „adaugă la lista de excludere” va împiedica jocurile 
     <sys:String x:Key="LOCSettingsSkinColorFullscreen">Profilul Temei Fullscreen</sys:String>
     <sys:String x:Key="LOCSettingsDBLocation">Locaţia bazei de date</sys:String>
     <sys:String x:Key="LOCSettingsLoginStatus">Stare de conectare:</sys:String>
-    <sys:String x:Key="LOCSettingsWindowTitle">Setari Playnite</sys:String>
+    <sys:String x:Key="LOCSettingsWindowTitle">Setari Nexus OS</sys:String>
     <sys:String x:Key="LOCSettingsClearWebCache">Goliţi cache-ul web</sys:String>
     <sys:String x:Key="LOCSettingsClearWebCacheTooltip">Ar putea rezolva probleme întâlnite la legarea conturilor.</sys:String>
     <sys:String x:Key="LOCSettingsShowTray">Arata iconița în bara de sistem</sys:String>
-    <sys:String x:Key="LOCSettingsMinimizeToTray">Minimizează Playnite în bara de sistem</sys:String>
-    <sys:String x:Key="LOCSettingsCloseToTray">Minimizează Playnite în bara de sistem când aplicația este închisă</sys:String>
+    <sys:String x:Key="LOCSettingsMinimizeToTray">Minimizează Nexus OS în bara de sistem</sys:String>
+    <sys:String x:Key="LOCSettingsCloseToTray">Minimizează Nexus OS în bara de sistem când aplicația este închisă</sys:String>
     <sys:String x:Key="LOCSettingsAfterGameStart">Când jocul pornește:</sys:String>
     <sys:String x:Key="LOCSettingsAfterGameClose">După ce jocul se închide:</sys:String>
     <sys:String x:Key="LOCSettingsPlaytimeUseDaysFormatLabel">Formatează timpul jucat pentru a indica numărul de zile jucate</sys:String>
@@ -355,13 +355,13 @@ Selectarea opțiunii „adaugă la lista de excludere” va împiedica jocurile 
     <sys:String x:Key="LOCSettingsGetExtensions">Caută mai multe extensii</sys:String>
     <sys:String x:Key="LOCSettingsCreateExtensions">Creați o extensie nouă</sys:String>
     <sys:String x:Key="LOCSettingsCreateLocalization">Ajută-ne să traducem programul PIaynite</sys:String>
-    <sys:String x:Key="LOCSettingsRestartAskMessage" xml:space="preserve">Playnite trebuie să fie repornit pentru a aplica noile setări. Reporniți acum?
+    <sys:String x:Key="LOCSettingsRestartAskMessage" xml:space="preserve">Nexus OS trebuie să fie repornit pentru a aplica noile setări. Reporniți acum?
 
 Repornirea va anula orice sarcini active (descărcări) în curs de desfășurare.</sys:String>
-    <sys:String x:Key="LOCSettingsRestartTitle">Reporniți Playnite?</sys:String>
-    <sys:String x:Key="LOCSettingsDBPathNotification" xml:space="preserve">Playnite nu poate muta fișierele bibliotecii automat. Trebuie să mutați manual/să copiați fișierele înainte de a schimba locația. Dacă nu există nici o bibliotecă în locația țintă, va fi creată una nouă.
+    <sys:String x:Key="LOCSettingsRestartTitle">Reporniți Nexus OS?</sys:String>
+    <sys:String x:Key="LOCSettingsDBPathNotification" xml:space="preserve">Nexus OS nu poate muta fișierele bibliotecii automat. Trebuie să mutați manual/să copiați fișierele înainte de a schimba locația. Dacă nu există nici o bibliotecă în locația țintă, va fi creată una nouă.
 
-Noua locație a bazei de date nu va fi utilizată până când Playnite nu va fi repornit. </sys:String>
+Noua locație a bazei de date nu va fi utilizată până când Nexus OS nu va fi repornit. </sys:String>
     <sys:String x:Key="LOCSettingsClosePlaytimeNotif">Durata jocului nu va fi înregistrată dacă este setată acțiunea de &quot;Închidere&quot;.</sys:String>
     <sys:String x:Key="LOCSettingsFullscreenRows">Număr de rânduri</sys:String>
     <sys:String x:Key="LOCSettingsFullscreenColumns">Număr de coloane</sys:String>
@@ -369,7 +369,7 @@ Noua locație a bazei de date nu va fi utilizată până când Playnite nu va fi
     <sys:String x:Key="LOCSettingsFullscreenBackgroundOnMainScreen">Arată imaginea de fundal pe ecranul principal</sys:String>
     <sys:String x:Key="LOCBackgroundImageScreenOptionTooltip" xml:space="preserve">Nu se aplică retroactiv jocurilor existente fără re-descărcarea metadatelor.</sys:String>
     <sys:String x:Key="LOCSettingsPlaytimeImportMode">Importă timpul jucat al jocurilor în bibliotecă:</sys:String>
-    <sys:String x:Key="LOCSettingsPlaytimeImportModeTooltip" xml:space="preserve">Configurează când trebuie ca Playnite să importe timpul jucat de plugin-urile bibliotecii pentru jocurile din baza de date Playnite. Pentru a putea utiliza această caracteristică, este nevoie de suportul plugin-urilor ce gestionează biblioteca de jocuri.
+    <sys:String x:Key="LOCSettingsPlaytimeImportModeTooltip" xml:space="preserve">Configurează când trebuie ca Nexus OS să importe timpul jucat de plugin-urile bibliotecii pentru jocurile din baza de date Playnite. Pentru a putea utiliza această caracteristică, este nevoie de suportul plugin-urilor ce gestionează biblioteca de jocuri.
 
 Întotdeauna: Importați timpul jucat pentru jocurile noi importate și existente în baza de date Playnite.
 Doar pentru jocurile nou importate: Importați timpul jucat doar pentru jocuri noi importate.
@@ -407,7 +407,7 @@ Niciodată: Nu importa niciodată timpul jucat în nicio circumstanță.</sys:St
     <sys:String x:Key="LOCSettingsTextRenderingMode">Mod randare text</sys:String>
     <sys:String x:Key="LOCSettingsTextRenderingNotice">Metodele de redare și formatare a textului nu sunt utilizate în prezent pentru descrierile jocurilor.</sys:String>
     <sys:String x:Key="LOCSettingsImmediateBackgroundDownload">Preîncarcă imaginile de fundal</sys:String>
-    <sys:String x:Key="LOCSettingsImmediateBackgroundDownloadTooltip" xml:space="preserve">Dacă este activat, Playnite va descărca ilustrații de fundal în timp ce descarcă metadate, utilizând mai mult spațiu pe disc și făcând ilustrațiile disponibile atunci când sunteți offline.
+    <sys:String x:Key="LOCSettingsImmediateBackgroundDownloadTooltip" xml:space="preserve">Dacă este activat, Nexus OS va descărca ilustrații de fundal în timp ce descarcă metadate, utilizând mai mult spațiu pe disc și făcând ilustrațiile disponibile atunci când sunteți offline.
 
 Dacă este dezactivată, ilustrația de fundal este descărcată numai atunci când este nevoie prima dată, folosind mai puțin spațiu, dar poate duce la o întârziere înainte ca ilustrația să fie afișată și este posibil ca unele imagini să nu fie disponibile când sunteți offline.</sys:String>
     <sys:String x:Key="LOCSettingsAutoCloseLauncherOption">Închide automat clientul terț după ieșirea din joc</sys:String>
@@ -447,8 +447,8 @@ Poate fi modificată, de asemenea, în setările aplicației.</sys:String>
     <sys:String x:Key="LOCEmuWizardWindowTitle">Procedura Import Emulare</sys:String>
     <sys:String x:Key="LOCEmuWizardIntro">Acest asistent vă va ghida prin procesul de descărcare și import de emulatoare de consolă și de import de jocuri emulate.</sys:String>
     <sys:String x:Key="LOCEmuWizardNotice">Rețineți că puteți adăuga oricând emulatoare și/sau jocuri suplimentare ulterior prin meniul principal (sub meniul „Bibliotecă” pentru setările emulatorului și meniul „Adăugați jocuri” pentru jocurile emulate).</sys:String>
-    <sys:String x:Key="LOCEmuDownloadDescription">Mai jos este o listă de emulatoare pe care Playnite îi poate recunoaște și configura automat. Puteți descărca programe de instalare a emulatoarelor de pe site-urile lor web. După ce aveți emulatoarele instalate (manual), le puteți importa în dialogul de configurare a emulatorului.</sys:String>
-    <sys:String x:Key="LOCEmuWizardEmuImportIntro">Puteți importa orice emulator care este instalat pe computer făcând clic pe butonul „Detectează automat din folder...”.  Playnite va căuta în folderul selectat orice emulator cunoscut și va oferi opțiunea de a le importa.  Puteți folosi acest buton de mai multe ori pentru a importa emulatoare din foldere diferite.  Emulatoarele vor fi adăugate în partea de jos a listei curente.</sys:String>
+    <sys:String x:Key="LOCEmuDownloadDescription">Mai jos este o listă de emulatoare pe care Nexus OS îi poate recunoaște și configura automat. Puteți descărca programe de instalare a emulatoarelor de pe site-urile lor web. După ce aveți emulatoarele instalate (manual), le puteți importa în dialogul de configurare a emulatorului.</sys:String>
+    <sys:String x:Key="LOCEmuWizardEmuImportIntro">Puteți importa orice emulator care este instalat pe computer făcând clic pe butonul „Detectează automat din folder...”.  Nexus OS va căuta în folderul selectat orice emulator cunoscut și va oferi opțiunea de a le importa.  Puteți folosi acest buton de mai multe ori pentru a importa emulatoare din foldere diferite.  Emulatoarele vor fi adăugate în partea de jos a listei curente.</sys:String>
     <sys:String x:Key="LOCEmuWizardGameImportIntro"></sys:String>
     <sys:String x:Key="LOCEmuWizardNoEmulatorWarning">Nu este selectat niciun emulator pentru import. Nu veți putea importa automat niciun joc emulat fără a configura mai întâi emulatoarele. Sunteți sigur că vreți să continuați și să ieșiți din procesul de importare?</sys:String>
     <sys:String x:Key="LOCEmuWizardNoEmulatorForGamesWarning">Nu este niciun emulator configurat în Playnite. Nu puteți importa jocuri fără a configura mai întâi emulatorul și a selecta tipurile potrivite de fișiere. Doriți să adăugați anumite emulatoare?</sys:String>
@@ -460,7 +460,7 @@ Poate fi modificată, de asemenea, în setările aplicației.</sys:String>
     <sys:String x:Key="LOCEmuWizardScanningSpecific">În curs de scanare {0}…</sys:String>
     <!--FirstTime Wizard-->
     <sys:String x:Key="LOCFirstWindowTitle">Setare pentru prima dată</sys:String>
-    <sys:String x:Key="LOCFirstIntro" xml:space="preserve">Acest proces vă va ghida printr-un proces automat de importarea și configurarea librăriilor externe de jocuri. Playnite poate importa automat jocuri din diverse servicii, precum Steam sau GOG.
+    <sys:String x:Key="LOCFirstIntro" xml:space="preserve">Acest proces vă va ghida printr-un proces automat de importarea și configurarea librăriilor externe de jocuri. Nexus OS poate importa automat jocuri din diverse servicii, precum Steam sau GOG.
 
 De reținut că puteți ulterior adăuga și manual orice joc personalizat sau emulat de pe orice platformă, din meniul principal.</sys:String>
     <sys:String x:Key="LOCFirstExternalTitle">Integrare Librărie</sys:String>
@@ -592,13 +592,13 @@ Vă rugăm să atașați următorul ID la raportul dumneavoastră:</sys:String>
     <sys:String x:Key="LOCLibraryImportError">Nu s-a putut importa jocuri de la {0}.</sys:String>
     <sys:String x:Key="LOCLibraryImportEmulatedError">Importarea jocurilor emulate din {0} a eșuat.</sys:String>
     <sys:String x:Key="LOCScanEmulatorGamesEmptyProfileError">Nu se pot căuta jocuri din profilul de emulator selectat. Profilul nu conține nicio extensie de fișier sau vreo platformă</sys:String>
-    <sys:String x:Key="LOCStartGenericError">Playnite a eșuat în a pornii. Vă rugăm închideți toate celelalte instanțe și încercați din nou.</sys:String>
+    <sys:String x:Key="LOCStartGenericError">Nexus OS a eșuat în a pornii. Vă rugăm închideți toate celelalte instanțe și încercați din nou.</sys:String>
     <sys:String x:Key="LOCSkinApplyError" xml:space="preserve">Aplicarea temei &quot;{0}&quot; și a profilului de culoare &quot;{1}&quot; a eșuat
 
 {2}</sys:String>
     <sys:String x:Key="LOCURLFormatError">Link-ul nu a putut fi deschis, URL-ul nu are un format valid.</sys:String>
     <sys:String x:Key="LOCAppStartupError">Aplicația nu s-a putut lansa.</sys:String>
-    <sys:String x:Key="LOCCefSharpInitError" xml:space="preserve">Inițializarea componentei vizuale web a eșuat. Playnite nu poate continua cu procesul de lansare.
+    <sys:String x:Key="LOCCefSharpInitError" xml:space="preserve">Inițializarea componentei vizuale web a eșuat. Nexus OS nu poate continua cu procesul de lansare.
 
 Mai multe informații la https://playnite.link/cefstartup</sys:String>
     <sys:String x:Key="LOCEmulatorImportNoDefinitionsError">Nu se pot importa emulatoare datorită unui fișier definiție lipsă sau corupt.</sys:String>
@@ -617,7 +617,7 @@ Mai multe informații la https://playnite.link/cefstartup</sys:String>
     <sys:String x:Key="LOCScanFolder">Caută Folder-ul...</sys:String>
     <sys:String x:Key="LOCDetectInstalled">Detectează instalările</sys:String>
     <sys:String x:Key="LOCBrowse">Navigare...</sys:String>
-    <sys:String x:Key="LOCOpenPlaynite">Deschide Playnite</sys:String>
+    <sys:String x:Key="LOCOpenPlaynite">Deschide Nexus OS</sys:String>
     <sys:String x:Key="LOCProfileSettings">Setări de Profil</sys:String>
     <sys:String x:Key="LOCEmptyGameNameError">Nume jocului nu poate fi gol.</sys:String>
     <sys:String x:Key="LOCEmptyTrackingFolderError">Directorul pentru monitorizarea acțiunilor din joc nu poate fi gol.</sys:String>
@@ -665,7 +665,7 @@ Mai multe informații la https://playnite.link/cefstartup</sys:String>
     <sys:String x:Key="LOCNoGamesFound">Nu s-a găsit niciun joc pentru criteriile de căutare/filtrare specificate</sys:String>
     <sys:String x:Key="LOCNoItemsFound">Niciun element găsit</sys:String>
     <sys:String x:Key="LOCBackToDesktopMode">Revenire la modul Desktop</sys:String>
-    <sys:String x:Key="LOCExitPlaynite">Ieșire Playnite</sys:String>
+    <sys:String x:Key="LOCExitPlaynite">Ieșire Nexus OS</sys:String>
     <sys:String x:Key="LOCLibraries">Librării</sys:String>
     <sys:String x:Key="LOCUpdateAll">Actualizează Tot</sys:String>
     <sys:String x:Key="LOCExtensionCreatedBy">Creat de:</sys:String>
@@ -818,7 +818,7 @@ Mai multe informații la https://playnite.link/cefstartup</sys:String>
     <sys:String x:Key="LOCPLaytime100to500">Între 100 și 500 ore</sys:String>
     <sys:String x:Key="LOCPLaytime500to1000">Între 500 și 1000 ore</sys:String>
     <sys:String x:Key="LOCPLaytime1000plus">Mai mult de 1000 ore</sys:String>
-    <sys:String x:Key="LOCExtInstallationRestartNotif">Playnite trebuie repornit pentru a putea termina instalarea. Doriți să reporniți acum?</sys:String>
+    <sys:String x:Key="LOCExtInstallationRestartNotif">Nexus OS trebuie repornit pentru a putea termina instalarea. Doriți să reporniți acum?</sys:String>
     <sys:String x:Key="LOCGeneralExtensionPackageError"></sys:String>
     <sys:String x:Key="LOCGeneralThemePackageError"></sys:String>
     <sys:String x:Key="LOCSpecificExtensionLoadError"></sys:String>
@@ -979,7 +979,7 @@ Versiunea {2}</sys:String>
     <sys:String x:Key="LOCSettingsFontSizeSmall"></sys:String>
     <sys:String x:Key="LOCSettingsControllerApi">Activați suportul API pentru controler</sys:String>
     <sys:String x:Key="LOCSettingsXInputProcessing">Suport controler</sys:String>
-    <sys:String x:Key="LOCSettingsXInputProcessingDescription" xml:space="preserve">Odată dezactivat, Playnite nu va accepta nicio înregistrare de la controler.
+    <sys:String x:Key="LOCSettingsXInputProcessingDescription" xml:space="preserve">Odată dezactivat, Nexus OS nu va accepta nicio înregistrare de la controler.
 
 Dezactivați dacă folosiți unelte ce traduc înregistrările de controler în înregistrări de mouse/tastatură și se întâmplă sa primiți înregistrări duble în Playnite.
 </sys:String>
@@ -1126,7 +1126,7 @@ Dezactivați dacă folosiți unelte ce traduc înregistrările de controler în 
     <sys:String x:Key="LOCSearchSettingsDefaultKeyword"></sys:String>
     <sys:String x:Key="LOCSearchSettingsCustomKeyword">Cuvânt cheie personalizat</sys:String>
     <sys:String x:Key="LOCSearchSettingsSystemWideShortcut"></sys:String>
-    <sys:String x:Key="LOCSearchTitle">Căutare Playnite</sys:String>
+    <sys:String x:Key="LOCSearchTitle">Căutare Nexus OS</sys:String>
     <sys:String x:Key="LOCExtensionSettingsMenu"></sys:String>
     <sys:String x:Key="LOCExclusions">Excluderi</sys:String>
     <sys:String x:Key="LOCEmuScannerExcludedFiles">Fișiere excluse relative la folderul scanat</sys:String>
@@ -1158,10 +1158,10 @@ Dezactivați dacă folosiți unelte ce traduc înregistrările de controler în 
     <sys:String x:Key="LOCBackupOptionThemes">Teme instalate</sys:String>
     <sys:String x:Key="LOCBackupRestoreMessage" xml:space="preserve">Selectați datele ce urmează sa fie restaurate din fișierul de rezervă specificat.
     
-Playnite se va restarta automat pentru a începe procesul de restaurare a datelor.</sys:String>
+Nexus OS se va restarta automat pentru a începe procesul de restaurare a datelor.</sys:String>
     <sys:String x:Key="LOCBackupDataBackupMessage" xml:space="preserve">Selectați obiectele ce vor fi incluse cu restaurarea datelor. Setările aplicației si datele legate de biblioteca de jocuri sunt incluse implicit.
     
-Playnite se va restarta pentru a pornii procesul de restaurare a datelor.</sys:String>
+Nexus OS se va restarta pentru a pornii procesul de restaurare a datelor.</sys:String>
     <sys:String x:Key="LOCSettingsEnableAutomaticBackup">Salvare date de rezervă automată</sys:String>
     <sys:String x:Key="LOCSettingsAutoBackupFrequency">Frecvența salvării datelor de rezervă</sys:String>
     <sys:String x:Key="LOCSettingsBackupFolder">Folder cu datele de rezervă</sys:String>
@@ -1194,9 +1194,9 @@ Formatul de dată specificat va fi folosit pentru toate celelalte date.</sys:Str
     <sys:String x:Key="LOCGameMenu">Meniu joc</sys:String>
     <sys:String x:Key="LOCProgramFolder">Folder program</sys:String>
     <sys:String x:Key="LOCUserDataFolder">Director de date al utilizatorului</sys:String>
-    <sys:String x:Key="LOCDBCorruptionCrashMessage" xml:space="preserve">Coruperea fișierului librărie a fost detectat, Playnite se va închide.
+    <sys:String x:Key="LOCDBCorruptionCrashMessage" xml:space="preserve">Coruperea fișierului librărie a fost detectat, Nexus OS se va închide.
 
-Deschideți o nouă problema pe pagina GitHub a Playnite cu o cerere de reparare a corupției din fișierele dumneavoastră.</sys:String>
+Deschideți o nouă problema pe pagina GitHub a Nexus OS cu o cerere de reparare a corupției din fișierele dumneavoastră.</sys:String>
     <sys:String x:Key="LOCUnsavedChangesAskMessage">Doriți să salvați modificările făcute?</sys:String>
     <sys:String x:Key="LOCPortableInstallation">Instalare portabilă</sys:String>
     <sys:String x:Key="LOCNoControllersDetected">Niciun controler detectat</sys:String>

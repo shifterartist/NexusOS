@@ -211,7 +211,7 @@ namespace Playnite
         {
             this.settings = settings;
             LibraryPlugin = plugin;
-            Library = string.IsNullOrEmpty(plugin?.Name) ? "Playnite" : plugin.Name;
+            Library = string.IsNullOrEmpty(plugin?.Name) ? "Nexus OS" : plugin.Name;
             Game = game;
             if (!readOnly)
             {

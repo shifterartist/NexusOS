@@ -11,7 +11,7 @@
         xmlns:cv="clr-namespace:Playnite.DesktopApp.Controls.Views"
         xmlns:pmrk="clr-namespace:Playnite.DesktopApp.Markup"
         mc:Ignorable="d"
-        Title="Playnite" ShowTitle="False"
+        Title="Nexus OS" ShowTitle="False"
         Width="1460" Height="950"
         MinWidth="640" MinHeight="480"
         WindowStartupLocation="CenterScreen"

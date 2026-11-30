@@ -17,7 +17,7 @@
     <sys:String x:Key="LOCAboutSourceLink">在GitHub上檢視原始碼</sys:String>
     <sys:String x:Key="LOCAboutCreateDiagButton">建立診斷資料包</sys:String>
     <sys:String x:Key="LOCAboutSendDiagButton">發送診斷資料</sys:String>
-    <sys:String x:Key="LOCAboutWindowTitle">關於Playnite</sys:String>
+    <sys:String x:Key="LOCAboutWindowTitle">關於Nexus OS</sys:String>
     <sys:String x:Key="LOCAboutAuthor">由Josef Němec製作</sys:String>
     <sys:String x:Key="LOCCategoryWindowTitle">指定分類</sys:String>
     <sys:String x:Key="LOCCategorySetButton">設定分類</sys:String>
@@ -49,10 +49,10 @@
     <sys:String x:Key="LOCCrashSaveLog">保存記錄檔</sys:String>
     <sys:String x:Key="LOCCrashSendDiag">傳送診斷報告</sys:String>
     <sys:String x:Key="LOCCrashReportIssue">問題回報</sys:String>
-    <sys:String x:Key="LOCCrashRestartPlaynite">重新啟動Playnite</sys:String>
+    <sys:String x:Key="LOCCrashRestartPlaynite">重新啟動Nexus OS</sys:String>
     <sys:String x:Key="LOCCrashRestartSafe">在安全模式下重新啟動</sys:String>
     <sys:String x:Key="LOCCrashRestartSafeTooltip">停用所有非官方擴充功能並使用預設佈景主題</sys:String>
-    <sys:String x:Key="LOCCrashClosePlaynite">結束Playnite</sys:String>
+    <sys:String x:Key="LOCCrashClosePlaynite">結束Nexus OS</sys:String>
     <sys:String x:Key="LOCCrashUserActionsDescription">當機之前進行的行為(以英文描述)</sys:String>
     <sys:String x:Key="LOCLibraryManager">資料庫管理員</sys:String>
     <sys:String x:Key="LOCGameRemoveAskTitle">移除遊戲()?</sys:String>
@@ -171,7 +171,7 @@
     <sys:String x:Key="LOCSpecialThanks">特別感謝</sys:String>
     <sys:String x:Key="LOCLicenseLabel">授權</sys:String>
     <sys:String x:Key="LOCContributorsLabel">貢獻者</sys:String>
-    <sys:String x:Key="LOCClosingPlaynite">正在退出 Playnite…</sys:String>
+    <sys:String x:Key="LOCClosingPlaynite">正在退出 Nexus OS…</sys:String>
     <sys:String x:Key="LOCToday">今天</sys:String>
     <sys:String x:Key="LOCYesterday">昨天</sys:String>
     <sys:String x:Key="LOCMonday">星期一</sys:String>
@@ -246,7 +246,7 @@
     <sys:String x:Key="LOCMenuAddGameInstalled">自動掃描...</sys:String>
     <sys:String x:Key="LOCMenuAddGameEmulated">模擬器遊戲...</sys:String>
     <sys:String x:Key="LOCMenuAddWindowsStore">Microsoft Store 應用程式…</sys:String>
-    <sys:String x:Key="LOCMenuAbout">關於Playnite</sys:String>
+    <sys:String x:Key="LOCMenuAbout">關於Nexus OS</sys:String>
     <sys:String x:Key="LOCMenuIssues">意見回饋</sys:String>
     <sys:String x:Key="LOCMenuOpenFullscreen">進入全螢幕模式</sys:String>
     <sys:String x:Key="LOCMenuLinksTitle">連結</sys:String>
@@ -314,8 +314,8 @@
     <sys:String x:Key="LOCSettingsInvalidDBLocation">無效的數據庫位置，必須設定正確的文件路徑</sys:String>
     <sys:String x:Key="LOCSettingsInvalidAccountName">帳號名稱不能為空白</sys:String>
     <sys:String x:Key="LOCSettingsDownloadMetadataOnImport">匯入遊戲後下載元資料</sys:String>
-    <sys:String x:Key="LOCSettingsStartMinimized">以最小化狀態啟動Playnite</sys:String>
-    <sys:String x:Key="LOCSettingsStartOnBoot">開機時自動啟動Playnite</sys:String>
+    <sys:String x:Key="LOCSettingsStartMinimized">以最小化狀態啟動Nexus OS</sys:String>
+    <sys:String x:Key="LOCSettingsStartOnBoot">開機時自動啟動Nexus OS</sys:String>
     <sys:String x:Key="LOCSettingsStartOnBootClosedToTray">啟動後縮小至工具列</sys:String>
     <sys:String x:Key="LOCSettingsStartOnBootRegistrationError">無法設定Playnite於開機後自動啟動</sys:String>
     <sys:String x:Key="LOCSettingsStartInFullscreen">以全螢幕模式啟動</sys:String>
@@ -360,11 +360,11 @@
     <sys:String x:Key="LOCSettingsCreateThemes">建立新的佈景主題</sys:String>
     <sys:String x:Key="LOCSettingsGetExtensions">取得更多擴充功能</sys:String>
     <sys:String x:Key="LOCSettingsCreateExtensions">添增新的附加元件</sys:String>
-    <sys:String x:Key="LOCSettingsCreateLocalization">協助我們翻譯Playnite</sys:String>
+    <sys:String x:Key="LOCSettingsCreateLocalization">協助我們翻譯Nexus OS</sys:String>
     <sys:String x:Key="LOCSettingsRestartAskMessage" xml:space="preserve">Playnite需要重新啟動以套用變更，是否重啟?
 
 重新啟動將取消目前所有進行中的任務(例如下載)</sys:String>
-    <sys:String x:Key="LOCSettingsRestartTitle">重新啟動Playnite?</sys:String>
+    <sys:String x:Key="LOCSettingsRestartTitle">重新啟動Nexus OS?</sys:String>
     <sys:String x:Key="LOCSettingsDBPathNotification" xml:space="preserve">Playnite不會自動搬移資料庫文件。您必須在更改位置前移動/複製這些資料。如果移動後的位置不存在資料庫，Playnite將會自動創建一個新的資料庫。
 
 新的資料庫位置將會在下次重新啟動程式之後被套用。</sys:String>
@@ -375,7 +375,7 @@
     <sys:String x:Key="LOCSettingsFullscreenBackgroundOnMainScreen">在主螢幕顯示背景圖片</sys:String>
     <sys:String x:Key="LOCBackgroundImageScreenOptionTooltip" xml:space="preserve">未重新下載元資料時現有遊戲不會被覆蓋</sys:String>
     <sys:String x:Key="LOCSettingsPlaytimeImportMode">匯入資料庫當中的遊玩時間:</sys:String>
-    <sys:String x:Key="LOCSettingsPlaytimeImportModeTooltip" xml:space="preserve">設定 Playnite 應該在何時匯入由管理Playnite資料庫外掛所回報的遊玩時間。
+    <sys:String x:Key="LOCSettingsPlaytimeImportModeTooltip" xml:space="preserve">設定 Nexus OS 應該在何時匯入由管理Playnite資料庫外掛所回報的遊玩時間。
 負責管理遊戲資料庫的外掛必須要有支援才能使用這個功能。
 
 總是: 將會對新匯入以及已存在於Playnite資料庫的遊戲匯入遊玩時間。
@@ -469,7 +469,7 @@
     <sys:String x:Key="LOCFirstWindowTitle">首次設定</sys:String>
     <sys:String x:Key="LOCFirstIntro" xml:space="preserve">本精靈將帶領您完成遊戲匯入以及外部遊戲資料庫的設定。Playnite可以自動從遊戲服務商如Steam或GOG匯入遊戲，並於啟動時自動更新保持遊戲狀態同步。
 
-請留意，您可隨時點選&quot;Playnite&quot;按鈕，透過主選單手動新增任何平台上的自訂遊戲。    </sys:String>
+請留意，您可隨時點選&quot;Nexus OS&quot;按鈕，透過主選單手動新增任何平台上的自訂遊戲。    </sys:String>
     <sys:String x:Key="LOCFirstExternalTitle">資料庫整合</sys:String>
     <sys:String x:Key="LOCFirstImportIntroduction" xml:space="preserve">自動從以下的服務匯入遊戲。以後Playnite啟動時將會自動更新遊戲狀態(安裝狀態) 或您可手動進行更新。此設定將會影響初次以及所有後續的匯入過程。</sys:String>
     <sys:String x:Key="LOCFirstConfigFinishedTitle">完成設定</sys:String>
@@ -624,7 +624,7 @@
     <sys:String x:Key="LOCScanFolder">掃描資料夾...</sys:String>
     <sys:String x:Key="LOCDetectInstalled">找到已安裝</sys:String>
     <sys:String x:Key="LOCBrowse">瀏覽...</sys:String>
-    <sys:String x:Key="LOCOpenPlaynite">打開Playnite</sys:String>
+    <sys:String x:Key="LOCOpenPlaynite">打開Nexus OS</sys:String>
     <sys:String x:Key="LOCProfileSettings">個人檔案設定</sys:String>
     <sys:String x:Key="LOCEmptyGameNameError">遊戲名不能為空白</sys:String>
     <sys:String x:Key="LOCEmptyTrackingFolderError">遊戲指令追蹤資料夾不可為空白</sys:String>
@@ -673,7 +673,7 @@
     <sys:String x:Key="LOCNoGamesFound">找不到指定搜尋/過濾器條件的遊戲</sys:String>
     <sys:String x:Key="LOCNoItemsFound">找不到任何項目</sys:String>
     <sys:String x:Key="LOCBackToDesktopMode">回到桌面模式</sys:String>
-    <sys:String x:Key="LOCExitPlaynite">離開Playnite</sys:String>
+    <sys:String x:Key="LOCExitPlaynite">離開Nexus OS</sys:String>
     <sys:String x:Key="LOCLibraries">資料庫</sys:String>
     <sys:String x:Key="LOCUpdateAll">全部更新</sys:String>
     <sys:String x:Key="LOCExtensionCreatedBy">建立者:</sys:String>
@@ -726,7 +726,7 @@
     <sys:String x:Key="LOCUpdateNoNewUpdateMessage">找不到新版本，您已是最新版本</sys:String>
     <sys:String x:Key="LOCGeneralUpdateFailMessage">無法下載並安裝更新</sys:String>
     <sys:String x:Key="LOCUpdateProgressCancelAsk">目前有背景程式正在執行。是否要取消並進行更新?</sys:String>
-    <sys:String x:Key="LOCBackgroundProgressCancelAskExit">目前有背景程式正在執行，是否要取消並關閉Playnite?</sys:String>
+    <sys:String x:Key="LOCBackgroundProgressCancelAskExit">目前有背景程式正在執行，是否要取消並關閉Nexus OS?</sys:String>
     <sys:String x:Key="LOCBackgroundProgressCancelAskSwitchMode">目前有背景程式正在執行，更換模式會取消該程式執行，是否要取消並更換模式?</sys:String>
     <sys:String x:Key="LOCUpdateIsAvailableNotificationBody">Playnite有一個可用的更新</sys:String>
     <sys:String x:Key="LOCThemeTestReloadList">重新載入佈景主題清單</sys:String>
@@ -881,10 +881,10 @@
     <sys:String x:Key="LOCLargeMediaWarningTooltip">已選擇的圖片過大，可能會影響效能。</sys:String>
     <sys:String x:Key="LOCThemeUninstallQuestion">是否移除選定的佈景主題? 移除將會於下次程式啟動後進行</sys:String>
     <sys:String x:Key="LOCThemeBuiltInUninstallHint">無法移除內建佈景主題</sys:String>
-    <sys:String x:Key="LOCThemeUnsupported">這個佈景主題不支援目前版本的Playnite</sys:String>
+    <sys:String x:Key="LOCThemeUnsupported">這個佈景主題不支援目前版本的Nexus OS</sys:String>
     <sys:String x:Key="LOCExtensionUninstallQuestion">是否移除選定的擴充功能? 移除將會於下次程式啟動後進行</sys:String>
     <sys:String x:Key="LOCExtensionBuiltInUninstallHint">無法移除內建擴充功能</sys:String>
-    <sys:String x:Key="LOCExtensionUnsupported">此擴充功能不支援目前版本的Playnite</sys:String>
+    <sys:String x:Key="LOCExtensionUnsupported">此擴充功能不支援目前版本的Nexus OS</sys:String>
     <sys:String x:Key="LOCExtensionInstallDir">安裝目錄</sys:String>
     <sys:String x:Key="LOCExtensionDataDir">資料目錄</sys:String>
     <sys:String x:Key="LOCDiagGenerating">產生診斷報告中...</sys:String>
@@ -1027,7 +1027,7 @@
     <sys:String x:Key="LOCSettingsSwapConfirmCancelButtonsDescriptions">交換A/B按鈕與確認/取消的綁定</sys:String>
     <sys:String x:Key="LOCSettingsPrimaryControllerOnly">只有主控制器</sys:String>
     <sys:String x:Key="LOCSettingsPrimaryControllerOnlyDescription">啟動時，只接收主控制器的指令。</sys:String>
-    <sys:String x:Key="LOCSettingsRefocusOnGuidButton">導覽按鈕焦點定位於Playnite</sys:String>
+    <sys:String x:Key="LOCSettingsRefocusOnGuidButton">導覽按鈕焦點定位於Nexus OS</sys:String>
     <sys:String x:Key="LOCSettingsRefocusOnGuidButtonOnlyWhenNoGame">僅在沒有遊戲執行時才取得焦點</sys:String>
     <sys:String x:Key="LOCSettingsInterfaceVolume">介面音量</sys:String>
     <sys:String x:Key="LOCSettingsMusiVolume">背景音量</sys:String>
@@ -1121,7 +1121,7 @@
     <sys:String x:Key="LOCSortingNameAutofillButton">幫沒有排序名稱的遊戲填入排序名稱</sys:String>
     <sys:String x:Key="LOCSettingsSortingLabel">排序</sys:String>
     <sys:String x:Key="LOCSortingNameAutofillProgress">填入排序名稱…</sys:String>
-    <sys:String x:Key="LOCNahimicServiceWarning" xml:space="preserve">偵測到您的系統正在執行Nahimic服務。這個服務已被認為會造成Playnite(以及其他應用程式)在渲染上出現嚴重錯誤。        
+    <sys:String x:Key="LOCNahimicServiceWarning" xml:space="preserve">偵測到您的系統正在執行Nahimic服務。這個服務已被認為會造成Nexus OS(以及其他應用程式)在渲染上出現嚴重錯誤。        
 
 如果你遇到圖形破損或其他渲染問題，建議你停用或者完全移除該Nahimic服務。
 
