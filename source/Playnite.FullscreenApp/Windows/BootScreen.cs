@@ -1,6 +1,5 @@
 using System;
 using System.IO;
-using System.Media;
 using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
@@ -25,7 +24,7 @@ namespace Playnite.FullscreenApp.Boot
         private static Window window;
         private static Dispatcher dispatcher;
         private static DateTime shownAt;
-        private static SoundPlayer player;
+        private static MediaPlayer player;
         private static readonly TimeSpan MinimumDuration = TimeSpan.FromSeconds(4.6);
         private static readonly ManualResetEventSlim ready = new ManualResetEventSlim(false);
         private static int closing;
@@ -68,7 +67,24 @@ namespace Playnite.FullscreenApp.Boot
                     fade.Completed += (___, ____) =>
                     {
                         window.Close();
-                        dispatcher.InvokeShutdown();
+                        // Let the boot sound finish (it is longer than the intro), then end the thread.
+                        if (player == null)
+                        {
+                            dispatcher.InvokeShutdown();
+                            return;
+                        }
+
+                        var stop = new DispatcherTimer { Interval = TimeSpan.FromSeconds(12) };
+                        void Finish()
+                        {
+                            stop.Stop();
+                            player.Close();
+                            dispatcher.InvokeShutdown();
+                        }
+
+                        player.MediaEnded += (_____, ______) => Finish();
+                        stop.Tick += (_____, ______) => Finish();
+                        stop.Start();
                     };
                     window.BeginAnimation(UIElement.OpacityProperty, fade);
                 };
@@ -110,11 +126,18 @@ namespace Playnite.FullscreenApp.Boot
         {
             try
             {
-                var file = System.IO.Path.Combine(ThemeDir, "Audio", "boot.wav");
-                if (File.Exists(file))
+                foreach (var ext in new[] { "mp3", "wav", "ogg" })
                 {
-                    player = new SoundPlayer(file);
-                    player.Play();
+                    var file = System.IO.Path.Combine(ThemeDir, "Audio", "boot." + ext);
+                    if (File.Exists(file))
+                    {
+                        // MediaPlayer handles mp3/wav; it lives on this boot thread and keeps playing
+                        // into the home screen until the clip ends.
+                        player = new MediaPlayer { Volume = 0.8 };
+                        player.Open(new Uri(file));
+                        player.Play();
+                        break;
+                    }
                 }
             }
             catch
