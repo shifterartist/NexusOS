@@ -1,4 +1,4 @@
-﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
                     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -212,14 +212,8 @@
                           d:DataContext="{x:Static DesignMainViewModel.DesignIntance}">
                         <Grid x:Name="PART_ViewHost" Background="{DynamicResource MainBackgourndBrush}">
 
-                            <!-- Key art, full bleed, with a slow settle zoom on every change (see Main.cs). -->
-                            <Grid x:Name="NexusBackgroundHost" RenderTransformOrigin="0.5,0.5" ClipToBounds="True">
-                                <Grid.RenderTransform>
-                                    <ScaleTransform ScaleX="1" ScaleY="1" />
-                                </Grid.RenderTransform>
-                                <FadeImage x:Name="PART_ImageBackground"
-                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                            </Grid>
+                            <!-- Key art: debounced, decoded off the UI thread, new layer fades in over the old one and settles. -->
+                            <NexusBackdrop x:Name="PART_ImageBackground" />
                             <!-- Readability: left and bottom gradients only, like the console. -->
                             <Rectangle IsHitTestVisible="False">
                                 <Rectangle.Fill>
@@ -373,6 +367,50 @@
                                 </ListBoxEx.Template>
                             </ListBoxEx>
 
+                            <!-- Static focus ring around the selected-tile slot: the row slides under it. -->
+                            <Border x:Name="NexusTileRing" IsHitTestVisible="False"
+                                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    Margin="163.5,118.5,0,0" Width="191" Height="191"
+                                    CornerRadius="26" BorderThickness="2.5" BorderBrush="#E6FFFFFF"
+                                    Opacity="0" RenderTransformOrigin="0.5,0.5">
+                                <Border.RenderTransform>
+                                    <ScaleTransform ScaleX="0.96" ScaleY="0.96" />
+                                </Border.RenderTransform>
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsKeyboardFocusWithin, ElementName=PART_ListGameItems}" Value="True">
+                                                <DataTrigger.EnterActions>
+                                                    <BeginStoryboard>
+                                                        <Storyboard>
+                                                            <DoubleAnimation Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.16" />
+                                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.22">
+                                                                <DoubleAnimation.EasingFunction><ExponentialEase Exponent="5" EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
+                                                            </DoubleAnimation>
+                                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.22">
+                                                                <DoubleAnimation.EasingFunction><ExponentialEase Exponent="5" EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
+                                                            </DoubleAnimation>
+                                                        </Storyboard>
+                                                    </BeginStoryboard>
+                                                </DataTrigger.EnterActions>
+                                                <DataTrigger.ExitActions>
+                                                    <BeginStoryboard>
+                                                        <Storyboard>
+                                                            <DoubleAnimation Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.1" />
+                                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="0.96" Duration="0:0:0.1" />
+                                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="0.96" Duration="0:0:0.1" />
+                                                        </Storyboard>
+                                                    </BeginStoryboard>
+                                                </DataTrigger.ExitActions>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Items.Count, ElementName=PART_ListGameItems}" Value="0">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                            </Border>
+
                             <!-- Selected game name next to the big tile. -->
                             <TextBlock x:Name="NexusSelectedTitle" Text="{Binding SelectedGame.DisplayName}"
                                        Margin="362,240,0,0" VerticalAlignment="Top" HorizontalAlignment="Left"
@@ -404,11 +442,11 @@
                             </StackPanel>
 
                             <!-- ===== Activity cards ===== -->
-                            <StackPanel Margin="172,0,94,40" VerticalAlignment="Bottom"
+                            <StackPanel x:Name="NexusActivity" Margin="172,0,94,40" VerticalAlignment="Bottom"
                                         Visibility="{Binding SelectedGame, Converter={StaticResource NullToVisibilityConverter}}">
                                 <TextBlock Text="Активность" Foreground="White" FontSize="22" Margin="2,0,0,14"
                                            FontFamily="{DynamicResource FontNotoLight}" />
-                                <StackPanel Orientation="Horizontal">
+                                <StackPanel x:Name="NexusActivityCards" Orientation="Horizontal">
                                     <Border Style="{StaticResource PsCard}" Width="380">
                                         <DockPanel>
                                             <TextBlock DockPanel.Dock="Top" Text="&#xE916;" FontFamily="{StaticResource PsIconFont}"

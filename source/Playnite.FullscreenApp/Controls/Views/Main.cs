@@ -45,7 +45,7 @@ namespace Playnite.FullscreenApp.Controls.Views
     [TemplatePart(Name = "PART_ElemFiltersAdditional", Type = typeof(FrameworkElement))]
     [TemplatePart(Name = "PART_ContentFilterItems", Type = typeof(ContentControl))]
     [TemplatePart(Name = "PART_ElemGameDetails", Type = typeof(FrameworkElement))]
-    [TemplatePart(Name = "PART_ImageBackground", Type = typeof(FadeImage))]
+    [TemplatePart(Name = "PART_ImageBackground", Type = typeof(NexusBackdrop))]
     [TemplatePart(Name = "PART_FilterPresetSelector", Type = typeof(FilterPresetSelector))]
     [TemplatePart(Name = "PART_ElemGameStatus", Type = typeof(FrameworkElement))]
     [TemplatePart(Name = "PART_ButtonProgramUpdate", Type = typeof(ButtonBase))]
@@ -75,7 +75,7 @@ namespace Playnite.FullscreenApp.Controls.Views
         private FrameworkElement ElemFiltersAdditional;
         private ContentControl ContentFilterItems;
         private FrameworkElement ElemGameDetails;
-        private FadeImage ImageBackground;
+        private NexusBackdrop ImageBackground;
         private FrameworkElement ElemGameStatus;
 
         static Main()
@@ -307,26 +307,36 @@ namespace Playnite.FullscreenApp.Controls.Views
             }
         }
 
-        // PS5 feel: key art settles from a slight zoom, the title next to the big tile fades in.
+        // The caption next to the big tile changes at once and fades in softly (no BeginTime: that caused a blink).
         private void PlaySelectionTransition()
         {
-            var ease = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut };
-            if (Template?.FindName("NexusBackgroundHost", this) is FrameworkElement bg && bg.RenderTransform is ScaleTransform scale)
-            {
-                if (scale.IsFrozen)
-                {
-                    scale = new ScaleTransform(1, 1);
-                    bg.RenderTransform = scale;
-                }
-
-                var zoom = new System.Windows.Media.Animation.DoubleAnimation(1.04, 1.0, TimeSpan.FromMilliseconds(700)) { EasingFunction = ease };
-                scale.BeginAnimation(ScaleTransform.ScaleXProperty, zoom);
-                scale.BeginAnimation(ScaleTransform.ScaleYProperty, zoom);
-            }
-
             if (Template?.FindName("NexusSelectedTitle", this) is UIElement title)
             {
-                title.BeginAnimation(OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(180)) { BeginTime = TimeSpan.FromMilliseconds(60) });
+                var fast = NexusMotion.IsFastScrolling;
+                title.BeginAnimation(OpacityProperty, NexusMotion.Anim(fast ? 0.5 : 0.0, 1.0, fast ? 90 : 160));
+                NexusMotion.EnsureTranslate(title)
+                    .BeginAnimation(TranslateTransform.XProperty, NexusMotion.Anim(8, 0, 220, NexusMotion.Glide));
+            }
+        }
+
+        private readonly System.Windows.Threading.DispatcherTimer heroSettle =
+            new System.Windows.Threading.DispatcherTimer(System.Windows.Threading.DispatcherPriority.Background)
+            { Interval = TimeSpan.FromMilliseconds(300) };
+
+        // Activity cards come back with a small stagger once the selection has settled.
+        private void PlayHeroEnter()
+        {
+            if (Template?.FindName("NexusActivity", this) is UIElement act)
+            {
+                act.BeginAnimation(OpacityProperty, NexusMotion.Anim(1, 120));
+            }
+
+            if (Template?.FindName("NexusActivityCards", this) is Panel cards)
+            {
+                for (int i = 0; i < cards.Children.Count; i++)
+                {
+                    NexusMotion.Enter(cards.Children[i], i * 40, 280, 14);
+                }
             }
         }
 
@@ -442,9 +452,9 @@ namespace Playnite.FullscreenApp.Controls.Views
 
             if (mainModel.AppSettings.Fullscreen.EnableMainBackgroundImage)
             {
-                ImageBackground.SourceUpdateDelay = 300;
+                ImageBackground.SourceUpdateDelay = 220;
                 BindingTools.SetBinding(ImageBackground,
-                    FadeImage.SourceProperty,
+                    NexusBackdrop.SourceProperty,
                     mainModel,
                     $"{nameof(mainModel.SelectedGame)}.{nameof(GamesCollectionViewEntry.DisplayBackgroundImageObject)}");
             }
@@ -538,10 +548,10 @@ namespace Playnite.FullscreenApp.Controls.Views
                          converter: new Converters.BooleanToVisibilityConverter());
                 }
 
-                ImageBackground = Template.FindName("PART_ImageBackground", this) as FadeImage;
+                ImageBackground = Template.FindName("PART_ImageBackground", this) as NexusBackdrop;
                 if (ImageBackground != null)
                 {
-                    ImageBackground.SourceUpdateDelay = 300;
+                    ImageBackground.SourceUpdateDelay = 220;
                     SetBackgroundBinding();
                     SetBackgroundEffect();
                 }
@@ -667,7 +677,18 @@ namespace Playnite.FullscreenApp.Controls.Views
                     // PS5 style: there is always a selected game (first one by default).
                     ((System.Collections.Specialized.INotifyCollectionChanged)ListGameItems.Items).CollectionChanged += (_, __) => EnsureGameSelected();
                     ListGameItems.Loaded += (_, __) => EnsureGameSelected();
-                    ListGameItems.SelectionChanged += (_, __) => PlaySelectionTransition();
+                    heroSettle.Tick += (_, __) => { heroSettle.Stop(); PlayHeroEnter(); };
+                    ListGameItems.SelectionChanged += (_, __) =>
+                    {
+                        PlaySelectionTransition();
+                        if (Template?.FindName("NexusActivity", this) is UIElement act)
+                        {
+                            act.BeginAnimation(OpacityProperty, NexusMotion.Anim(0, 100, NexusMotion.In));
+                        }
+
+                        heroSettle.Stop();
+                        heroSettle.Start();
+                    };
                     // Left/Right move along the single row (the custom row panel has no built-in navigation).
                     ListGameItems.PreviewKeyDown += (_, e) =>
                     {

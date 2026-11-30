@@ -31,6 +31,8 @@ namespace Playnite.FullscreenApp.Controls
 
         private Selector owner;
         private int lastIndex = -1;
+        private double[] lastXs = new double[0];
+        public static double SlideMs = 240;
 
         public PsRowPanel()
         {
@@ -56,16 +58,21 @@ namespace Playnite.FullscreenApp.Controls
         private void Owner_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             var newIndex = owner.SelectedIndex;
-            if (lastIndex >= 0 && newIndex >= 0 && newIndex != lastIndex && Math.Abs(newIndex - lastIndex) < 50)
+            if (lastIndex >= 0 && newIndex >= 0 && newIndex != lastIndex && newIndex < lastXs.Length && IsLoaded)
             {
-                // The row slides by one small tile per step.
-                var step = 106 + Gap;
-                var from = Shift + (newIndex - lastIndex) * step;
-                var anim = new DoubleAnimation(from, 0, TimeSpan.FromMilliseconds(220))
+                // Start from where the new tile actually is on screen right now (including a running
+                // animation), so the row continues without a jump and glides into the slot.
+                var from = lastXs[newIndex] - AnchorX;
+                if (Math.Abs(from) > 600)
                 {
-                    EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+                    from = Math.Sign(from) * 600;
+                }
+
+                var anim = new DoubleAnimation(from, 0, TimeSpan.FromMilliseconds(SlideMs))
+                {
+                    EasingFunction = NexusMotion.Glide
                 };
-                BeginAnimation(ShiftProperty, anim);
+                BeginAnimation(ShiftProperty, anim, HandoffBehavior.SnapshotAndReplace);
             }
             else
             {
@@ -130,6 +137,8 @@ namespace Playnite.FullscreenApp.Controls
                 var size = child.DesiredSize;
                 child.Arrange(new Rect(xs[i], 0, size.Width, size.Height));
             }
+
+            lastXs = xs;
 
             return finalSize;
         }
