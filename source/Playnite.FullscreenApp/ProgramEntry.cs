@@ -80,8 +80,8 @@ namespace Playnite.FullscreenApp
             var procCount = Process.GetProcesses().Where(a => PlayniteApplication.IsProcessPlayniteProcess(a)).Count();
             if (cmdLine.Start.IsNullOrEmpty() && !cmdLine.HideSplashScreen && procCount == 1)
             {
-                splash = new SplashScreen("SplashScreen.png");
-                splash.Show(false);
+                // Nexus OS: animated boot screen instead of the static splash image.
+                Boot.BootScreen.Show();
             }
 
             PlayniteSettings.ConfigureLogger();
