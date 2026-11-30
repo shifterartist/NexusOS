@@ -1,4 +1,4 @@
-using Newtonsoft.Json.Linq;
+﻿using Newtonsoft.Json.Linq;
 using Playnite.SDK;
 using System;
 using System.Collections.Generic;
@@ -120,6 +120,38 @@ namespace Playnite.FullscreenApp.Store
             }
 
             return value;
+        }
+
+        // Steam search results (HTML) -> items. kind: top, new, soon, deals
+        public static Task<List<StoreItem>> GetPoolAsync(string kind, int count = 100)
+        {
+            return Task.Run(() => Cached("pool_" + kind + count, () =>
+            {
+                try
+                {
+                    var filter = kind == "new" ? "&filter=popularnew" : kind == "soon" ? "&filter=popularcomingsoon" : kind == "deals" ? "&specials=1&filter=topsellers" : "&filter=topsellers";
+                    var json = JObject.Parse(Download("https://store.steampowered.com/search/results/?query&start=0&count=" + count + "&category1=998" + filter + "&infinite=1&cc=" + Cc + "&l=russian"));
+                    var html = (string)json["results_html"] ?? string.Empty;
+                    var list = new List<StoreItem>();
+                    foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(html, @"data-ds-appid=""(\d+)""(.*?)<span class=""title"">(.*?)</span>(.*?)</a>", System.Text.RegularExpressions.RegexOptions.Singleline))
+                    {
+                        var disc = System.Text.RegularExpressions.Regex.Match(m.Groups[4].Value, @"data-discount=""(\d+)""");
+                        list.Add(new StoreItem
+                        {
+                            Id = m.Groups[1].Value,
+                            Name = System.Net.WebUtility.HtmlDecode(m.Groups[3].Value).Trim(),
+                            Discount = disc.Success ? int.Parse(disc.Groups[1].Value) : 0
+                        });
+                    }
+
+                    return list.GroupBy(i => i.Id).Select(g => g.First()).ToList();
+                }
+                catch (Exception e)
+                {
+                    logger.Warn(e, "Failed to load store pool " + kind);
+                    return null;
+                }
+            }));
         }
 
         public static Task<List<StoreItem>> GetCategoryAsync(string key)
