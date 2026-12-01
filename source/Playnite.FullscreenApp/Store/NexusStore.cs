@@ -593,12 +593,19 @@ namespace Playnite.FullscreenApp.Store
             var stack = new Grid();
             stack.Children.Add(backdrop);
             stack.Children.Add(img);
-            Load(img, Art(it.Id, "library_600x900.jpg"), null, 0, () =>
+            Action wide = () =>
             {
                 img.Stretch = Stretch.Uniform;
                 backdrop.Visibility = Visibility.Visible;
                 Load(backdrop, it.Header, null);
                 Load(img, it.Header, null);
+            };
+            // no plain portrait file: ask Steam's asset API for the hashed vertical cover, wide art on a blurred backdrop only as the last resort
+            Load(img, Art(it.Id, "library_600x900.jpg"), null, 0, async () =>
+            {
+                var url = await SteamArt.PortraitAsync(it.Id);
+                if (!string.IsNullOrEmpty(url)) Load(img, url, null, 0, wide);
+                else wide();
             });
             var btn = Focusable(Card(WithBadges(stack, it), w, h, 14), 14);
             btn.DataContext = it;
@@ -1210,7 +1217,11 @@ namespace Playnite.FullscreenApp.Store
             while (pageStack.Children.Count > 1) pageStack.Children.RemoveAt(1);
             pageScroll.ScrollToTop();
             Load(pageHero, Art(item.Id, "library_hero.jpg"), item.Header);
-            Load(pageCover, Art(item.Id, "library_600x900.jpg"), item.Header);
+            Load(pageCover, Art(item.Id, "library_600x900.jpg"), null, 0, async () =>
+            {
+                var url = await SteamArt.PortraitAsync(item.Id);
+                Load(pageCover, string.IsNullOrEmpty(url) ? item.Header : url, item.Header);
+            });
             try
             {
                 var logoBmp = new BitmapImage();
