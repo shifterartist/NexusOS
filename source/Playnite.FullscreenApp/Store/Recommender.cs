@@ -26,7 +26,7 @@ namespace Playnite.FullscreenApp.Store
 
         private class Info
         {
-            public string Id, Name, Header;
+            public string Id, Name, Header, Pub;
             public int Meta, Recs;
             public string[] Genres = new string[0];
         }
@@ -119,7 +119,7 @@ namespace Playnite.FullscreenApp.Store
                         var p = l.Split('\t');
                         if (p.Length >= 6)
                         {
-                            d[p[0]] = new Info { Id = p[0], Name = p[1], Meta = int.TryParse(p[2], out var m) ? m : 0, Recs = int.TryParse(p[3], out var r) ? r : 0, Genres = p[4].Split(';'), Header = p[5] };
+                            d[p[0]] = new Info { Id = p[0], Name = p[1], Meta = int.TryParse(p[2], out var m) ? m : 0, Recs = int.TryParse(p[3], out var r) ? r : 0, Genres = p[4].Split(';'), Header = p[5], Pub = p.Length >= 7 && p[6] != "?" ? p[6] : null };
                         }
                     }
                 }
@@ -136,7 +136,7 @@ namespace Playnite.FullscreenApp.Store
                 Directory.CreateDirectory(Path.GetDirectoryName(CacheFile));
                 lock (gate)
                 {
-                    File.WriteAllLines(CacheFile, infos.Values.Select(i => string.Join("\t", i.Id, i.Name, i.Meta, i.Recs, string.Join(";", i.Genres), i.Header)));
+                    File.WriteAllLines(CacheFile, infos.Values.Select(i => string.Join("\t", i.Id, i.Name, i.Meta, i.Recs, string.Join(";", i.Genres), i.Header, i.Pub ?? "?")));
                 }
             }
             catch { }
@@ -152,7 +152,7 @@ namespace Playnite.FullscreenApp.Store
                     c.Headers[HttpRequestHeader.UserAgent] = "Mozilla/5.0";
                     var root = JObject.Parse(c.DownloadString("https://store.steampowered.com/api/appdetails?appids=" + id + "&l=english&cc=" + SteamStore.Cc));
                     var data = root[id]?["data"];
-                    if (data == null) return new Info { Id = id, Name = string.Empty };
+                    if (data == null) return new Info { Id = id, Name = string.Empty, Pub = string.Empty };
                     return new Info
                     {
                         Id = id,
@@ -160,7 +160,8 @@ namespace Playnite.FullscreenApp.Store
                         Meta = (int?)data["metacritic"]?["score"] ?? 0,
                         Recs = (int?)data["recommendations"]?["total"] ?? 0,
                         Genres = (data["genres"] ?? new JArray()).Select(g => (string)g["description"]).Where(g => g != null).ToArray(),
-                        Header = ((string)data["header_image"] ?? string.Empty).Replace('\t', ' ')
+                        Header = ((string)data["header_image"] ?? string.Empty).Replace('\t', ' '),
+                        Pub = (((data["publishers"] as JArray)?.FirstOrDefault())?.ToString() ?? string.Empty).Replace('\t', ' ')
                     };
                 }
             }
@@ -173,7 +174,7 @@ namespace Playnite.FullscreenApp.Store
         private static async Task Ensure(IEnumerable<string> ids, int waitMs)
         {
             var gate2 = new SemaphoreSlim(2);
-            var tasks = ids.Distinct().Where(id => { lock (gate) return !infos.ContainsKey(id); }).Select(async id =>
+            var tasks = ids.Distinct().Where(id => { lock (gate) return !infos.TryGetValue(id, out var ex) || ex.Pub == null; }).Select(async id =>
             {
                 await gate2.WaitAsync();
                 try
@@ -198,6 +199,14 @@ namespace Playnite.FullscreenApp.Store
             return string.Join(" ", w.Take(2)).Trim();
         }
 
+        public static string PublisherOf(string id)
+        {
+            lock (gate)
+            {
+                return infos.TryGetValue(id, out var i) ? i.Pub ?? string.Empty : string.Empty;
+            }
+        }
+
         /// <summary>Names/art for a hand-picked list of games (used by collections).</summary>
         public static async Task<List<StoreItem>> ItemsAsync(IEnumerable<string> ids)
         {
@@ -206,7 +215,7 @@ namespace Playnite.FullscreenApp.Store
             lock (gate)
             {
                 return list.Where(id => infos.TryGetValue(id, out var i) && !string.IsNullOrEmpty(i.Name))
-                    .Select(id => new StoreItem { Id = id, Name = infos[id].Name, Image = infos[id].Header }).ToList();
+                    .Select(id => new StoreItem { Id = id, Name = infos[id].Name, Image = infos[id].Header, Sub = infos[id].Pub }).ToList();
             }
         }
 
@@ -266,7 +275,7 @@ namespace Playnite.FullscreenApp.Store
                 if (n >= 2) continue;
                 perFranchise[f] = n + 1;
                 var fromChart = extraList.FirstOrDefault(e => e.Id == s.Item2.Id);
-                result.Add(new StoreItem { Id = s.Item2.Id, Name = s.Item2.Name, Image = s.Item2.Header, Discount = fromChart?.Discount ?? 0 });
+                result.Add(new StoreItem { Id = s.Item2.Id, Name = s.Item2.Name, Image = s.Item2.Header, Sub = s.Item2.Pub, Discount = fromChart?.Discount ?? 0 });
                 if (result.Count >= take) break;
             }
 

@@ -65,7 +65,7 @@ namespace Playnite.FullscreenApp.Store
 
         private readonly ScrollViewer scroll = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Hidden, Focusable = false };
         private readonly StackPanel content = new StackPanel();
-        private readonly Grid header = new Grid { VerticalAlignment = VerticalAlignment.Top, Height = 200 };
+        private readonly Grid header = new Grid { VerticalAlignment = VerticalAlignment.Top, Height = 220 };
         private readonly TextBlock title;
         private readonly TextBlock iconGlyph;
         private readonly StackPanel tabRow = new StackPanel { Orientation = Orientation.Horizontal };
@@ -101,17 +101,28 @@ namespace Playnite.FullscreenApp.Store
 
         private const string FocusTemplate = @"
 <ControlTemplate xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml' TargetType='Button'>
-  <Grid x:Name='Root' RenderTransformOrigin='0.5,0.5'>
+  <Grid x:Name='Root'>
     <ContentPresenter/>
-    <Border x:Name='Ring' CornerRadius='{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}' BorderThickness='2.5' BorderBrush='#E6FFFFFF' Opacity='0' Margin='-5' IsHitTestVisible='False'/>
+    <Border x:Name='Ring' CornerRadius='{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}' BorderThickness='2' BorderBrush='#B3FFFFFF' Opacity='0' Margin='-6' IsHitTestVisible='False' RenderTransformOrigin='0.5,0.5'>
+      <Border.RenderTransform><ScaleTransform ScaleX='0.96' ScaleY='0.96'/></Border.RenderTransform>
+    </Border>
   </Grid>
   <ControlTemplate.Triggers>
     <Trigger Property='IsFocused' Value='True'>
-      <Setter TargetName='Ring' Property='Opacity' Value='1'/>
-      <Setter TargetName='Root' Property='RenderTransform'><Setter.Value><ScaleTransform ScaleX='1.03' ScaleY='1.03'/></Setter.Value></Setter>
-    </Trigger>
-    <Trigger Property='IsMouseOver' Value='True'>
-      <Setter TargetName='Ring' Property='Opacity' Value='0.6'/>
+      <Trigger.EnterActions>
+        <BeginStoryboard><Storyboard>
+          <DoubleAnimation Storyboard.TargetName='Ring' Storyboard.TargetProperty='Opacity' To='1' Duration='0:0:0.16'/>
+          <DoubleAnimation Storyboard.TargetName='Ring' Storyboard.TargetProperty='(UIElement.RenderTransform).(ScaleTransform.ScaleX)' To='1' Duration='0:0:0.22'><DoubleAnimation.EasingFunction><ExponentialEase Exponent='5' EasingMode='EaseOut'/></DoubleAnimation.EasingFunction></DoubleAnimation>
+          <DoubleAnimation Storyboard.TargetName='Ring' Storyboard.TargetProperty='(UIElement.RenderTransform).(ScaleTransform.ScaleY)' To='1' Duration='0:0:0.22'><DoubleAnimation.EasingFunction><ExponentialEase Exponent='5' EasingMode='EaseOut'/></DoubleAnimation.EasingFunction></DoubleAnimation>
+        </Storyboard></BeginStoryboard>
+      </Trigger.EnterActions>
+      <Trigger.ExitActions>
+        <BeginStoryboard><Storyboard>
+          <DoubleAnimation Storyboard.TargetName='Ring' Storyboard.TargetProperty='Opacity' To='0' Duration='0:0:0.1'/>
+          <DoubleAnimation Storyboard.TargetName='Ring' Storyboard.TargetProperty='(UIElement.RenderTransform).(ScaleTransform.ScaleX)' To='0.96' Duration='0:0:0.1'/>
+          <DoubleAnimation Storyboard.TargetName='Ring' Storyboard.TargetProperty='(UIElement.RenderTransform).(ScaleTransform.ScaleY)' To='0.96' Duration='0:0:0.1'/>
+        </Storyboard></BeginStoryboard>
+      </Trigger.ExitActions>
     </Trigger>
   </ControlTemplate.Triggers>
 </ControlTemplate>";
@@ -121,7 +132,7 @@ namespace Playnite.FullscreenApp.Store
         private static Button Focusable(UIElement content, double ringRadius)
         {
             focusTemplate = focusTemplate ?? (ControlTemplate)XamlReader.Parse(FocusTemplate);
-            var btn = new Button { Content = content, Template = focusTemplate, Tag = new CornerRadius(ringRadius), Background = Brushes.Transparent, BorderThickness = new Thickness(0), FocusVisualStyle = null, Padding = new Thickness(0) };
+            var btn = new Button { Content = content, Template = focusTemplate, Tag = new CornerRadius(ringRadius + 6), Background = Brushes.Transparent, BorderThickness = new Thickness(0), FocusVisualStyle = null, Padding = new Thickness(0) };
             btn.GotKeyboardFocus += (_, __) => btn.BringIntoView(new Rect(-40, -40, btn.ActualWidth + 80, btn.ActualHeight + 80));
             btn.MouseEnter += (_, __) => { if (!(Keyboard.FocusedElement is TextBox) && btn.IsVisible) btn.Focus(); };
             return btn;
@@ -176,6 +187,12 @@ namespace Playnite.FullscreenApp.Store
             new Collection { Name = "Лучшие RPG", ArtId = "1086940", Ids = new[] { "1086940", "292030", "1091500", "1716740", "1328670", "489830", "377160" } }
         };
 
+        private static readonly string[][] Features =
+        {
+            new[] { "Одиночная игра", "2" }, new[] { "Мультиплеер", "1" }, new[] { "Кооператив", "9" }, new[] { "Поддержка геймпада", "28" }
+        };
+
+        private string catFeature;        // Steam category id, null = any
         private string catGenre;          // Steam tag id, null = all
         private int catCollection = -1;   // index into Collections, -1 = none
 
@@ -191,7 +208,7 @@ namespace Playnite.FullscreenApp.Store
             Children.Add(scroll);
 
             // header (fixed): icon box, title, tabs, right icons - like the PlayStation Store header
-            header.Background = new LinearGradientBrush(new GradientStopCollection { new GradientStop(Color.FromRgb(0x0C, 0x0D, 0x12), 0), new GradientStop(Color.FromArgb(0xE6, 0x0C, 0x0D, 0x12), 0.7), new GradientStop(Color.FromArgb(0, 0x0C, 0x0D, 0x12), 1) }, 90);
+            header.Background = new LinearGradientBrush(new GradientStopCollection { new GradientStop(Color.FromRgb(0x0C, 0x0D, 0x12), 0), new GradientStop(Color.FromRgb(0x0C, 0x0D, 0x12), 0.78), new GradientStop(Color.FromArgb(0, 0x0C, 0x0D, 0x12), 1) }, new Point(0.5, 0), new Point(0.5, 1));
             var box = new Border { Width = 80, Height = 80, CornerRadius = new CornerRadius(12), Background = new SolidColorBrush(Color.FromRgb(0x15, 0x17, 0x1D)), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(48, 48, 0, 0) };
             iconGlyph = new TextBlock { Text = "", FontFamily = Icons, FontSize = 38, Foreground = new SolidColorBrush(Color.FromRgb(0x4D, 0x9B, 0xFF)), HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
             box.Child = iconGlyph;
@@ -405,6 +422,7 @@ namespace Playnite.FullscreenApp.Store
         private async void ShowTab(int index)
         {
             SetActiveTab(index);
+            subBlocks.Clear();
             var my = ++loadVersion;
             content.Children.Clear();
             heroButton = null;
@@ -442,74 +460,139 @@ namespace Playnite.FullscreenApp.Store
             return m;
         }
 
-        // ---------- tiles ----------
-        private static Size TileSize(Shape s)
+        // ---------- tiles (PS Store style: cover + title + publisher + store chip) ----------
+        private const double Gap = 28;
+        private const double ContentW = 1658;
+        private readonly List<Tuple<string, TextBlock>> subBlocks = new List<Tuple<string, TextBlock>>();
+
+        private static Border Card(UIElement child, double w, double h, double r)
         {
-            switch (s)
-            {
-                case Shape.Must: return new Size(236, 133);
-                case Shape.Hot: return new Size(504, 284);
-                case Shape.Big: return new Size(504, 504);
-                default: return new Size(296, 296);
-            }
+            return new Border { Width = w, Height = h, CornerRadius = new CornerRadius(r), Background = TileBg, Child = child, Clip = new RectangleGeometry(new Rect(0, 0, w, h), r, r) };
         }
 
-        private Button MakeTile(StoreItem it, Shape shape)
+        private static string SubtitleOf(StoreItem it)
         {
-            var size = TileSize(shape);
-            bool square = shape == Shape.Big || shape == Shape.Grid;
-            var img = new Image { Width = size.Width, Height = size.Height, Stretch = Stretch.UniformToFill };
-            RenderOptions.SetBitmapScalingMode(img, BitmapScalingMode.HighQuality);
-            // portrait art for squares, 616x353 capsule for wide tiles (the 460px header was upscaled and looked soft)
-            Load(img, square ? Art(it.Id, "library_600x900.jpg") : Art(it.Id, "capsule_616x353.jpg"), it.Header);
-            if (square) { img.Tag = null; }
-            var cell = new Grid { Width = size.Width, Height = size.Height, Background = TileBg, ClipToBounds = true };
-            cell.Children.Add(img);
+            if (!string.IsNullOrEmpty(it.Sub)) return it.Sub;
+            var p = AaaCatalog.PublisherOf(it.Id);
+            if (string.IsNullOrEmpty(p)) p = Recommender.PublisherOf(it.Id);
+            return p ?? string.Empty;
+        }
 
+        private Grid WithBadges(UIElement img, StoreItem it)
+        {
+            var g = new Grid();
+            g.Children.Add(img);
             if (it.Discount > 0)
             {
                 // discount only as a small tag (no prices on cards)
-                cell.Children.Add(new Border { Background = new SolidColorBrush(Color.FromRgb(0xFF, 0xC4, 0x00)), CornerRadius = new CornerRadius(3), Padding = new Thickness(7, 1, 7, 2), Margin = new Thickness(10), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Bottom, Child = T("-" + it.Discount + "%", 16, "FontNotoSemiBold", Brushes.Black) });
+                g.Children.Add(new Border { Background = new SolidColorBrush(Color.FromRgb(0xFF, 0xC4, 0x00)), CornerRadius = new CornerRadius(3), Padding = new Thickness(7, 1, 7, 2), Margin = new Thickness(10), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Bottom, Child = T("-" + it.Discount + "%", 16, "FontNotoSemiBold", Brushes.Black) });
             }
 
             var state = SteamInstaller.GetState(it.Id);
             if (state.Kind != InstallKind.NotInstalled)
             {
                 var text = state.Kind == InstallKind.Installed ? "В библиотеке" : state.Kind == InstallKind.UpdateAvailable ? "Обновление" : "Загрузка";
-                cell.Children.Add(new Border { Background = new SolidColorBrush(Color.FromArgb(0xE6, 0x10, 0x12, 0x18)), CornerRadius = new CornerRadius(4), Padding = new Thickness(9, 3, 9, 4), Margin = new Thickness(10), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top, Child = T(text, 15, "FontNotoSemiBold") });
+                g.Children.Add(new Border { Background = new SolidColorBrush(Color.FromArgb(0xE6, 0x10, 0x12, 0x18)), CornerRadius = new CornerRadius(4), Padding = new Thickness(9, 3, 9, 4), Margin = new Thickness(10), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top, Child = T(text, 15, "FontNotoSemiBold") });
             }
 
-            var tile = Focusable(cell, 4);
-            tile.DataContext = it;
-            tile.Margin = new Thickness(0, 0, shape == Shape.Grid ? 24 : 32, shape == Shape.Grid ? 24 : 0);
-            tile.GotKeyboardFocus += (_, __) => tile.BringIntoView(new Rect(-30, -30, size.Width + 60, size.Height + 60));
-            tile.Click += (_, __) => OpenPage(it);
-            return tile;
+            return g;
+        }
+
+        private FrameworkElement CaptionTile(StoreItem it, double w)
+        {
+            var h = Math.Round(w * 1.5);
+            var img = new Image { Width = w, Height = h, Stretch = Stretch.UniformToFill };
+            RenderOptions.SetBitmapScalingMode(img, BitmapScalingMode.HighQuality);
+            Load(img, Art(it.Id, "library_600x900.jpg"), it.Header);
+            var btn = Focusable(Card(WithBadges(img, it), w, h, 14), 14);
+            btn.DataContext = it;
+            btn.Click += (_, __) => OpenPage(it);
+            var col = new StackPanel { Width = w, Margin = new Thickness(0, 0, Gap, 40) };
+            col.Children.Add(btn);
+            var title = T(it.Name, 20, "FontNotoSemiBold");
+            title.Margin = new Thickness(2, 20, 2, 0);
+            col.Children.Add(title);
+            var sub = T(SubtitleOf(it), 16, "FontNotoLight", Secondary);
+            sub.Margin = new Thickness(2, 3, 2, 0);
+            col.Children.Add(sub);
+            subBlocks.Add(Tuple.Create(it.Id, sub));
+            col.Children.Add(new Border { BorderBrush = new SolidColorBrush(Color.FromArgb(0x66, 255, 255, 255)), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(3), Padding = new Thickness(8, 0, 8, 1), Margin = new Thickness(2, 9, 0, 0), HorizontalAlignment = HorizontalAlignment.Left, Child = T("Steam", 14, "FontNotoLight", Secondary) });
+            col.MouseLeftButtonUp += (_, e) => { if (!btn.IsMouseOver) OpenPage(it); };
+            return col;
+        }
+
+        private FrameworkElement MakeWide(StoreItem it)
+        {
+            var img = new Image { Width = 504, Height = 284, Stretch = Stretch.UniformToFill };
+            RenderOptions.SetBitmapScalingMode(img, BitmapScalingMode.HighQuality);
+            Load(img, Art(it.Id, "capsule_616x353.jpg"), it.Header);
+            var g = WithBadges(img, it);
+            g.Children.Insert(1, new Border { Background = new LinearGradientBrush(new GradientStopCollection { new GradientStop(Color.FromArgb(0, 0, 0, 0), 0.5), new GradientStop(Color.FromArgb(0xD0, 0, 0, 0), 1) }, new Point(0.5, 0), new Point(0.5, 1)), IsHitTestVisible = false });
+            var name = T(it.Name, 26, "FontNotoSemiBold");
+            name.VerticalAlignment = VerticalAlignment.Bottom;
+            name.Margin = new Thickness(24, 0, 24, 20);
+            if (it.Discount > 0) name.Margin = new Thickness(90, 0, 24, 20);
+            g.Children.Add(name);
+            var btn = Focusable(Card(g, 504, 284, 14), 14);
+            btn.DataContext = it;
+            btn.Margin = new Thickness(0, 0, Gap, 0);
+            btn.Click += (_, __) => OpenPage(it);
+            return btn;
+        }
+
+        private FrameworkElement Section(string caption, UIElement body, Action all = null)
+        {
+            var box = new StackPanel { Margin = new Thickness(Left, 0, 0, 24) };
+            if (!string.IsNullOrEmpty(caption))
+            {
+                var head = new Grid { Margin = new Thickness(0, 0, 90, 20) };
+                var t = T(caption, 30, "FontNotoSemiBold");
+                t.VerticalAlignment = VerticalAlignment.Center;
+                head.Children.Add(t);
+                if (all != null)
+                {
+                    var b = Pill("Все", 110, 46, new SolidColorBrush(Color.FromArgb(0x33, 255, 255, 255)), Brushes.White, all);
+                    b.HorizontalAlignment = HorizontalAlignment.Right;
+                    head.Children.Add(b);
+                }
+
+                box.Children.Add(head);
+            }
+
+            box.Children.Add(body);
+            return box;
         }
 
         private FrameworkElement Row(string caption, IEnumerable<StoreItem> items, Shape shape)
         {
-            var list = items.ToList();
-            var box = new StackPanel { Margin = new Thickness(Left, 0, 0, 56) };
-            var cap = T(caption, 24, "FontNotoLight", Secondary);
-            cap.Margin = new Thickness(0, 0, 0, 18);
-            box.Children.Add(cap);
             var row = new StackPanel { Orientation = Orientation.Horizontal };
-            foreach (var it in list) row.Children.Add(MakeTile(it, shape));
-            box.Children.Add(new ScrollViewer { HorizontalScrollBarVisibility = ScrollBarVisibility.Hidden, VerticalScrollBarVisibility = ScrollBarVisibility.Disabled, Content = row, Focusable = false, Padding = new Thickness(0, 8, 0, 8) });
-            return box;
+            foreach (var it in items) row.Children.Add(MakeWide(it));
+            // padding keeps the focus ring from being clipped by the scroll area
+            var sv = new ScrollViewer { HorizontalScrollBarVisibility = ScrollBarVisibility.Hidden, VerticalScrollBarVisibility = ScrollBarVisibility.Disabled, Content = row, Focusable = false, Margin = new Thickness(-16, -16, 0, 0) };
+            row.Margin = new Thickness(16, 16, 16, 24);
+            return Section(caption, sv);
+        }
+
+        private FrameworkElement CaptionGrid(string caption, IEnumerable<StoreItem> items, double w, int cols, int max, Action all = null)
+        {
+            var list = items.Take(max).ToList();
+            var wrap = new WrapPanel { Width = cols * (w + Gap), HorizontalAlignment = HorizontalAlignment.Left };
+            foreach (var it in list) wrap.Children.Add(CaptionTile(it, w));
+            FillSubtitles(list);
+            return Section(caption, wrap, all);
         }
 
         private FrameworkElement GridOf(IEnumerable<StoreItem> items, string caption)
         {
-            var box = new StackPanel { Margin = new Thickness(Left, 0, 90, 80) };
-            var cap = T(caption, 24, "FontNotoLight", Secondary);
-            cap.Margin = new Thickness(0, 0, 0, 18);
-            box.Children.Add(cap);
-            var wrap = new WrapPanel();
-            foreach (var it in items) wrap.Children.Add(MakeTile(it, Shape.Grid));
-            box.Children.Add(wrap);
-            return box;
+            return CaptionGrid(caption, items, 212, 7, 70);
+        }
+
+        private void FillSubtitles(IEnumerable<StoreItem> items)
+        {
+            AaaCatalog.EnsurePublishers(items.Select(i => i.Id), (id, pub) => Dispatcher.BeginInvoke(new Action(() =>
+            {
+                foreach (var s in subBlocks.Where(x => x.Item1 == id)) s.Item2.Text = pub;
+            })));
         }
 
         // ---------- store pages (AAA only) ----------
@@ -521,11 +604,14 @@ namespace Playnite.FullscreenApp.Store
 
         private async Task BuildLatestAsync(int my)
         {
-            var newsTask = Aaa("new", 12, 40);
-            var soonTask = Aaa("soon", 8, 40);
+            var newsTask = Aaa("new", 14, 80);
+            var soonTask = Aaa("soon", 7, 40);
+            var dealsTask = Aaa("deals", 7, 60);
+            var freeTask = Aaa("free", 7, 60);
             var top = await Aaa("top", 40);
             if (my != loadVersion) return;
             content.Children.Clear();
+            subBlocks.Clear();
             if (top.Count == 0)
             {
                 content.Children.Add(Spacer(250));
@@ -533,21 +619,17 @@ namespace Playnite.FullscreenApp.Store
                 return;
             }
 
-            // show what is ready right away, add the other rows as they arrive
+            // same order as the PlayStation Store concept: hero, trending, new releases, coming soon, sales, free, collections, genres
             content.Children.Add(Hero(top[0]));
-            content.Children.Add(Row("Главное", top.Skip(1).Take(7), Shape.Must));
-            content.Children.Add(Row("Что сейчас в тренде", top.Skip(8).Take(8), Shape.Hot));
+            content.Children.Add(Row("Хиты", top.Skip(1).Take(6), Shape.Hot));
             FocusFirst();
 
-            content.Children.Add(CollectionsRow());
-            content.Children.Add(GenresRow());
-            var freeTask = Aaa("free", 8, 60);
             var owned = (LibraryProvider?.Invoke() ?? new List<LibraryEntry>()).Select(e => e.SteamId).Where(i => !string.IsNullOrEmpty(i)).ToList();
             var recTask = Recommender.RecommendAsync(owned, top, 10);
 
             var newsList = await newsTask;
             if (my != loadVersion) return;
-            if (newsList.Count > 0) content.Children.Add(Row("Новые релизы", newsList, Shape.Hot));
+            if (newsList.Count > 0) content.Children.Add(CaptionGrid("Новые релизы", newsList, 212, 7, 14, () => ShowTab(2)));
             var recs = await recTask;
             if (my != loadVersion) return;
             if (recs.Count >= 4)
@@ -558,13 +640,18 @@ namespace Playnite.FullscreenApp.Store
                 content.Children.Insert(1, Row("Рекомендуем тебе", recs.Skip(1), Shape.Hot));
                 FocusFirst();
             }
-            var freeList = await freeTask;
-            if (my != loadVersion) return;
-            if (freeList.Count >= 3) content.Children.Add(Row("Бесплатно", freeList, Shape.Hot));
+
             var soonList = await soonTask;
             if (my != loadVersion) return;
-            var comingSoon = soonList.Count >= 2 ? soonList : top.Skip(16).Take(8).ToList();
-            if (comingSoon.Count > 0) content.Children.Add(Row(soonList.Count >= 2 ? "Скоро выйдут" : "Ещё в каталоге", comingSoon, Shape.Big));
+            if (soonList.Count >= 2) content.Children.Add(CaptionGrid("Скоро выйдут", soonList, 212, 7, 7, () => ShowTab(2)));
+            var dealsList = await dealsTask;
+            if (my != loadVersion) return;
+            if (dealsList.Count >= 2) content.Children.Add(CaptionGrid("Скидки и акции", dealsList, 212, 7, 7, () => ShowTab(1)));
+            var freeList = await freeTask;
+            if (my != loadVersion) return;
+            if (freeList.Count >= 2) content.Children.Add(CaptionGrid("Бесплатно", freeList, 212, 7, 7, () => ShowTab(2)));
+            content.Children.Add(CollectionsRow());
+            content.Children.Add(GenresRow());
         }
 
         private FrameworkElement Hero(StoreItem item)
@@ -602,7 +689,8 @@ namespace Playnite.FullscreenApp.Store
             var deals = await Aaa("deals", 40);
             if (my != loadVersion) return;
             content.Children.Clear();
-            content.Children.Add(Spacer(250));
+            subBlocks.Clear();
+            content.Children.Add(Spacer(230));
             if (deals.Count == 0)
             {
                 content.Children.Add(Message("Сейчас скидок на крупные игры нет."));
@@ -616,10 +704,6 @@ namespace Playnite.FullscreenApp.Store
 
         private FrameworkElement CollectionsRow()
         {
-            var box = new StackPanel { Margin = new Thickness(Left, 0, 0, 56) };
-            var cap = T("Коллекции", 24, "FontNotoLight", Secondary);
-            cap.Margin = new Thickness(0, 0, 0, 18);
-            box.Children.Add(cap);
             var row = new StackPanel { Orientation = Orientation.Horizontal };
             for (int i = 0; i < Collections.Length; i++)
             {
@@ -628,89 +712,126 @@ namespace Playnite.FullscreenApp.Store
                 var img = new Image { Width = 504, Height = 284, Stretch = Stretch.UniformToFill };
                 RenderOptions.SetBitmapScalingMode(img, BitmapScalingMode.HighQuality);
                 Load(img, Art(c.ArtId, "capsule_616x353.jpg"), Art(c.ArtId, "header.jpg"));
-                var cell = new Grid { Width = 504, Height = 284, Background = TileBg, ClipToBounds = true };
+                var cell = new Grid();
                 cell.Children.Add(img);
                 cell.Children.Add(new Border { Background = new LinearGradientBrush(new GradientStopCollection { new GradientStop(Color.FromArgb(0, 0, 0, 0), 0.45), new GradientStop(Color.FromArgb(0xCC, 0, 0, 0), 1) }, new Point(0.5, 0), new Point(0.5, 1)) });
                 var name = T(c.Name, 30, "FontNotoSemiBold");
                 name.VerticalAlignment = VerticalAlignment.Bottom;
                 name.Margin = new Thickness(24, 0, 24, 22);
                 cell.Children.Add(name);
-                var tile = Focusable(cell, 4);
-                tile.Margin = new Thickness(0, 0, 32, 0);
-                tile.Click += (_, __) => { catCollection = idx; catGenre = null; ShowTab(2); };
+                var tile = Focusable(Card(cell, 504, 284, 14), 14);
+                tile.Margin = new Thickness(0, 0, Gap, 0);
+                tile.Click += (_, __) => { catCollection = idx; catGenre = null; catFeature = null; ShowTab(2); };
                 row.Children.Add(tile);
             }
 
-            box.Children.Add(new ScrollViewer { HorizontalScrollBarVisibility = ScrollBarVisibility.Hidden, VerticalScrollBarVisibility = ScrollBarVisibility.Disabled, Content = row, Focusable = false, Padding = new Thickness(0, 8, 0, 8) });
-            return box;
+            var sv = new ScrollViewer { HorizontalScrollBarVisibility = ScrollBarVisibility.Hidden, VerticalScrollBarVisibility = ScrollBarVisibility.Disabled, Content = row, Focusable = false, Margin = new Thickness(-16, -16, 0, 0) };
+            row.Margin = new Thickness(16, 16, 16, 24);
+            return Section("Коллекции", sv);
         }
 
         private FrameworkElement GenresRow()
         {
-            var box = new StackPanel { Margin = new Thickness(Left, 0, 0, 56) };
-            var cap = T("Жанры", 24, "FontNotoLight", Secondary);
-            cap.Margin = new Thickness(0, 0, 0, 18);
-            box.Children.Add(cap);
-            var row = new StackPanel { Orientation = Orientation.Horizontal };
+            var tw = Math.Floor((ContentW - 5 * Gap) / 6);
+            var wrap = new WrapPanel { Width = 6 * (tw + Gap), HorizontalAlignment = HorizontalAlignment.Left };
             var hues = new[] { Color.FromRgb(0x2B, 0x3A, 0x67), Color.FromRgb(0x4A, 0x2B, 0x67), Color.FromRgb(0x67, 0x2B, 0x3A), Color.FromRgb(0x2B, 0x5A, 0x67) };
             for (int i = 0; i < GenreList.Length; i++)
             {
                 var g = GenreList[i];
-                var c1 = hues[i % hues.Length];
-                var cell = new Grid { Width = 236, Height = 133, ClipToBounds = true, Background = new LinearGradientBrush(c1, Color.FromRgb(0x14, 0x15, 0x1B), 45) };
+                var cell = new Grid { Background = new LinearGradientBrush(hues[i % hues.Length], Color.FromRgb(0x14, 0x15, 0x1B), 45) };
                 var name = T(g[0].ToUpperInvariant(), 24, "FontNotoSemiBold");
                 name.HorizontalAlignment = HorizontalAlignment.Center;
                 name.VerticalAlignment = VerticalAlignment.Center;
                 cell.Children.Add(name);
-                var tile = Focusable(cell, 4);
-                tile.Margin = new Thickness(0, 0, 24, 0);
+                var tile = Focusable(Card(cell, tw, 120, 14), 14);
+                tile.Margin = new Thickness(0, 0, Gap, Gap);
                 var tag = g[1];
-                tile.Click += (_, __) => { catGenre = tag; catCollection = -1; ShowTab(2); };
-                row.Children.Add(tile);
+                tile.Click += (_, __) => { catGenre = tag; catCollection = -1; catFeature = null; ShowTab(2); };
+                wrap.Children.Add(tile);
             }
 
-            box.Children.Add(new ScrollViewer { HorizontalScrollBarVisibility = ScrollBarVisibility.Hidden, VerticalScrollBarVisibility = ScrollBarVisibility.Disabled, Content = row, Focusable = false, Padding = new Thickness(0, 8, 0, 8) });
-            return box;
+            return Section("Жанры", wrap);
         }
 
+        private Button FilterItem(string text, bool on, Action click)
+        {
+            var label = T(text, 21, on ? "FontNotoSemiBold" : "FontNotoLight", on ? Brushes.White : Secondary);
+            var b = Focusable(new Border { CornerRadius = new CornerRadius(9), Padding = new Thickness(16, 8, 16, 10), Background = on ? new SolidColorBrush(Color.FromArgb(0x26, 255, 255, 255)) : Brushes.Transparent, Child = label }, 9);
+            b.Click += (_, __) => click();
+            return b;
+        }
+
+        // Explore page of the concept: title + sort on the left, filter column (genre, features) on the right.
         private async Task BuildBrowseAsync(int my)
         {
-            // chips (filter) stay on screen immediately, the grid fills in when ready
             content.Children.Clear();
-            content.Children.Add(Spacer(230));
-            var chips = new StackPanel { Orientation = Orientation.Horizontal };
-            Button active = null;
-            void Chip(string text, bool isActive, Action click)
-            {
-                var label = T(text, 22, "FontNotoSemiBold", isActive ? Brushes.Black : Brushes.White);
-                var b = Focusable(new Border { CornerRadius = new CornerRadius(26), Padding = new Thickness(26, 11, 26, 13), Background = isActive ? (Brush)Brushes.White : new SolidColorBrush(Color.FromArgb(0x33, 255, 255, 255)), Child = label }, 30);
-                b.Margin = new Thickness(0, 0, 14, 0);
-                b.Click += (_, __) => click();
-                if (isActive) active = b;
-                chips.Children.Add(b);
-            }
+            subBlocks.Clear();
+            content.Children.Add(Spacer(200));
+            var root = new Grid { Margin = new Thickness(Left, 0, 90, 80) };
+            root.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            root.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(330) });
 
-            Chip("Все игры", catGenre == null && catCollection < 0, () => { catGenre = null; catCollection = -1; ShowTab(2); });
-            foreach (var g in GenreList)
-            {
-                var tag = g[1];
-                Chip(g[0], catGenre == tag, () => { catGenre = tag; catCollection = -1; ShowTab(2); });
-            }
-
-            content.Children.Add(new ScrollViewer { HorizontalScrollBarVisibility = ScrollBarVisibility.Hidden, VerticalScrollBarVisibility = ScrollBarVisibility.Disabled, Content = chips, Focusable = false, Margin = new Thickness(Left, 0, Left, 24), Padding = new Thickness(0, 8, 0, 8) });
-            heroButton = active ?? Descendants<Button>(content).FirstOrDefault();
-            var title = catCollection >= 0 ? "Коллекция: " + Collections[catCollection].Name : catGenre != null ? "Жанр: " + GenreList.First(x => x[1] == catGenre)[0] : "Все игры";
-            content.Children.Add(SortBar(title, "Сортировка: хиты продаж"));
+            var title = catCollection >= 0 ? Collections[catCollection].Name : catGenre != null ? GenreList.First(x => x[1] == catGenre)[0] : "Все игры";
+            var left = new StackPanel();
+            var head = new Grid { Margin = new Thickness(0, 0, 40, 26) };
+            head.Children.Add(T(title, 34, "FontNotoSemiBold"));
+            var sort = T("Сортировка: хиты продаж", 20, "FontNotoLight", Secondary);
+            sort.HorizontalAlignment = HorizontalAlignment.Right;
+            sort.VerticalAlignment = VerticalAlignment.Bottom;
+            head.Children.Add(sort);
+            left.Children.Add(head);
             var loading = Message("Подбираем игры…");
-            content.Children.Add(loading);
+            loading.Margin = new Thickness(0, 10, 0, 0);
+            left.Children.Add(loading);
+            root.Children.Add(left);
+
+            var panel = new StackPanel();
+            panel.Children.Add(T("Фильтры", 30, "FontNotoSemiBold"));
+            Button active = null;
+            void Group(string name, IEnumerable<string[]> items, string current, Action<string> pick)
+            {
+                var lbl = T(name.ToUpperInvariant(), 14, "FontNotoSemiBold", Dim);
+                lbl.Margin = new Thickness(16, 30, 0, 8);
+                panel.Children.Add(lbl);
+                var all = FilterItem("Все", current == null, () => pick(null));
+                if (current == null && active == null) active = all;
+                panel.Children.Add(all);
+                foreach (var it in items)
+                {
+                    var id = it[1];
+                    var b = FilterItem(it[0], current == id, () => pick(id));
+                    if (current == id) active = b;
+                    panel.Children.Add(b);
+                }
+            }
+
+            Group("Жанр", GenreList, catGenre, id => { catGenre = id; catCollection = -1; ShowTab(2); });
+            Group("Особенности", Features, catFeature, id => { catFeature = id; catCollection = -1; ShowTab(2); });
+            Grid.SetColumn(panel, 1);
+            root.Children.Add(panel);
+            content.Children.Add(root);
+            heroButton = active;
             FocusFirst();
 
             List<StoreItem> list;
             if (catCollection >= 0) list = await Recommender.ItemsAsync(Collections[catCollection].Ids);
-            else list = await Aaa(catGenre == null ? "top" : "tag:" + catGenre, 60, 80);
+            else if (catGenre == null && catFeature == null) list = await Aaa("top", 60, 80);
+            else list = await Aaa("f:" + (catGenre != null ? "tag=" + catGenre : "") + ";" + (catFeature != null ? "cat=" + catFeature : ""), 60, 80);
             if (my != loadVersion) return;
-            content.Children.Remove(loading);
-            content.Children.Add(list.Count == 0 ? (UIElement)Message("Пока ничего не нашлось.") : GridOf(list, string.Empty));
+            left.Children.Remove(loading);
+            if (list.Count == 0)
+            {
+                var none = Message("Пока ничего не нашлось.");
+                none.Margin = new Thickness(0, 10, 0, 0);
+                left.Children.Add(none);
+                return;
+            }
+
+            const double w = 230;
+            var wrap = new WrapPanel { Width = 5 * (w + Gap), HorizontalAlignment = HorizontalAlignment.Left };
+            foreach (var it in list) wrap.Children.Add(CaptionTile(it, w));
+            FillSubtitles(list);
+            left.Children.Add(wrap);
         }
 
         private async Task ShowSearchAsync(string term)

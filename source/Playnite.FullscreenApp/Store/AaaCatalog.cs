@@ -59,7 +59,7 @@ namespace Playnite.FullscreenApp.Store
                     foreach (var line in File.ReadAllLines(CacheFile))
                     {
                         var p = line.Split('\t');
-                        if (p.Length >= 2) d[p[0]] = new[] { p[1], p.Length > 2 ? p[2] : string.Empty };
+                        if (p.Length >= 2) d[p[0]] = new[] { p[1], p.Length > 2 ? p[2] : string.Empty, p.Length > 3 ? p[3] : string.Empty };
                     }
                 }
             }
@@ -77,7 +77,7 @@ namespace Playnite.FullscreenApp.Store
                 Directory.CreateDirectory(Path.GetDirectoryName(CacheFile));
                 lock (gate)
                 {
-                    File.WriteAllLines(CacheFile, verdicts.Select(k => k.Key + "\t" + k.Value[0] + "\t" + k.Value[1]));
+                    File.WriteAllLines(CacheFile, verdicts.Select(k => k.Key + "\t" + k.Value[0] + "\t" + k.Value[1] + "\t" + (k.Value.Length > 2 ? k.Value[2] : string.Empty)));
                 }
             }
             catch
@@ -94,19 +94,54 @@ namespace Playnite.FullscreenApp.Store
                 {
                     client.Headers[HttpRequestHeader.UserAgent] = "Mozilla/5.0";
                     var json = client.DownloadString($"https://store.steampowered.com/api/appdetails?appids={id}&l=english&cc={SteamStore.Cc}");
-                    if (json.Contains("\"success\":false")) return new[] { "0", string.Empty };
+                    if (json.Contains("\"success\":false")) return new[] { "0", string.Empty, string.Empty };
                     var hm = Regex.Match(json, "\"header_image\":\"(.*?)\"");
                     var header = hm.Success ? hm.Groups[1].Value.Replace("\\/", "/") : string.Empty;
                     var text = string.Join(" ", Regex.Matches(json, "\"(?:publishers|developers)\":\\[(.*?)\\]", RegexOptions.Singleline)
                         .Cast<Match>().Select(m => m.Groups[1].Value)).ToLowerInvariant();
-                    if (Excluded.Any(e => text.Contains(e))) return new[] { "0", header };
-                    return new[] { Majors.Any(m => text.Contains(m)) ? "1" : "0", header };
+                    var pm = Regex.Match(json, "\"publishers\":\\[\"(.*?)\"");
+                    var pub = pm.Success ? Regex.Unescape(pm.Groups[1].Value) : string.Empty;
+                    if (Excluded.Any(e => text.Contains(e))) return new[] { "0", header, pub };
+                    return new[] { Majors.Any(m => text.Contains(m)) ? "1" : "0", header, pub };
                 }
             }
             catch
             {
                 return null;
             }
+        }
+
+        public static string PublisherOf(string id)
+        {
+            lock (gate)
+            {
+                return verdicts.TryGetValue(id, out var v) && v.Length > 2 ? v[2] : string.Empty;
+            }
+        }
+
+        /// <summary>Looks up publishers (for the caption under a tile) of already classified games that have none yet.</summary>
+        public static void EnsurePublishers(IEnumerable<string> ids, Action<string, string> found)
+        {
+            List<string> todo;
+            lock (gate)
+            {
+                todo = ids.Distinct().Where(id => verdicts.TryGetValue(id, out var v) && (v.Length < 3 || string.IsNullOrEmpty(v[2]))).Take(40).ToList();
+            }
+
+            if (todo.Count == 0) return;
+            Task.Run(() =>
+            {
+                foreach (var id in todo)
+                {
+                    var r = Classify(id);
+                    Thread.Sleep(350);
+                    if (r == null) continue;
+                    lock (gate) verdicts[id] = r;
+                    if (!string.IsNullOrEmpty(r[2])) found(id, r[2]);
+                }
+
+                Save();
+            });
         }
 
         /// <summary>Keeps only AAA games from the pool (order preserved) and stops once enough were found.</summary>

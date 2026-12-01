@@ -17,6 +17,7 @@ namespace Playnite.FullscreenApp.Store
         public int Discount;         // percent
         public string Currency = SteamStore.DefaultCurrency;
         public string Image;         // capsule from the store API when present
+        public string Sub;           // publisher / studio line under the title
         public string Header => !string.IsNullOrEmpty(Image) ? Image : $"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/{Id}/header.jpg";
         public string PriceText => Price <= 0 ? "Бесплатно" : $"{Price / 100.0:N0} {SteamStore.CurrencySymbol(Currency)}";
         public string OriginalPriceText => $"{OriginalPrice / 100.0:N0} {SteamStore.CurrencySymbol(Currency)}";
@@ -129,7 +130,7 @@ namespace Playnite.FullscreenApp.Store
         {
             return Task.Run(() => Cached("pool_" + kind + count, () =>
             {
-                var file = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "NexusOS", "store_pool_" + kind.Replace(":", "_") + ".tsv");
+                var file = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "NexusOS", "store_pool_" + kind.Replace(":", "_").Replace(";", "_").Replace("=", "") + ".tsv");
                 List<StoreItem> ReadFile()
                 {
                     try
@@ -148,7 +149,7 @@ namespace Playnite.FullscreenApp.Store
 
                 try
                 {
-                    var filter = kind.StartsWith("tag:") ? "&tags=" + kind.Substring(4) + "&filter=topsellers" : kind == "free" ? "&maxprice=free&filter=topsellers" : kind == "new" ? "&filter=popularnew" : kind == "soon" ? "&filter=popularcomingsoon" : kind == "deals" ? "&specials=1&filter=topsellers" : "&filter=topsellers";
+                    var filter = kind.StartsWith("f:") ? string.Concat(kind.Substring(2).Split(';').Where(x => x.Contains("=")).Select(x => { var kv = x.Split('='); return (kv[0] == "tag" ? "&tags=" : "&category3=") + kv[1]; })) + "&filter=topsellers" : kind.StartsWith("tag:") ? "&tags=" + kind.Substring(4) + "&filter=topsellers" : kind == "free" ? "&maxprice=free&filter=topsellers" : kind == "new" ? "&filter=popularnew" : kind == "soon" ? "&filter=popularcomingsoon" : kind == "deals" ? "&specials=1&filter=topsellers" : "&filter=topsellers";
                     var json = JObject.Parse(Download("https://store.steampowered.com/search/results/?query&start=0&count=" + count + "&category1=998" + filter + "&infinite=1&cc=" + Cc + "&l=russian"));
                     var html = (string)json["results_html"] ?? string.Empty;
                     var list = new List<StoreItem>();
