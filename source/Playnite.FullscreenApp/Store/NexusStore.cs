@@ -43,22 +43,83 @@ namespace Playnite.FullscreenApp.Store
     /// </summary>
     internal static class ScrollAnim
     {
-        public static readonly DependencyProperty VProperty = DependencyProperty.RegisterAttached("V", typeof(double), typeof(ScrollAnim),
-            new PropertyMetadata(0.0, (d, e) => (d as ScrollViewer)?.ScrollToVerticalOffset((double)e.NewValue)));
-        public static readonly DependencyProperty HProperty = DependencyProperty.RegisterAttached("H", typeof(double), typeof(ScrollAnim),
-            new PropertyMetadata(0.0, (d, e) => (d as ScrollViewer)?.ScrollToHorizontalOffset((double)e.NewValue)));
+        // Critically damped spring per axis: retargeting while a key is held keeps the velocity, so there is no restart jerk.
+        private class Axis { public double Pos, Vel, Target; public bool Active; }
+        private class State { public Axis V = new Axis(), H = new Axis(); public bool Hooked; }
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<ScrollViewer, State> states = new System.Runtime.CompilerServices.ConditionalWeakTable<ScrollViewer, State>();
+        private static readonly List<WeakReference> running = new List<WeakReference>();
+        private static bool hooked;
+        private static DateTime last;
+        private const double Smooth = 0.17;   // seconds; ~300 ms to settle
 
-        private static System.Windows.Media.Animation.DoubleAnimation Make(double from, double to)
+        public static double CurrentV(ScrollViewer sv) { var st = states.GetOrCreateValue(sv); return st.V.Active ? st.V.Pos : sv.VerticalOffset; }
+        public static double CurrentH(ScrollViewer sv) { var st = states.GetOrCreateValue(sv); return st.H.Active ? st.H.Pos : sv.HorizontalOffset; }
+
+        public static void Vertical(ScrollViewer sv, double to) => Go(sv, true, to);
+        public static void Horizontal(ScrollViewer sv, double to) => Go(sv, false, to);
+
+        public static void Top(ScrollViewer sv)
         {
-            return new System.Windows.Media.Animation.DoubleAnimation(from, to, TimeSpan.FromMilliseconds(300))
-            {
-                EasingFunction = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut }
-            };
+            var st = states.GetOrCreateValue(sv);
+            st.V.Active = false; st.H.Active = false;
+            sv.ScrollToTop();
         }
 
-        public static void Vertical(ScrollViewer sv, double to) => sv.BeginAnimation(VProperty, Make(sv.VerticalOffset, to));
+        private static void Go(ScrollViewer sv, bool vertical, double to)
+        {
+            var st = states.GetOrCreateValue(sv);
+            var ax = vertical ? st.V : st.H;
+            if (!ax.Active)
+            {
+                ax.Pos = vertical ? sv.VerticalOffset : sv.HorizontalOffset;
+                ax.Vel = 0;
+            }
 
-        public static void Horizontal(ScrollViewer sv, double to) => sv.BeginAnimation(HProperty, Make(sv.HorizontalOffset, to));
+            ax.Target = to;
+            ax.Active = true;
+            if (!st.Hooked)
+            {
+                st.Hooked = true;
+                running.Add(new WeakReference(sv));
+            }
+
+            if (!hooked)
+            {
+                hooked = true;
+                last = DateTime.UtcNow;
+                System.Windows.Media.CompositionTarget.Rendering += Tick;
+            }
+        }
+
+        private static void Step(Axis ax, double dt)
+        {
+            var omega = 2.0 / Smooth;
+            var x = omega * dt;
+            var exp = 1.0 / (1.0 + x + 0.48 * x * x + 0.235 * x * x * x);
+            var change = ax.Pos - ax.Target;
+            var temp = (ax.Vel + omega * change) * dt;
+            ax.Vel = (ax.Vel - omega * temp) * exp;
+            ax.Pos = ax.Target + (change + temp) * exp;
+            if (Math.Abs(ax.Pos - ax.Target) < 0.4 && Math.Abs(ax.Vel) < 8) { ax.Pos = ax.Target; ax.Vel = 0; ax.Active = false; }
+        }
+
+        private static void Tick(object sender, EventArgs e)
+        {
+            var now = DateTime.UtcNow;
+            var dt = Math.Min(0.05, Math.Max(0.001, (now - last).TotalSeconds));
+            last = now;
+            for (int i = running.Count - 1; i >= 0; i--)
+            {
+                var sv = running[i].Target as ScrollViewer;
+                State st;
+                if (sv == null || !states.TryGetValue(sv, out st)) { running.RemoveAt(i); continue; }
+                if (st.V.Active) { Step(st.V, dt); sv.ScrollToVerticalOffset(st.V.Pos); }
+                if (st.H.Active) { Step(st.H, dt); sv.ScrollToHorizontalOffset(st.H.Pos); }
+                if (!st.V.Active && !st.H.Active) { st.Hooked = false; running.RemoveAt(i); }
+            }
+
+            if (running.Count == 0) { System.Windows.Media.CompositionTarget.Rendering -= Tick; hooked = false; }
+        }
     }
 
     public class NexusStore : Grid
@@ -174,6 +235,8 @@ namespace Playnite.FullscreenApp.Store
         private static string Art(string id, string file) => $"https://cdn.cloudflare.steamstatic.com/steam/apps/{id}/{file}";
         private static string HeaderArt(string id) => Art(id, "header.jpg");
 
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Image, System.Runtime.CompilerServices.StrongBox<double>> baseOpacity = new System.Runtime.CompilerServices.ConditionalWeakTable<Image, System.Runtime.CompilerServices.StrongBox<double>>();
+
         private static void Load(Image img, string url, string fallback, int decode = 0, Action failed = null)
         {
             try
@@ -188,13 +251,23 @@ namespace Playnite.FullscreenApp.Store
                     if (fallback != null) Load(img, fallback, null, decode, failed);
                     else failed?.Invoke();
                 };
-                var target = img.Opacity;
+                img.BeginAnimation(OpacityProperty, null);
+                var cur = img.Opacity;
+                System.Runtime.CompilerServices.StrongBox<double> box;
+                if (cur >= 0.5) { baseOpacity.Remove(img); baseOpacity.Add(img, new System.Runtime.CompilerServices.StrongBox<double>(cur)); }
+                var target = baseOpacity.TryGetValue(img, out box) ? box.Value : cur;
                 if (target >= 0.5 && bmp.IsDownloading)
                 {
-                    // pictures arrive with a soft fade instead of popping in
+                    // pictures arrive with a soft fade instead of popping in; a stale download never touches a newer picture
                     img.Opacity = 0;
-                    bmp.DownloadCompleted += (_, __) => img.BeginAnimation(OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(0, target, TimeSpan.FromMilliseconds(500)) { EasingFunction = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut } });
+                    bmp.DownloadCompleted += (_, __) =>
+                    {
+                        if (!ReferenceEquals(img.Source, bmp)) return;
+                        img.Opacity = target;
+                        img.BeginAnimation(OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(0, target, TimeSpan.FromMilliseconds(500)) { EasingFunction = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut }, FillBehavior = System.Windows.Media.Animation.FillBehavior.Stop });
+                    };
                 }
+                else if (target >= 0.5 && cur < target) img.Opacity = target;
 
                 img.Source = bmp;
             }
@@ -250,7 +323,7 @@ namespace Playnite.FullscreenApp.Store
                 var pad = sv.Tag is Thickness t ? t : new Thickness(40, 24, 90, 24);
                 if (sv.ScrollableHeight > 0)
                 {
-                    var off = sv.VerticalOffset;
+                    var off = ScrollAnim.CurrentV(sv);
                     var vh = sv.ViewportHeight;
                     var target = off;
                     if (r.Top < off + pad.Top) target = r.Top - pad.Top;
@@ -262,7 +335,7 @@ namespace Playnite.FullscreenApp.Store
 
                 if (sv.ScrollableWidth > 0)
                 {
-                    var off = sv.HorizontalOffset;
+                    var off = ScrollAnim.CurrentH(sv);
                     var vw = sv.ViewportWidth;
                     var target = off;
                     if (r.Left < off + pad.Left) target = r.Left - pad.Left;
@@ -491,16 +564,21 @@ namespace Playnite.FullscreenApp.Store
                 if (b.ActualWidth <= 0) return;
                 var x = b.TranslatePoint(new Point(0, 0), tabHost).X;
                 var w = b.ActualWidth;
+                var move = tabIndicator.RenderTransform as TranslateTransform;
+                if (move == null || move.IsFrozen) { move = new TranslateTransform(); tabIndicator.RenderTransform = move; }
                 if (!animate || tabIndicator.Width <= 0)
                 {
-                    tabIndicator.Margin = new Thickness(x, 0, 0, 0);
+                    move.BeginAnimation(TranslateTransform.XProperty, null);
+                    tabIndicator.BeginAnimation(WidthProperty, null);
+                    move.X = x;
                     tabIndicator.Width = w;
                     return;
                 }
 
-                var ease = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut };
-                tabIndicator.BeginAnimation(MarginProperty, new System.Windows.Media.Animation.ThicknessAnimation(new Thickness(x, 0, 0, 0), TimeSpan.FromMilliseconds(260)) { EasingFunction = ease });
-                tabIndicator.BeginAnimation(WidthProperty, new System.Windows.Media.Animation.DoubleAnimation(w, TimeSpan.FromMilliseconds(260)) { EasingFunction = ease });
+                // position moves on the render transform (no layout pass); only the pill width changes layout
+                var ease = new System.Windows.Media.Animation.QuinticEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut };
+                move.BeginAnimation(TranslateTransform.XProperty, new System.Windows.Media.Animation.DoubleAnimation(x, TimeSpan.FromMilliseconds(300)) { EasingFunction = ease });
+                tabIndicator.BeginAnimation(WidthProperty, new System.Windows.Media.Animation.DoubleAnimation(w, TimeSpan.FromMilliseconds(300)) { EasingFunction = ease });
             }), DispatcherPriority.Loaded);
         }
 
@@ -527,6 +605,7 @@ namespace Playnite.FullscreenApp.Store
         {
             var wasHidden = Visibility != Visibility.Visible;
             Visibility = Visibility.Visible;
+            skipGhost = wasHidden;
             if (library != (mode == Mode.Library) || content.Children.Count == 0)
             {
                 SetMode(library ? Mode.Library : Mode.Store);
@@ -541,15 +620,18 @@ namespace Playnite.FullscreenApp.Store
                 // same feel as switching tabs: fade in with a short slide
                 var slide = new TranslateTransform(0, 28);
                 RenderTransform = slide;
-                BeginAnimation(OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(320)) { EasingFunction = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut } });
-                slide.BeginAnimation(TranslateTransform.YProperty, new System.Windows.Media.Animation.DoubleAnimation(28, 0, TimeSpan.FromMilliseconds(360)) { EasingFunction = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut } });
+                BeginAnimation(OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(340)) { EasingFunction = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut }, FillBehavior = System.Windows.Media.Animation.FillBehavior.Stop });
+                slide.BeginAnimation(TranslateTransform.YProperty, new System.Windows.Media.Animation.DoubleAnimation(28, 0, TimeSpan.FromMilliseconds(400)) { EasingFunction = new System.Windows.Media.Animation.QuinticEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut }, FillBehavior = System.Windows.Media.Animation.FillBehavior.Stop });
             }
         }
 
         public void Close(Action done = null)
         {
+            pageToken++;
+            page.BeginAnimation(OpacityProperty, null);
             page.Visibility = Visibility.Collapsed;
-            var fade = new System.Windows.Media.Animation.DoubleAnimation(1, 0, TimeSpan.FromMilliseconds(160));
+            DropGhost();
+            var fade = new System.Windows.Media.Animation.DoubleAnimation(1, 0, TimeSpan.FromMilliseconds(200)) { EasingFunction = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseIn } };
             fade.Completed += (_, __) =>
             {
                 BeginAnimation(OpacityProperty, null);
@@ -563,7 +645,16 @@ namespace Playnite.FullscreenApp.Store
         {
             if (page.Visibility == Visibility.Visible)
             {
-                page.Visibility = Visibility.Collapsed;
+                var tok = ++pageToken;
+                var pf = new System.Windows.Media.Animation.DoubleAnimation(0, TimeSpan.FromMilliseconds(220)) { EasingFunction = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut } };
+                pf.Completed += (_, __) =>
+                {
+                    if (tok != pageToken) return;
+                    page.BeginAnimation(OpacityProperty, null);
+                    page.Visibility = Visibility.Collapsed;
+                };
+                page.IsHitTestVisible = false;
+                page.BeginAnimation(OpacityProperty, pf);
                 var focused = Descendants<Button>(content).FirstOrDefault(b => (b.DataContext as StoreItem)?.Id == current?.Id);
                 (focused ?? Descendants<Button>(content).FirstOrDefault())?.Focus();
             }
@@ -605,15 +696,67 @@ namespace Playnite.FullscreenApp.Store
             }), DispatcherPriority.Background);
         }
 
+        private int pageToken;
+        private bool skipGhost;
+        private Image tabGhost;
+
+        private void DropGhost()
+        {
+            if (tabGhost == null) return;
+            tabGhost.BeginAnimation(OpacityProperty, null);
+            Children.Remove(tabGhost);
+            tabGhost = null;
+        }
+
+        // old tab content is frozen into a picture and fades out above the new one: a real cross-fade, never an empty background
+        private void BeginGhost()
+        {
+            try
+            {
+                if (skipGhost) { skipGhost = false; DropGhost(); return; }
+                if (tabGhost == null)
+                {
+                    if (!IsVisible || scroll.ActualWidth < 10 || scroll.ActualHeight < 10 || content.Children.Count < 2 || scroll.Opacity < 0.95) return;
+                    var dpi = VisualTreeHelper.GetDpi(scroll);
+                    var rtb = new RenderTargetBitmap((int)(scroll.ActualWidth * dpi.DpiScaleX), (int)(scroll.ActualHeight * dpi.DpiScaleY), 96 * dpi.DpiScaleX, 96 * dpi.DpiScaleY, PixelFormats.Pbgra32);
+                    rtb.Render(scroll);
+                    rtb.Freeze();
+                    tabGhost = new Image { Source = rtb, Stretch = Stretch.Fill, IsHitTestVisible = false, VerticalAlignment = VerticalAlignment.Top, HorizontalAlignment = HorizontalAlignment.Left, Width = scroll.ActualWidth, Height = scroll.ActualHeight };
+                    Children.Insert(1, tabGhost);
+                }
+
+                var g = tabGhost;
+                var fade = new System.Windows.Media.Animation.DoubleAnimation(g.Opacity, 0, TimeSpan.FromMilliseconds(300)) { EasingFunction = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut } };
+                fade.Completed += (_, __) => { if (tabGhost == g) DropGhost(); };
+                g.BeginAnimation(OpacityProperty, fade);
+            }
+            catch (Exception e)
+            {
+                logger.Warn(e, "Tab cross-fade snapshot failed.");
+                DropGhost();
+            }
+        }
+
+        private void PlayTabIn()
+        {
+            if (tabGhost == null) return;
+            var slide = new TranslateTransform(0, 24);
+            content.RenderTransform = slide;
+            scroll.BeginAnimation(OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(340)) { EasingFunction = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut }, FillBehavior = System.Windows.Media.Animation.FillBehavior.Stop });
+            slide.BeginAnimation(TranslateTransform.YProperty, new System.Windows.Media.Animation.DoubleAnimation(24, 0, TimeSpan.FromMilliseconds(400)) { EasingFunction = new System.Windows.Media.Animation.QuinticEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut }, FillBehavior = System.Windows.Media.Animation.FillBehavior.Stop });
+        }
+
         private async void ShowTab(int index, bool fromTabFocus = false)
         {
             suppressFocus = fromTabFocus;
             SetActiveTab(index);
             subBlocks.Clear();
             var my = ++loadVersion;
+            BeginGhost();
             content.Children.Clear();
             heroButton = null;
-            scroll.ScrollToTop();
+            ScrollAnim.Top(scroll);
+            PlayTabIn();
             content.Children.Add(Spacer(250));
             var loading = T("Загрузка…", 26, "FontNotoLight", Secondary);
             loading.Margin = new Thickness(Left, 40, 0, 0);
@@ -1089,7 +1232,7 @@ namespace Playnite.FullscreenApp.Store
             SetActiveTab(2);
             content.Children.Clear();
             heroButton = null;
-            scroll.ScrollToTop();
+            ScrollAnim.Top(scroll);
             content.Children.Add(Spacer(250));
             content.Children.Add(SortBar("Результаты поиска: " + term, string.Empty));
             var items = await SteamStore.SearchAsync(term);
@@ -1361,7 +1504,7 @@ namespace Playnite.FullscreenApp.Store
             ownedIds = new HashSet<string>((LibraryProvider?.Invoke() ?? new List<LibraryEntry>()).Where(e => !string.IsNullOrEmpty(e.SteamId)).Select(e => e.SteamId));
             pageOwned = ownedIds.Contains(item.Id);
             while (pageStack.Children.Count > 1) pageStack.Children.RemoveAt(1);
-            pageScroll.ScrollToTop();
+            ScrollAnim.Top(pageScroll);
             Load(pageHero, Art(item.Id, "library_hero.jpg"), item.Header);
             Load(pageCover, Art(item.Id, "library_600x900.jpg"), null, 0, async () =>
             {
@@ -1382,7 +1525,17 @@ namespace Playnite.FullscreenApp.Store
                 pageName.Visibility = Visibility.Visible;
             }
 
+            pageToken++;
+            page.IsHitTestVisible = true;
             page.Visibility = Visibility.Visible;
+            if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable("NEXUS_AUTOMATION")))
+            {
+                var slideT = new TranslateTransform(0, 26);
+                pageScroll.RenderTransform = slideT;
+                page.BeginAnimation(OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(340)) { EasingFunction = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut }, FillBehavior = System.Windows.Media.Animation.FillBehavior.Stop });
+                slideT.BeginAnimation(TranslateTransform.YProperty, new System.Windows.Media.Animation.DoubleAnimation(26, 0, TimeSpan.FromMilliseconds(420)) { EasingFunction = new System.Windows.Media.Animation.QuinticEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut }, FillBehavior = System.Windows.Media.Animation.FillBehavior.Stop });
+            }
+            else page.BeginAnimation(OpacityProperty, null);
             RefreshPageState();
             Dispatcher.BeginInvoke(new Action(() => pageMain.Focus()), DispatcherPriority.Input);
 
@@ -1442,7 +1595,7 @@ namespace Playnite.FullscreenApp.Store
                     var shot = Focusable(Card(img, 504, 284, 14), 14);
                     shot.Margin = new Thickness(0, 0, 28, 0);
                     var full = s[1];
-                    shot.Click += (_, __) => { Load(pageHero, full, null); pageScroll.ScrollToTop(); pageMain.Focus(); };
+                    shot.Click += (_, __) => { Load(pageHero, full, null); ScrollAnim.Top(pageScroll); pageMain.Focus(); };
                     row.Children.Add(shot);
                 }
 
