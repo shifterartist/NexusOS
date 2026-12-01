@@ -278,7 +278,15 @@ namespace Playnite.FullscreenApp.Store
             Children.Add(scroll);
 
             // header (fixed): icon box, title, tabs, right icons - like the PlayStation Store header
-            header.Background = new LinearGradientBrush(new GradientStopCollection { new GradientStop(Color.FromRgb(0x0C, 0x0D, 0x12), 0), new GradientStop(Color.FromRgb(0x0C, 0x0D, 0x12), 0.78), new GradientStop(Color.FromArgb(0, 0x0C, 0x0D, 0x12), 1) }, new Point(0.5, 0), new Point(0.5, 1));
+            var bandBrush = new LinearGradientBrush(new GradientStopCollection { new GradientStop(Color.FromRgb(0x0C, 0x0D, 0x12), 0), new GradientStop(Color.FromRgb(0x0C, 0x0D, 0x12), 0.78), new GradientStop(Color.FromArgb(0, 0x0C, 0x0D, 0x12), 1) }, new Point(0.5, 0), new Point(0.5, 1));
+            header.Background = new LinearGradientBrush(new GradientStopCollection { new GradientStop(Color.FromArgb(0xB0, 0, 0, 0), 0), new GradientStop(Color.FromArgb(0x70, 0, 0, 0), 0.4), new GradientStop(Color.FromArgb(0x2A, 0, 0, 0), 0.75), new GradientStop(Color.FromArgb(0, 0, 0, 0), 1) }, new Point(0.5, 0), new Point(0.5, 1));
+            var band = new Border { Background = bandBrush, Opacity = 0, IsHitTestVisible = false };
+            header.Children.Add(band);
+            scroll.ScrollChanged += (_, e) =>
+            {
+                var want = scroll.VerticalOffset > 30 ? 1.0 : 0.0;
+                if (band.Opacity != want) band.BeginAnimation(OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(want, TimeSpan.FromMilliseconds(220)));
+            };
             var box = new Border { Width = 80, Height = 80, CornerRadius = new CornerRadius(12), Background = new SolidColorBrush(Color.FromRgb(0x15, 0x17, 0x1D)), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(48, 48, 0, 0) };
             iconGlyph = new TextBlock { Text = "\uEA12", FontFamily = Icons, FontSize = 38, Foreground = new SolidColorBrush(Color.FromRgb(0x4D, 0x9B, 0xFF)), HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
             box.Child = iconGlyph;
@@ -293,14 +301,14 @@ namespace Playnite.FullscreenApp.Store
             barRow.Children.Add(ShoulderHint("LB"));
             barRow.Children.Add(tabHost);
             barRow.Children.Add(ShoulderHint("RB"));
-            header.Children.Add(new Border { CornerRadius = new CornerRadius(30), Background = new SolidColorBrush(Color.FromArgb(0x22, 255, 255, 255)), Padding = new Thickness(8, 6, 8, 6), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(Left, 106, 0, 0), Child = barRow });
+            header.Children.Add(new Border { CornerRadius = new CornerRadius(30), Background = new SolidColorBrush(Color.FromArgb(0x99, 0x16, 0x18, 0x1E)), Padding = new Thickness(8, 6, 8, 6), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(Left, 106, 0, 0), Child = barRow });
             tabTimer.Tick += (_, __) =>
             {
                 tabTimer.Stop();
                 if (pendingTab >= 0 && pendingTab != tab && pendingTab < tabs.Count && tabs[pendingTab].IsKeyboardFocused) ShowTab(pendingTab, true);
             };
 
-            var right = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 109, 90, 0) };
+            var right = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 109, Left, 0) };
             search = new TextBox
             {
                 Width = 0, Height = 56, FontSize = 22, FontFamily = Font("FontNoto"), Foreground = Brushes.White, CaretBrush = Brushes.White,
@@ -420,7 +428,7 @@ namespace Playnite.FullscreenApp.Store
             label = T(text, 20, "FontNotoSemiBold");
             label.VerticalAlignment = VerticalAlignment.Center;
             row.Children.Add(label);
-            var b = Focusable(new Border { Height = 54, CornerRadius = new CornerRadius(27), Padding = new Thickness(20, 0, 24, 0), Background = new SolidColorBrush(Color.FromArgb(0x22, 255, 255, 255)), Child = row }, 27);
+            var b = Focusable(new Border { Height = 54, CornerRadius = new CornerRadius(27), Padding = new Thickness(20, 0, 24, 0), Background = new SolidColorBrush(Color.FromArgb(0x99, 0x16, 0x18, 0x1E)), Child = row }, 27);
             b.Margin = new Thickness(16, 0, 0, 0);
             b.Click += (_, __) => click();
             return b;
@@ -635,7 +643,7 @@ namespace Playnite.FullscreenApp.Store
 
         // ---------- tiles (PS Store style: cover + title + publisher + store chip) ----------
         private const double Gap = 28;
-        private const double ContentW = 1658;
+        private const double ContentW = 1576;
         private readonly List<Tuple<string, TextBlock>> subBlocks = new List<Tuple<string, TextBlock>>();
 
         private static Border Card(UIElement child, double w, double h, double r)
@@ -735,7 +743,7 @@ namespace Playnite.FullscreenApp.Store
             var box = new StackPanel { Margin = new Thickness(Left, 0, 0, 24) };
             if (!string.IsNullOrEmpty(caption))
             {
-                var head = new Grid { Margin = new Thickness(0, 0, 90, 20) };
+                var head = new Grid { Margin = new Thickness(0, 0, Left, 20) };
                 var t = T(caption, 30, "FontNotoSemiBold");
                 t.VerticalAlignment = VerticalAlignment.Center;
                 head.Children.Add(t);
@@ -753,6 +761,39 @@ namespace Playnite.FullscreenApp.Store
             return box;
         }
 
+        private static readonly Color PageCol = Color.FromRgb(0x0C, 0x0D, 0x12);
+
+        /// <summary>Wraps a horizontal scroller: tiles cut off at an edge dissolve into the page instead of ending abruptly.</summary>
+        private static FrameworkElement FadeEdges(ScrollViewer sv, double leftW, double rightW)
+        {
+            var g = new Grid();
+            g.Children.Add(sv);
+            Border Mk(bool left, double w)
+            {
+                var a = Color.FromArgb(0xFF, PageCol.R, PageCol.G, PageCol.B);
+                var z = Color.FromArgb(0, PageCol.R, PageCol.G, PageCol.B);
+                return new Border
+                {
+                    Width = w, IsHitTestVisible = false, Opacity = 0,
+                    HorizontalAlignment = left ? HorizontalAlignment.Left : HorizontalAlignment.Right,
+                    Background = new LinearGradientBrush(new GradientStopCollection { new GradientStop(left ? a : z, 0), new GradientStop(left ? z : a, 1) }, new Point(0, 0.5), new Point(1, 0.5))
+                };
+            }
+
+            var l = Mk(true, leftW);
+            var r = Mk(false, rightW);
+            g.Children.Add(l);
+            g.Children.Add(r);
+            sv.ScrollChanged += (_, __) =>
+            {
+                var lo = sv.HorizontalOffset > 2 ? 1.0 : 0.0;
+                var ro = sv.HorizontalOffset < sv.ScrollableWidth - 2 ? 1.0 : 0.0;
+                if (l.Opacity != lo) l.BeginAnimation(OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(lo, TimeSpan.FromMilliseconds(180)));
+                if (r.Opacity != ro) r.BeginAnimation(OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(ro, TimeSpan.FromMilliseconds(180)));
+            };
+            return g;
+        }
+
         private FrameworkElement Row(string caption, IEnumerable<StoreItem> items, Shape shape)
         {
             var row = new StackPanel { Orientation = Orientation.Horizontal };
@@ -760,7 +801,7 @@ namespace Playnite.FullscreenApp.Store
             // padding keeps the focus ring from being clipped by the scroll area
             var sv = new ScrollViewer { HorizontalScrollBarVisibility = ScrollBarVisibility.Hidden, VerticalScrollBarVisibility = ScrollBarVisibility.Disabled, Content = row, Focusable = false, Margin = new Thickness(-16, -16, 0, 0) };
             row.Margin = new Thickness(16, 16, 16, 24);
-            return Section(caption, sv);
+            return Section(caption, FadeEdges(sv, 70, 190));
         }
 
         private FrameworkElement CaptionGrid(string caption, IEnumerable<StoreItem> items, double w, int cols, int max, Action all = null)
@@ -774,7 +815,7 @@ namespace Playnite.FullscreenApp.Store
 
         private FrameworkElement GridOf(IEnumerable<StoreItem> items, string caption)
         {
-            return CaptionGrid(caption, items, 212, 7, 70);
+            return CaptionGrid(caption, items, 201, 7, 70);
         }
 
         private void FillSubtitles(IEnumerable<StoreItem> items)
@@ -819,7 +860,7 @@ namespace Playnite.FullscreenApp.Store
 
             var newsList = await newsTask;
             if (my != loadVersion) return;
-            if (newsList.Count > 0) content.Children.Add(CaptionGrid("Новые релизы", newsList, 212, 7, 14, () => ShowTab(2)));
+            if (newsList.Count > 0) content.Children.Add(CaptionGrid("Новые релизы", newsList, 201, 7, 14, () => ShowTab(2)));
             var recs = await recTask;
             if (my != loadVersion) return;
             if (recs.Count >= 4)
@@ -833,13 +874,13 @@ namespace Playnite.FullscreenApp.Store
 
             var soonList = await soonTask;
             if (my != loadVersion) return;
-            if (soonList.Count >= 2) content.Children.Add(CaptionGrid("Скоро выйдут", soonList, 212, 7, 7, () => ShowTab(2)));
+            if (soonList.Count >= 2) content.Children.Add(CaptionGrid("Скоро выйдут", soonList, 201, 7, 7, () => ShowTab(2)));
             var dealsList = await dealsTask;
             if (my != loadVersion) return;
-            if (dealsList.Count >= 2) content.Children.Add(CaptionGrid("Скидки и акции", dealsList, 212, 7, 7, () => ShowTab(1)));
+            if (dealsList.Count >= 2) content.Children.Add(CaptionGrid("Скидки и акции", dealsList, 201, 7, 7, () => ShowTab(1)));
             var freeList = await freeTask;
             if (my != loadVersion) return;
-            if (freeList.Count >= 2) content.Children.Add(CaptionGrid("Бесплатно", freeList, 212, 7, 7, () => ShowTab(2)));
+            if (freeList.Count >= 2) content.Children.Add(CaptionGrid("Бесплатно", freeList, 201, 7, 7, () => ShowTab(2)));
             content.Children.Add(CollectionsRow());
             content.Children.Add(GenresRow());
         }
@@ -957,7 +998,7 @@ namespace Playnite.FullscreenApp.Store
             content.Children.Clear();
             subBlocks.Clear();
             content.Children.Add(Spacer(200));
-            var root = new Grid { Margin = new Thickness(Left, 0, 90, 80) };
+            var root = new Grid { Margin = new Thickness(Left, 0, Left, 80) };
             root.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             root.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(330) });
 
@@ -1017,7 +1058,7 @@ namespace Playnite.FullscreenApp.Store
                 return;
             }
 
-            const double w = 230;
+            const double w = 218;
             var wrap = new WrapPanel { Width = 5 * (w + Gap), HorizontalAlignment = HorizontalAlignment.Left };
             foreach (var it in list) wrap.Children.Add(CaptionTile(it, w));
             FillSubtitles(list);
@@ -1220,7 +1261,8 @@ namespace Playnite.FullscreenApp.Store
             info.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             info.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             RenderOptions.SetBitmapScalingMode(pageCover, BitmapScalingMode.HighQuality);
-            var cover = new Border { Width = 200, Height = 300, CornerRadius = new CornerRadius(12), ClipToBounds = true, Background = TileBg, Child = pageCover, VerticalAlignment = VerticalAlignment.Bottom };
+            var cover = Card(pageCover, 200, 300, 12);
+            cover.VerticalAlignment = VerticalAlignment.Bottom;
             info.Children.Add(cover);
 
             pageName.FontSize = 48;
@@ -1377,22 +1419,22 @@ namespace Playnite.FullscreenApp.Store
                 var row = new StackPanel { Orientation = Orientation.Horizontal };
                 foreach (var s in shots)
                 {
-                    var img = new Image { Width = 520, Height = 293, Stretch = Stretch.UniformToFill };
+                    var img = new Image { Width = 504, Height = 284, Stretch = Stretch.UniformToFill };
                     RenderOptions.SetBitmapScalingMode(img, BitmapScalingMode.HighQuality);
                     Load(img, s[0], null);
-                    var shot = Focusable(new Border { Width = 520, Height = 293, CornerRadius = new CornerRadius(12), ClipToBounds = true, Background = TileBg, Child = img }, 14);
+                    var shot = Focusable(Card(img, 504, 284, 14), 14);
                     shot.Margin = new Thickness(0, 0, 28, 0);
                     var full = s[1];
                     shot.Click += (_, __) => { Load(pageHero, full, null); pageScroll.ScrollToTop(); pageMain.Focus(); };
                     row.Children.Add(shot);
                 }
 
-                pageStack.Children.Add(new ScrollViewer { HorizontalScrollBarVisibility = ScrollBarVisibility.Hidden, VerticalScrollBarVisibility = ScrollBarVisibility.Disabled, Content = row, Focusable = false, Padding = new Thickness(Left, 12, Left, 12) });
+                pageStack.Children.Add(FadeEdges(new ScrollViewer { HorizontalScrollBarVisibility = ScrollBarVisibility.Hidden, VerticalScrollBarVisibility = ScrollBarVisibility.Disabled, Content = row, Focusable = false, Padding = new Thickness(Left, 12, Left, 12) }, Left, Left));
             }
 
             var cols = new Grid { Margin = new Thickness(Left, 0, Left, 120) };
-            cols.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1060) });
-            cols.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(70) });
+            cols.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1040) });
+            cols.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(68) });
             cols.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(468) });
             var left = new StackPanel();
 
@@ -1499,7 +1541,7 @@ namespace Playnite.FullscreenApp.Store
                 var po = data["price_overview"];
                 var price = (bool?)data["is_free"] == true ? "Бесплатно" : (string)po?["final_formatted"] ?? string.Empty;
                 var col = new StackPanel { Width = 296 };
-                col.Children.Add(new Border { Width = 296, Height = 139, CornerRadius = new CornerRadius(10), ClipToBounds = true, Background = TileBg, Child = img });
+                col.Children.Add(Card(img, 296, 139, 10));
                 var n = T(name, 20, "FontNotoSemiBold");
                 n.Margin = new Thickness(2, 12, 2, 0);
                 col.Children.Add(n);

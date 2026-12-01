@@ -244,7 +244,7 @@
                             </Rectangle>
 
                             <!-- ===== Header ===== -->
-                            <Grid x:Name="NexusHeader" VerticalAlignment="Top" Height="118" Margin="172,0,90,0">
+                            <Grid x:Name="NexusHeader" VerticalAlignment="Top" Height="118" Margin="172,0,172,0">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition Width="*" />

@@ -14,7 +14,7 @@ namespace Playnite.FullscreenApp.Boot
 {
     /// <summary>
     /// Nexus OS boot screen, in the spirit of the PS5 power-on sequence:
-    /// warm dark background, a soft light beam from the top corner, slowly drifting golden bokeh,
+    /// pure black, the logo with its wordmark and a spinning ring,
     /// the logo fading in and then gently "breathing", the wordmark, a dreamy boot sound,
     /// then a fade out into the home screen. Runs on its own UI thread so it stays smooth while the app loads.
     /// </summary>
@@ -25,7 +25,7 @@ namespace Playnite.FullscreenApp.Boot
         private static Dispatcher dispatcher;
         private static DateTime shownAt;
         private static MediaPlayer player;
-        private static readonly TimeSpan MinimumDuration = TimeSpan.FromSeconds(4.6);
+        private static readonly TimeSpan MinimumDuration = TimeSpan.FromSeconds(3.6);
         private static readonly ManualResetEventSlim ready = new ManualResetEventSlim(false);
         private static int closing;
 
@@ -159,132 +159,15 @@ namespace Playnite.FullscreenApp.Boot
                 Cursor = System.Windows.Input.Cursors.None
             };
 
-            var screenW = SystemParameters.PrimaryScreenWidth;
-            var screenH = SystemParameters.PrimaryScreenHeight;
-            var root = new Grid { Background = Brushes.Black, ClipToBounds = true };
-
-            // Warm dark backdrop, fades up from black.
-            var backdrop = new Rectangle
-            {
-                Opacity = 0,
-                Fill = new RadialGradientBrush
-                {
-                    GradientOrigin = new Point(0.3, 0.2),
-                    Center = new Point(0.4, 0.35),
-                    RadiusX = 0.9,
-                    RadiusY = 0.9,
-                    GradientStops = new GradientStopCollection
-                    {
-                        new GradientStop(Color.FromRgb(0x3A, 0x33, 0x2A), 0),
-                        new GradientStop(Color.FromRgb(0x1C, 0x19, 0x15), 0.45),
-                        new GradientStop(Color.FromRgb(0x08, 0x07, 0x06), 1)
-                    }
-                }
-            };
-            root.Children.Add(backdrop);
-            backdrop.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromSeconds(1.8))
-            {
-                EasingFunction = new SineEase { EasingMode = EasingMode.EaseOut }
-            });
-
-            // Soft light beam from the top left corner.
-            // A long soft ellipse (radial gradient, no hard edges) rotated into a diagonal beam.
-            var beam = new Ellipse
-            {
-                Width = screenW * 0.42,
-                Height = screenH * 2.4,
-                Opacity = 0,
-                RenderTransformOrigin = new Point(0.5, 0.5),
-                RenderTransform = new RotateTransform(-40),
-                Fill = new RadialGradientBrush
-                {
-                    GradientStops = new GradientStopCollection
-                    {
-                        new GradientStop(Color.FromArgb(52, 255, 236, 205), 0),
-                        new GradientStop(Color.FromArgb(22, 255, 236, 205), 0.45),
-                        new GradientStop(Color.FromArgb(0, 255, 236, 205), 1)
-                    }
-                }
-            };
-            // On a Canvas so the oversized ellipse is not clipped to a layout slot (that made a hard edge).
-            var beamHost = new Canvas { IsHitTestVisible = false };
-            Canvas.SetLeft(beam, screenW * 0.08 - beam.Width / 2);
-            Canvas.SetTop(beam, screenH * 0.22 - beam.Height / 2);
-            beamHost.Children.Add(beam);
-            root.Children.Add(beamHost);
-            var beamFade = new DoubleAnimationUsingKeyFrames { BeginTime = TimeSpan.FromSeconds(0.4) };
-            beamFade.KeyFrames.Add(new SplineDoubleKeyFrame(1, KeyTime.FromTimeSpan(TimeSpan.FromSeconds(2.0))));
-            beamFade.KeyFrames.Add(new SplineDoubleKeyFrame(0.7, KeyTime.FromTimeSpan(TimeSpan.FromSeconds(4.5))));
-            beam.BeginAnimation(UIElement.OpacityProperty, beamFade);
-
-            // Golden bokeh drifting slowly with a twinkle.
-            var bokeh = new Canvas { IsHitTestVisible = false };
-            root.Children.Add(bokeh);
-            var rnd = new Random(11);
-            for (int i = 0; i < 160; i++)
-            {
-                var depth = rnd.NextDouble();               // 0 = far, 1 = near
-                var size = 2 + depth * depth * 22;
-                var warm = (byte)(170 + rnd.Next(70));
-                var dot = new Ellipse
-                {
-                    Width = size,
-                    Height = size,
-                    Opacity = 0,
-                    Fill = new RadialGradientBrush(
-                        Color.FromArgb(255, 255, warm, (byte)(110 + rnd.Next(60))),
-                        Color.FromArgb(0, 255, warm, 120)),
-                    Effect = depth > 0.55 ? new BlurEffect { Radius = 4 + depth * 10 } : null
-                };
-                Canvas.SetLeft(dot, rnd.NextDouble() * screenW);
-                Canvas.SetTop(dot, rnd.NextDouble() * screenH);
-                var move = new TranslateTransform();
-                dot.RenderTransform = move;
-                bokeh.Children.Add(dot);
-
-                var duration = TimeSpan.FromSeconds(7 + rnd.NextDouble() * 7);
-                var begin = TimeSpan.FromSeconds(0.3 + rnd.NextDouble() * 1.6);
-                var drift = 30 + depth * 140;
-                move.BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(0, drift * (rnd.NextDouble() < 0.7 ? 1 : -1), duration)
-                {
-                    BeginTime = begin,
-                    AutoReverse = true,
-                    RepeatBehavior = RepeatBehavior.Forever,
-                    EasingFunction = new SineEase { EasingMode = EasingMode.EaseInOut }
-                });
-                move.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(0, -drift * 0.6, duration)
-                {
-                    BeginTime = begin,
-                    AutoReverse = true,
-                    RepeatBehavior = RepeatBehavior.Forever,
-                    EasingFunction = new SineEase { EasingMode = EasingMode.EaseInOut }
-                });
-                var peak = 0.15 + (1 - depth) * 0.25 + rnd.NextDouble() * 0.35;
-                var twinkle = new DoubleAnimationUsingKeyFrames { BeginTime = begin, RepeatBehavior = RepeatBehavior.Forever, Duration = TimeSpan.FromSeconds(2.5 + rnd.NextDouble() * 3) };
-                twinkle.KeyFrames.Add(new LinearDoubleKeyFrame(peak * 0.35, KeyTime.FromPercent(0)));
-                twinkle.KeyFrames.Add(new SplineDoubleKeyFrame(peak, KeyTime.FromPercent(0.5), new KeySpline(0.4, 0, 0.6, 1)));
-                twinkle.KeyFrames.Add(new SplineDoubleKeyFrame(peak * 0.35, KeyTime.FromPercent(1), new KeySpline(0.4, 0, 0.6, 1)));
-                dot.BeginAnimation(UIElement.OpacityProperty, twinkle);
-            }
-
-            // Centre: logo with a soft halo, wordmark below.
+            // Pure black, the logo (with its own wordmark), a small loading ring underneath.
+            var root = new Grid { Background = Brushes.Black };
             var center = new StackPanel { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
             root.Children.Add(center);
 
-            var logoHost = new Grid { Width = 190, Height = 190, HorizontalAlignment = HorizontalAlignment.Center, Opacity = 0, RenderTransformOrigin = new Point(0.5, 0.5) };
-            var logoScale = new ScaleTransform(0.9, 0.9);
+            var logoHost = new Grid { Opacity = 0, RenderTransformOrigin = new Point(0.5, 0.5) };
+            var logoScale = new ScaleTransform(0.94, 0.94);
             logoHost.RenderTransform = logoScale;
-
-            var halo = new Ellipse
-            {
-                Width = 420,
-                Height = 420,
-                Margin = new Thickness(-115),
-                Fill = new RadialGradientBrush(Color.FromArgb(70, 255, 240, 215), Color.FromArgb(0, 255, 240, 215))
-            };
-            logoHost.Children.Add(halo);
-
-            var logoPath = System.IO.Path.Combine(ThemeDir, "Images", "applogo_clean.png");
+            var logoPath = System.IO.Path.Combine(ThemeDir, "Images", "applogo_full.png");
             if (File.Exists(logoPath))
             {
                 var bmp = new BitmapImage();
@@ -293,38 +176,35 @@ namespace Playnite.FullscreenApp.Boot
                 bmp.UriSource = new Uri(logoPath);
                 bmp.EndInit();
                 bmp.Freeze();
-                var logo = new Image { Source = bmp, Stretch = Stretch.Uniform };
+                var logo = new Image { Source = bmp, Stretch = Stretch.Uniform, Height = 150 };
                 RenderOptions.SetBitmapScalingMode(logo, BitmapScalingMode.HighQuality);
-                logo.Effect = new DropShadowEffect { Color = Color.FromRgb(0xFF, 0xF1, 0xDC), BlurRadius = 40, ShadowDepth = 0, Opacity = 0.75 };
                 logoHost.Children.Add(logo);
             }
 
             center.Children.Add(logoHost);
 
-            var font = new FontFamily(new Uri("pack://application:,,,/Playnite.FullscreenApp;component/"), "./Fonts/#Noto Sans Light, Segoe UI Light");
-            var title = new TextBlock
+            // loading ring: an arc that spins
+            var ring = new Grid { Width = 44, Height = 44, Margin = new Thickness(0, 56, 0, 0), Opacity = 0, RenderTransformOrigin = new Point(0.5, 0.5) };
+            var rot = new RotateTransform(0);
+            ring.RenderTransform = rot;
+            ring.Children.Add(new Ellipse { Stroke = new SolidColorBrush(Color.FromArgb(0x30, 255, 255, 255)), StrokeThickness = 3 });
+            var arc = new System.Windows.Shapes.Path
             {
-                Text = "Nexus OS",
-                FontFamily = font,
-                FontSize = 40,
-                Foreground = Brushes.White,
-                HorizontalAlignment = HorizontalAlignment.Center,
-                Margin = new Thickness(0, 40, 0, 0),
-                Opacity = 0
+                Stroke = Brushes.White,
+                StrokeThickness = 3,
+                StrokeStartLineCap = PenLineCap.Round,
+                StrokeEndLineCap = PenLineCap.Round,
+                Data = Geometry.Parse("M 22,1.5 A 20.5,20.5 0 0 1 42.5,22")
             };
-            center.Children.Add(title);
+            ring.Children.Add(arc);
+            center.Children.Add(ring);
 
-            // Timeline: logo appears with the motif, then breathes slowly.
             var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
-            var logoIn = TimeSpan.FromSeconds(0.4);
-            logoHost.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromSeconds(1.2)) { BeginTime = logoIn, EasingFunction = ease });
-            var breathe = new DoubleAnimationUsingKeyFrames { BeginTime = logoIn, RepeatBehavior = RepeatBehavior.Forever };
-            breathe.KeyFrames.Add(new SplineDoubleKeyFrame(1.0, KeyTime.FromTimeSpan(TimeSpan.FromSeconds(1.4)), new KeySpline(0.2, 0, 0.2, 1)));
-            breathe.KeyFrames.Add(new SplineDoubleKeyFrame(1.04, KeyTime.FromTimeSpan(TimeSpan.FromSeconds(2.65)), new KeySpline(0.4, 0, 0.6, 1)));
-            breathe.KeyFrames.Add(new SplineDoubleKeyFrame(1.0, KeyTime.FromTimeSpan(TimeSpan.FromSeconds(3.9)), new KeySpline(0.4, 0, 0.6, 1)));
-            logoScale.BeginAnimation(ScaleTransform.ScaleXProperty, breathe);
-            logoScale.BeginAnimation(ScaleTransform.ScaleYProperty, breathe);
-            title.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromSeconds(1.0)) { BeginTime = TimeSpan.FromSeconds(1.3), EasingFunction = ease });
+            logoHost.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromSeconds(1.0)) { BeginTime = TimeSpan.FromSeconds(0.3), EasingFunction = ease });
+            logoScale.BeginAnimation(ScaleTransform.ScaleXProperty, new DoubleAnimation(0.94, 1, TimeSpan.FromSeconds(2.2)) { BeginTime = TimeSpan.FromSeconds(0.3), EasingFunction = ease });
+            logoScale.BeginAnimation(ScaleTransform.ScaleYProperty, new DoubleAnimation(0.94, 1, TimeSpan.FromSeconds(2.2)) { BeginTime = TimeSpan.FromSeconds(0.3), EasingFunction = ease });
+            ring.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromSeconds(0.7)) { BeginTime = TimeSpan.FromSeconds(1.1), EasingFunction = ease });
+            rot.BeginAnimation(RotateTransform.AngleProperty, new DoubleAnimation(0, 360, TimeSpan.FromSeconds(1.15)) { RepeatBehavior = RepeatBehavior.Forever });
 
             w.Content = root;
             return w;
