@@ -1,4 +1,4 @@
-<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
                     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -11,7 +11,7 @@
         with a ring + round "..." button, activity cards row at the bottom.
     -->
 
-    <FontFamily x:Key="PsIconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+    <FontFamily x:Key="PsIconFont">/Fonts/MaterialIconsRound-Regular.otf#Material Icons Round</FontFamily>
     <SolidColorBrush x:Key="PsSecondaryText" Color="#FFA2A6B2" />
 
     <Style x:Key="PsHeaderIconButton" TargetType="ButtonEx">
@@ -286,7 +286,7 @@
 
                                     <ButtonEx x:Name="PART_ButtonNotifications">
                                         <Grid>
-                                            <TextBlock Text="&#xEA8F;" FontFamily="{StaticResource PsIconFont}" FontSize="28" Foreground="White" />
+                                            <TextBlock Text="&#xE7F4;" FontFamily="{StaticResource PsIconFont}" FontSize="34" Foreground="White" />
                                             <Ellipse Width="10" Height="10" Fill="#FF2D8CFF" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-2,-4,0" />
                                         </Grid>
                                         <ButtonEx.Style>
@@ -300,21 +300,21 @@
                                         </ButtonEx.Style>
                                     </ButtonEx>
                                     <ButtonEx x:Name="PART_ButtonProgramUpdate" Style="{StaticResource PsHeaderIconButton}">
-                                        <TextBlock Text="&#xE896;" FontFamily="{StaticResource PsIconFont}" FontSize="28" Foreground="White" />
+                                        <TextBlock Text="&#xF090;" FontFamily="{StaticResource PsIconFont}" FontSize="34" Foreground="White" />
                                     </ButtonEx>
                                     <ButtonEx x:Name="PART_ButtonSearch" Style="{StaticResource PsHeaderIconButton}">
-                                        <TextBlock Text="&#xE721;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
+                                        <TextBlock Text="&#xE8B6;" FontFamily="{StaticResource PsIconFont}" FontSize="36" Foreground="White" />
                                     </ButtonEx>
                                     <ButtonEx x:Name="PART_ButtonFilter" Style="{StaticResource PsHeaderIconButton}">
-                                        <TextBlock Text="&#xE71C;" FontFamily="{StaticResource PsIconFont}" FontSize="28" Foreground="White" />
+                                        <TextBlock Text="&#xE152;" FontFamily="{StaticResource PsIconFont}" FontSize="34" Foreground="White" />
                                     </ButtonEx>
                                     <ButtonEx x:Name="PART_ButtonMainMenu" Style="{StaticResource PsHeaderIconButton}">
-                                        <TextBlock Text="&#xE713;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
+                                        <TextBlock Text="&#xE8B8;" FontFamily="{StaticResource PsIconFont}" FontSize="36" Foreground="White" />
                                     </ButtonEx>
                                     <!-- Nexus OS game mode (HP performance / max fan) -->
                                     <ButtonEx x:Name="PART_ButtonGameMode" Style="{StaticResource PsHeaderIconButton}">
                                         <Grid>
-                                            <TextBlock Text="&#xE945;" FontFamily="{StaticResource PsIconFont}" FontSize="28" Foreground="White" />
+                                            <TextBlock Text="&#xEA0B;" FontFamily="{StaticResource PsIconFont}" FontSize="34" Foreground="White" />
                                             <Ellipse x:Name="PART_GameModeDot" Width="10" Height="10" Fill="#FF2ECC71"
                                                      HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-6,-4" Visibility="Collapsed" />
                                         </Grid>
@@ -440,7 +440,7 @@
                                           Content="{DynamicResource LOCInstallGame}" />
                                 <ButtonEx x:Name="PART_ButtonGameOptions" Style="{StaticResource PsRoundButton}"
                                           Margin="10,0,0,0" VerticalAlignment="Center">
-                                    <TextBlock Text="&#xE712;" FontFamily="{StaticResource PsIconFont}" FontSize="26" Foreground="White" />
+                                    <TextBlock Text="&#xE5D3;" FontFamily="{StaticResource PsIconFont}" FontSize="26" Foreground="White" />
                                 </ButtonEx>
                             </StackPanel>
 
@@ -452,7 +452,7 @@
                                 <StackPanel x:Name="NexusActivityCards" Orientation="Horizontal">
                                     <Border Style="{StaticResource PsCard}" Width="380">
                                         <DockPanel>
-                                            <TextBlock DockPanel.Dock="Top" Text="&#xE916;" FontFamily="{StaticResource PsIconFont}"
+                                            <TextBlock DockPanel.Dock="Top" Text="&#xE425;" FontFamily="{StaticResource PsIconFont}"
                                                        FontSize="30" Foreground="White" />
                                             <StackPanel VerticalAlignment="Bottom">
                                                 <TextBlock Style="{StaticResource PsCardLabel}" Text="{DynamicResource LOCTimePlayed}" />
@@ -463,7 +463,7 @@
                                     </Border>
                                     <Border Style="{StaticResource PsCard}" Width="380" Margin="16,0,0,0">
                                         <DockPanel>
-                                            <TextBlock DockPanel.Dock="Top" Text="&#xE787;" FontFamily="{StaticResource PsIconFont}"
+                                            <TextBlock DockPanel.Dock="Top" Text="&#xE878;" FontFamily="{StaticResource PsIconFont}"
                                                        FontSize="30" Foreground="White" />
                                             <StackPanel VerticalAlignment="Bottom">
                                                 <TextBlock Style="{StaticResource PsCardLabel}" Text="{DynamicResource LOCLastPlayed}" />
@@ -475,7 +475,7 @@
                                     <Border Style="{StaticResource PsCard}" Width="380" Margin="16,0,0,0">
                                         <DockPanel>
                                             <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Height="34">
-                                                <TextBlock Text="&#xE735;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="#FFE9C46A" VerticalAlignment="Center" />
+                                                <TextBlock Text="&#xE838;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="#FFE9C46A" VerticalAlignment="Center" />
                                                 <StackPanel x:Name="NexusAchIcons" Orientation="Horizontal" Margin="14,0,0,0" VerticalAlignment="Center" />
                                             </StackPanel>
                                             <StackPanel VerticalAlignment="Bottom">
@@ -570,28 +570,28 @@
                                                 </Style>
                                             </StackPanel.Resources>
                                             <ButtonEx x:Name="NexusCcHome" Tag="Главная">
-                                                <TextBlock Text="&#xE80F;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
+                                                <TextBlock Text="&#xE88A;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
                                             </ButtonEx>
                                             <ButtonEx x:Name="NexusCcNotifications" Tag="Уведомления">
-                                                <TextBlock Text="&#xEA8F;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
+                                                <TextBlock Text="&#xE7F4;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
                                             </ButtonEx>
                                             <ButtonEx x:Name="NexusCcGameMode" Tag="Игровой режим">
-                                                <TextBlock Text="&#xE945;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
+                                                <TextBlock Text="&#xEA0B;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
                                             </ButtonEx>
                                             <ButtonEx x:Name="NexusCcFan" Tag="Вентиляторы">
-                                                <TextBlock Text="&#xE9CA;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
+                                                <TextBlock Text="&#xE9E4;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
                                             </ButtonEx>
                                             <ButtonEx x:Name="NexusCcSearch" Tag="Поиск">
-                                                <TextBlock Text="&#xE721;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
+                                                <TextBlock Text="&#xE8B6;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
                                             </ButtonEx>
                                             <ButtonEx x:Name="NexusCcStore" Tag="Магазин">
-                                                <TextBlock Text="&#xE719;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
+                                                <TextBlock Text="&#xEA12;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
                                             </ButtonEx>
                                             <ButtonEx x:Name="NexusCcSettings" Tag="Настройки">
-                                                <TextBlock Text="&#xE713;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
+                                                <TextBlock Text="&#xE8B8;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
                                             </ButtonEx>
                                             <ButtonEx x:Name="NexusCcPower" Tag="Питание">
-                                                <TextBlock Text="&#xE7E8;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
+                                                <TextBlock Text="&#xE8AC;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
                                             </ButtonEx>
                                         </StackPanel>
                                     </StackPanel>

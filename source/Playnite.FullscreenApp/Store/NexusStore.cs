@@ -40,6 +40,26 @@ namespace Playnite.FullscreenApp.Store
     /// Store: only big-budget (AAA) games from Steam. Library: games from every connected launcher,
     /// installed or just owned. Downloads and updates run inside the app (SteamInstaller).
     /// </summary>
+    internal static class ScrollAnim
+    {
+        public static readonly DependencyProperty VProperty = DependencyProperty.RegisterAttached("V", typeof(double), typeof(ScrollAnim),
+            new PropertyMetadata(0.0, (d, e) => (d as ScrollViewer)?.ScrollToVerticalOffset((double)e.NewValue)));
+        public static readonly DependencyProperty HProperty = DependencyProperty.RegisterAttached("H", typeof(double), typeof(ScrollAnim),
+            new PropertyMetadata(0.0, (d, e) => (d as ScrollViewer)?.ScrollToHorizontalOffset((double)e.NewValue)));
+
+        private static System.Windows.Media.Animation.DoubleAnimation Make(double from, double to)
+        {
+            return new System.Windows.Media.Animation.DoubleAnimation(from, to, TimeSpan.FromMilliseconds(300))
+            {
+                EasingFunction = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut }
+            };
+        }
+
+        public static void Vertical(ScrollViewer sv, double to) => sv.BeginAnimation(VProperty, Make(sv.VerticalOffset, to));
+
+        public static void Horizontal(ScrollViewer sv, double to) => sv.BeginAnimation(HProperty, Make(sv.HorizontalOffset, to));
+    }
+
     public class NexusStore : Grid
     {
         private static readonly ILogger logger = LogManager.GetLogger();
@@ -60,7 +80,7 @@ namespace Playnite.FullscreenApp.Store
         private static readonly Brush Secondary = new SolidColorBrush(Color.FromRgb(0xB4, 0xB8, 0xC2));
         private static readonly Brush TileBg = new SolidColorBrush(Color.FromRgb(0x1B, 0x1D, 0x25));
         private static FontFamily Font(string key) => Application.Current.TryFindResource(key) as FontFamily ?? new FontFamily("Segoe UI");
-        private static readonly FontFamily Icons = new FontFamily("Segoe Fluent Icons, Segoe MDL2 Assets");
+        private static FontFamily Icons => Font("FontMaterial");
         private const double Left = 172;
 
         private readonly ScrollViewer scroll = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Hidden, Focusable = false };
@@ -133,7 +153,13 @@ namespace Playnite.FullscreenApp.Store
         {
             focusTemplate = focusTemplate ?? (ControlTemplate)XamlReader.Parse(FocusTemplate);
             var btn = new Button { Content = content, Template = focusTemplate, Tag = new CornerRadius(ringRadius + 6), Background = Brushes.Transparent, BorderThickness = new Thickness(0), FocusVisualStyle = null, Padding = new Thickness(0) };
-            btn.GotKeyboardFocus += (_, __) => btn.BringIntoView(new Rect(-40, -40, btn.ActualWidth + 80, btn.ActualHeight + 80));
+            // own animated scrolling instead of the framework's instant jump
+            btn.RequestBringIntoView += (_, e) => { e.Handled = true; SmoothReveal(btn); };
+            btn.GotKeyboardFocus += (_, e) =>
+            {
+                if (e.OldFocus is Button) Playnite.FullscreenApp.FullscreenApplication.PlayNavigateSound();
+                SmoothReveal(btn);
+            };
             btn.MouseEnter += (_, __) => { if (!(Keyboard.FocusedElement is TextBox) && btn.IsVisible) btn.Focus(); };
             return btn;
         }
@@ -196,6 +222,42 @@ namespace Playnite.FullscreenApp.Store
         private string catGenre;          // Steam tag id, null = all
         private int catCollection = -1;   // index into Collections, -1 = none
 
+        private static void SmoothReveal(FrameworkElement el)
+        {
+            for (DependencyObject p = VisualTreeHelper.GetParent(el); p != null; p = VisualTreeHelper.GetParent(p))
+            {
+                var sv = p as ScrollViewer;
+                var content = sv?.Content as FrameworkElement;
+                if (content == null) continue;
+                Rect r;
+                try { r = el.TransformToAncestor(content).TransformBounds(new Rect(0, 0, el.ActualWidth, el.ActualHeight)); }
+                catch { continue; }
+                var pad = sv.Tag is Thickness t ? t : new Thickness(40, 24, 90, 24);
+                if (sv.ScrollableHeight > 0)
+                {
+                    var off = sv.VerticalOffset;
+                    var vh = sv.ViewportHeight;
+                    var target = off;
+                    if (r.Top < off + pad.Top) target = r.Top - pad.Top;
+                    else if (r.Bottom > off + vh - pad.Bottom) target = r.Bottom - vh + pad.Bottom;
+                    if (r.Bottom < vh - pad.Bottom) target = 0;   // fits on the first screen: show the page from its top
+                    target = Math.Max(0, Math.Min(sv.ScrollableHeight, target));
+                    if (Math.Abs(target - off) > 1) ScrollAnim.Vertical(sv, target);
+                }
+
+                if (sv.ScrollableWidth > 0)
+                {
+                    var off = sv.HorizontalOffset;
+                    var vw = sv.ViewportWidth;
+                    var target = off;
+                    if (r.Left < off + pad.Left) target = r.Left - pad.Left;
+                    else if (r.Right > off + vw - pad.Right) target = r.Right - vw + pad.Right;
+                    target = Math.Max(0, Math.Min(sv.ScrollableWidth, target));
+                    if (Math.Abs(target - off) > 1) ScrollAnim.Horizontal(sv, target);
+                }
+            }
+        }
+
         private static string[] StoreTabs = { "Новое", "Скидки", "Каталог" };
         private static string[] LibraryTabs = { "Установлено", "Ваша коллекция", "Лаунчеры" };
 
@@ -205,12 +267,13 @@ namespace Playnite.FullscreenApp.Store
             Background = PageBg;
             KeyboardNavigation.SetDirectionalNavigation(content, KeyboardNavigationMode.Contained);
             scroll.Content = content;
+            scroll.Tag = new Thickness(40, 250, 90, 150);
             Children.Add(scroll);
 
             // header (fixed): icon box, title, tabs, right icons - like the PlayStation Store header
             header.Background = new LinearGradientBrush(new GradientStopCollection { new GradientStop(Color.FromRgb(0x0C, 0x0D, 0x12), 0), new GradientStop(Color.FromRgb(0x0C, 0x0D, 0x12), 0.78), new GradientStop(Color.FromArgb(0, 0x0C, 0x0D, 0x12), 1) }, new Point(0.5, 0), new Point(0.5, 1));
             var box = new Border { Width = 80, Height = 80, CornerRadius = new CornerRadius(12), Background = new SolidColorBrush(Color.FromRgb(0x15, 0x17, 0x1D)), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(48, 48, 0, 0) };
-            iconGlyph = new TextBlock { Text = "", FontFamily = Icons, FontSize = 38, Foreground = new SolidColorBrush(Color.FromRgb(0x4D, 0x9B, 0xFF)), HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+            iconGlyph = new TextBlock { Text = "\uEA12", FontFamily = Icons, FontSize = 38, Foreground = new SolidColorBrush(Color.FromRgb(0x4D, 0x9B, 0xFF)), HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
             box.Child = iconGlyph;
             title = T("Магазин Nexus", 32, "FontNotoLight");
             title.HorizontalAlignment = HorizontalAlignment.Left;
@@ -238,8 +301,8 @@ namespace Playnite.FullscreenApp.Store
                 }
             };
             right.Children.Add(new Border { Child = search, Margin = new Thickness(0, 0, 18, 0) });
-            right.Children.Add(HeaderIcon("", ToggleSearch));
-            right.Children.Add(HeaderIcon("", () => SetMode(mode == Mode.Store ? Mode.Library : Mode.Store)));
+            right.Children.Add(HeaderIcon("\uE8B6", ToggleSearch));
+            right.Children.Add(HeaderIcon("\uE02F", () => SetMode(mode == Mode.Store ? Mode.Library : Mode.Store)));
             header.Children.Add(right);
             Children.Add(header);
 
@@ -248,7 +311,7 @@ namespace Playnite.FullscreenApp.Store
             stripBar = new Border { Height = 4, Width = 0, CornerRadius = new CornerRadius(2), Background = Brushes.White, HorizontalAlignment = HorizontalAlignment.Left };
             var barHost = new Border { Width = 340, Height = 4, CornerRadius = new CornerRadius(2), Background = new SolidColorBrush(Color.FromArgb(0x33, 255, 255, 255)), Child = stripBar, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(22, 0, 0, 0) };
             var sp = new StackPanel { Orientation = Orientation.Horizontal };
-            sp.Children.Add(new TextBlock { Text = "", FontFamily = Icons, FontSize = 24, Foreground = Brushes.White, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 14, 0) });
+            sp.Children.Add(new TextBlock { Text = "\uF090", FontFamily = Icons, FontSize = 24, Foreground = Brushes.White, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 14, 0) });
             sp.Children.Add(stripText);
             sp.Children.Add(barHost);
             strip = new Border { Child = sp, Visibility = Visibility.Collapsed, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(Left, 0, 0, 30), Padding = new Thickness(22, 14, 26, 14), CornerRadius = new CornerRadius(12), Background = new SolidColorBrush(Color.FromArgb(0xF0, 0x24, 0x26, 0x2C)) };
@@ -273,6 +336,23 @@ namespace Playnite.FullscreenApp.Store
             InputBindings.Add(new GameControllerInputBinding(back, GameControllerGesture.CancellationBinding));
             PreviewKeyDown += (_, e) =>
             {
+                if (page.Visibility != Visibility.Visible && Keyboard.FocusedElement is Button fb)
+                {
+                    if (e.Key == Key.Up && IsInside(fb, content))
+                    {
+                        if (!fb.MoveFocus(new TraversalRequest(FocusNavigationDirection.Up)) && tabs.Count > tab) tabs[tab].Focus();
+                        e.Handled = true;
+                        return;
+                    }
+
+                    if (e.Key == Key.Down && tabs.Contains(fb))
+                    {
+                        FocusFirst();
+                        e.Handled = true;
+                        return;
+                    }
+                }
+
                 if (e.Key == Key.Escape || (e.Key == Key.Back && !(Keyboard.FocusedElement is TextBox)))
                 {
                     Back();
@@ -337,7 +417,7 @@ namespace Playnite.FullscreenApp.Store
         {
             mode = m;
             title.Text = m == Mode.Store ? "Магазин Nexus" : "Игровая библиотека";
-            iconGlyph.Text = m == Mode.Store ? "" : "";
+            iconGlyph.Text = m == Mode.Store ? "\uEA12" : "\uE02F";
             iconGlyph.Foreground = m == Mode.Store ? new SolidColorBrush(Color.FromRgb(0x4D, 0x9B, 0xFF)) : Brushes.White;
             RebuildTabs();
             ShowTab(0);
@@ -397,6 +477,12 @@ namespace Playnite.FullscreenApp.Store
             {
                 CloseRequested?.Invoke();
             }
+        }
+
+        private static bool IsInside(DependencyObject el, DependencyObject root)
+        {
+            for (var p = el; p != null; p = VisualTreeHelper.GetParent(p)) if (p == root) return true;
+            return false;
         }
 
         private static IEnumerable<T> Descendants<T>(DependencyObject root) where T : DependencyObject
@@ -503,8 +589,18 @@ namespace Playnite.FullscreenApp.Store
             var h = Math.Round(w * 1.5);
             var img = new Image { Width = w, Height = h, Stretch = Stretch.UniformToFill };
             RenderOptions.SetBitmapScalingMode(img, BitmapScalingMode.HighQuality);
-            Load(img, Art(it.Id, "library_600x900.jpg"), it.Header);
-            var btn = Focusable(Card(WithBadges(img, it), w, h, 14), 14);
+            var backdrop = new Image { Width = w, Height = h, Stretch = Stretch.UniformToFill, Opacity = 0.6, Effect = new System.Windows.Media.Effects.BlurEffect { Radius = 26 }, Visibility = Visibility.Collapsed };
+            var stack = new Grid();
+            stack.Children.Add(backdrop);
+            stack.Children.Add(img);
+            Load(img, Art(it.Id, "library_600x900.jpg"), null, 0, () =>
+            {
+                img.Stretch = Stretch.Uniform;
+                backdrop.Visibility = Visibility.Visible;
+                Load(backdrop, it.Header, null);
+                Load(img, it.Header, null);
+            });
+            var btn = Focusable(Card(WithBadges(stack, it), w, h, 14), 14);
             btn.DataContext = it;
             btn.Click += (_, __) => OpenPage(it);
             var col = new StackPanel { Width = w, Margin = new Thickness(0, 0, Gap, 40) };
@@ -905,7 +1001,7 @@ namespace Playnite.FullscreenApp.Store
             cell.Children.Add(info);
             if (sub != null && sub.Kind == InstallKind.UpdateAvailable)
             {
-                cell.Children.Add(new TextBlock { Text = "", FontFamily = Icons, FontSize = 24, Foreground = Brushes.White, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 12, 12, 0) });
+                cell.Children.Add(new TextBlock { Text = "\uE876", FontFamily = Icons, FontSize = 24, Foreground = Brushes.White, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 12, 12, 0) });
             }
 
             var tile = Focusable(cell, 4);
@@ -1055,7 +1151,7 @@ namespace Playnite.FullscreenApp.Store
             pageMainText.VerticalAlignment = VerticalAlignment.Center;
             pageMain = Focusable(new Border { Width = 340, Height = 68, CornerRadius = new CornerRadius(34), Background = Brushes.White, Child = pageMainText }, 38);
             pageMain.Click += (_, __) => OnMainClicked();
-            var moreGlyph = new TextBlock { Text = "", FontFamily = Icons, FontSize = 26, Foreground = Brushes.White, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+            var moreGlyph = new TextBlock { Text = "\uE5D3", FontFamily = Icons, FontSize = 26, Foreground = Brushes.White, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
             pageMore = Focusable(new Border { Width = 68, Height = 68, CornerRadius = new CornerRadius(34), Background = new SolidColorBrush(Color.FromArgb(0x40, 255, 255, 255)), Child = moreGlyph }, 38);
             pageMore.Margin = new Thickness(14, 0, 0, 0);
             pageMore.Click += (_, __) => { if (current != null) OpenUrl("https://store.steampowered.com/app/" + current.Id); };
@@ -1086,6 +1182,7 @@ namespace Playnite.FullscreenApp.Store
             pageStack.Children.Add(block);
             topShade = new Border { Height = 150, VerticalAlignment = VerticalAlignment.Top, IsHitTestVisible = false, Visibility = Visibility.Collapsed, Background = new LinearGradientBrush(new GradientStopCollection { new GradientStop(Color.FromArgb(0xEE, 0x0C, 0x0D, 0x12), 0), new GradientStop(Color.FromArgb(0, 0x0C, 0x0D, 0x12), 1) }, new Point(0.5, 0), new Point(0.5, 1)) };
             pageScroll.Content = pageStack;
+            pageScroll.Tag = new Thickness(40, 140, 90, 110);
             pageScroll.ScrollChanged += (_, e) => { if (topShade != null) topShade.Visibility = pageScroll.VerticalOffset > 40 ? Visibility.Visible : Visibility.Collapsed; };
             page.Children.Add(pageScroll);
             page.Children.Add(topShade);
