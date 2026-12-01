@@ -188,6 +188,14 @@ namespace Playnite.FullscreenApp.Store
                     if (fallback != null) Load(img, fallback, null, decode, failed);
                     else failed?.Invoke();
                 };
+                var target = img.Opacity;
+                if (target >= 0.5 && bmp.IsDownloading)
+                {
+                    // pictures arrive with a soft fade instead of popping in
+                    img.Opacity = 0;
+                    bmp.DownloadCompleted += (_, __) => img.BeginAnimation(OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(0, target, TimeSpan.FromMilliseconds(500)) { EasingFunction = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut } });
+                }
+
                 img.Source = bmp;
             }
             catch
@@ -360,8 +368,6 @@ namespace Playnite.FullscreenApp.Store
             InputBindings.Add(new GameControllerInputBinding(back, GameControllerGesture.CancellationBinding));
             InputBindings.Add(new GameControllerInputBinding(new RelayCommand(() => StepTab(-1)), ControllerInput.LeftShoulder));
             InputBindings.Add(new GameControllerInputBinding(new RelayCommand(() => StepTab(1)), ControllerInput.RightShoulder));
-            InputBindings.Add(new KeyBinding(new RelayCommand(() => StepTab(-1)), Key.PageUp, ModifierKeys.None));
-            InputBindings.Add(new KeyBinding(new RelayCommand(() => StepTab(1)), Key.PageDown, ModifierKeys.None));
             PreviewKeyDown += (_, e) =>
             {
                 if (page.Visibility != Visibility.Visible && Keyboard.FocusedElement is Button fb)
@@ -761,6 +767,17 @@ namespace Playnite.FullscreenApp.Store
             return box;
         }
 
+        /// <summary>Eased (many-stop) fade from the art into the page colour: no visible band where it starts or ends.</summary>
+        private static Brush SoftFade()
+        {
+            var c = new GradientStopCollection();
+            double[][] k = { new[] { 0.26, 0 }, new[] { 0.36, 0.05 }, new[] { 0.46, 0.16 }, new[] { 0.56, 0.34 }, new[] { 0.66, 0.58 }, new[] { 0.76, 0.8 }, new[] { 0.86, 0.94 }, new[] { 0.94, 1 } };
+            foreach (var x in k) c.Add(new GradientStop(Color.FromArgb((byte)(x[1] * 255), 0x0C, 0x0D, 0x12), x[0]));
+            var b = new LinearGradientBrush(c, new Point(0.5, 0), new Point(0.5, 1));
+            b.Freeze();
+            return b;
+        }
+
         private static readonly Color PageCol = Color.FromRgb(0x0C, 0x0D, 0x12);
 
         /// <summary>Wraps a horizontal scroller: tiles cut off at an edge dissolve into the page instead of ending abruptly.</summary>
@@ -895,7 +912,7 @@ namespace Playnite.FullscreenApp.Store
             Load(art, Art(item.Id, "library_hero.jpg"), item.Header);
             host.Children.Add(art);
             host.Children.Add(new Border { Background = new LinearGradientBrush(new GradientStopCollection { new GradientStop(Color.FromArgb(0xB8, 0x0C, 0x0D, 0x12), 0), new GradientStop(Color.FromArgb(0x30, 0x0C, 0x0D, 0x12), 0.45), new GradientStop(Color.FromArgb(0, 0x0C, 0x0D, 0x12), 0.8) }, new Point(0, 0.5), new Point(1, 0.5)) });
-            host.Children.Add(new Border { Background = new LinearGradientBrush(new GradientStopCollection { new GradientStop(Color.FromArgb(0, 0x0C, 0x0D, 0x12), 0.38), new GradientStop(Color.FromRgb(0x0C, 0x0D, 0x12), 0.78) }, new Point(0.5, 0), new Point(0.5, 1)) });
+            host.Children.Add(new Border { Background = SoftFade() });
             var info = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(Left, 0, 0, 60), Width = 760 };
             var logo = new Image { Stretch = Stretch.Uniform, HorizontalAlignment = HorizontalAlignment.Left, MaxWidth = 520, MaxHeight = 170 };
             Load(logo, Art(item.Id, "logo.png"), null);
@@ -1254,7 +1271,7 @@ namespace Playnite.FullscreenApp.Store
             var block = new Grid { Height = 800 };
             block.Children.Add(pageHero);
             block.Children.Add(new Border { Background = new LinearGradientBrush(new GradientStopCollection { new GradientStop(Color.FromArgb(0xA0, 0x0C, 0x0D, 0x12), 0), new GradientStop(Color.FromArgb(0, 0x0C, 0x0D, 0x12), 0.6) }, new Point(0, 0.5), new Point(1, 0.5)) });
-            block.Children.Add(new Border { Background = new LinearGradientBrush(new GradientStopCollection { new GradientStop(Color.FromArgb(0, 0x0C, 0x0D, 0x12), 0.36), new GradientStop(Color.FromRgb(0x0C, 0x0D, 0x12), 0.78) }, new Point(0.5, 0), new Point(0.5, 1)) });
+            block.Children.Add(new Border { Background = SoftFade() });
 
             var info = new Grid { VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(Left, 0, Left, 56) };
             info.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });

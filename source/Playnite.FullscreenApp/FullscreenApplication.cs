@@ -346,7 +346,7 @@ namespace Playnite.FullscreenApp
                         }
                     }
 
-                    GameController?.ProcessInputs();
+                    if (!Boot.BootScreen.Active) GameController?.ProcessInputs();
                     if (Audio?.AudioInitialized == true)
                     {
                         if (!Audio.AudioClosed &&

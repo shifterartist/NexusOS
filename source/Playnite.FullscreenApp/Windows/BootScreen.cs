@@ -28,6 +28,8 @@ namespace Playnite.FullscreenApp.Boot
         private static readonly TimeSpan MinimumDuration = TimeSpan.FromSeconds(3.6);
         private static readonly ManualResetEventSlim ready = new ManualResetEventSlim(false);
         private static int closing;
+        /// <summary>True while the boot screen covers the app: controller input is ignored then.</summary>
+        public static volatile bool Active;
 
         private static string ThemeDir => System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Themes", "Fullscreen", "Default");
 
@@ -38,6 +40,7 @@ namespace Playnite.FullscreenApp.Boot
                 return;
             }
 
+            Active = true;
             thread = new Thread(Run) { IsBackground = true, Name = "NexusBootScreen" };
             thread.SetApartmentState(ApartmentState.STA);
             thread.Start();
@@ -66,6 +69,7 @@ namespace Playnite.FullscreenApp.Boot
                     };
                     fade.Completed += (___, ____) =>
                     {
+                        Active = false;
                         window.Close();
                         // Let the boot sound finish (it is longer than the intro), then end the thread.
                         if (player == null)
@@ -105,6 +109,7 @@ namespace Playnite.FullscreenApp.Boot
             catch
             {
                 // Never block startup because of the intro.
+                Active = false;
                 ready.Set();
                 return;
             }

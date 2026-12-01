@@ -534,6 +534,9 @@ namespace Playnite.FullscreenApp.Controls.Views
                 tabGames.MouseLeftButtonUp += (_, __) => { if (nexusStore.IsVisible) CloseStore(); };
             }
 
+            // L2 / R2 switch the top-bar tabs: left = Games, right = Store
+            InputBindings.Add(new GameControllerInputBinding(new RelayCommand(() => { if (nexusStore.IsVisible) CloseStore(); }), ControllerInput.TriggerLeft));
+            InputBindings.Add(new GameControllerInputBinding(new RelayCommand(() => { if (!nexusStore.IsVisible) OpenStore(false); }), ControllerInput.TriggerRight));
             InputBindings.Add(new KeyBinding(new RelayCommand(() => OpenStore(false)), Key.F4, ModifierKeys.None));
             InputBindings.Add(new KeyBinding(new RelayCommand(() => OpenStore(true)), Key.F5, ModifierKeys.None));
         }
