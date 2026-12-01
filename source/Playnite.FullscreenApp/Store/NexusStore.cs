@@ -429,7 +429,9 @@ namespace Playnite.FullscreenApp.Store
             var size = TileSize(shape);
             bool square = shape == Shape.Big || shape == Shape.Grid;
             var img = new Image { Width = size.Width, Height = size.Height, Stretch = Stretch.UniformToFill };
-            Load(img, square ? Art(it.Id, "library_600x900.jpg") : it.Header, it.Header == HeaderArt(it.Id) ? null : HeaderArt(it.Id), (int)size.Width);
+            RenderOptions.SetBitmapScalingMode(img, BitmapScalingMode.HighQuality);
+            // portrait art for squares, 616x353 capsule for wide tiles (the 460px header was upscaled and looked soft)
+            Load(img, square ? Art(it.Id, "library_600x900.jpg") : Art(it.Id, "capsule_616x353.jpg"), it.Header);
             if (square) { img.Tag = null; }
             var cell = new Grid { Width = size.Width, Height = size.Height, Background = TileBg, ClipToBounds = true };
             cell.Children.Add(img);
@@ -507,9 +509,22 @@ namespace Playnite.FullscreenApp.Store
             content.Children.Add(Row("Что сейчас в тренде", top.Skip(8).Take(8), Shape.Hot));
             FocusFirst();
 
+            var owned = (LibraryProvider?.Invoke() ?? new List<LibraryEntry>()).Select(e => e.SteamId).Where(i => !string.IsNullOrEmpty(i)).ToList();
+            var recTask = Recommender.RecommendAsync(owned, top, 10);
+
             var newsList = await newsTask;
             if (my != loadVersion) return;
             if (newsList.Count > 0) content.Children.Add(Row("Новые релизы", newsList, Shape.Hot));
+            var recs = await recTask;
+            if (my != loadVersion) return;
+            if (recs.Count >= 4)
+            {
+                // the best pick for this user becomes the hero, the rest go to the "recommended" row
+                content.Children.RemoveAt(0);
+                content.Children.Insert(0, Hero(recs[0]));
+                content.Children.Insert(1, Row("Рекомендуем тебе", recs.Skip(1), Shape.Hot));
+                FocusFirst();
+            }
             var soonList = await soonTask;
             if (my != loadVersion) return;
             var comingSoon = soonList.Count >= 2 ? soonList : top.Skip(16).Take(8).ToList();
@@ -520,10 +535,13 @@ namespace Playnite.FullscreenApp.Store
         {
             var host = new Grid { Height = 760 };
             var art = new Image { Stretch = Stretch.UniformToFill, VerticalAlignment = VerticalAlignment.Top };
+            art.Stretch = Stretch.Uniform;
+            art.HorizontalAlignment = HorizontalAlignment.Stretch;
+            RenderOptions.SetBitmapScalingMode(art, BitmapScalingMode.HighQuality);
             Load(art, Art(item.Id, "library_hero.jpg"), item.Header);
             host.Children.Add(art);
-            host.Children.Add(new Border { Background = new LinearGradientBrush(new GradientStopCollection { new GradientStop(Color.FromArgb(0xEE, 0x0C, 0x0D, 0x12), 0), new GradientStop(Color.FromArgb(0x55, 0x0C, 0x0D, 0x12), 0.55), new GradientStop(Color.FromArgb(0, 0x0C, 0x0D, 0x12), 1) }, new Point(0, 0.5), new Point(1, 0.5)) });
-            host.Children.Add(new Border { Background = new LinearGradientBrush(new GradientStopCollection { new GradientStop(Color.FromArgb(0, 0x0C, 0x0D, 0x12), 0.55), new GradientStop(Color.FromRgb(0x0C, 0x0D, 0x12), 1) }, new Point(0.5, 0), new Point(0.5, 1)) });
+            host.Children.Add(new Border { Background = new LinearGradientBrush(new GradientStopCollection { new GradientStop(Color.FromArgb(0xB8, 0x0C, 0x0D, 0x12), 0), new GradientStop(Color.FromArgb(0x30, 0x0C, 0x0D, 0x12), 0.45), new GradientStop(Color.FromArgb(0, 0x0C, 0x0D, 0x12), 0.8) }, new Point(0, 0.5), new Point(1, 0.5)) });
+            host.Children.Add(new Border { Background = new LinearGradientBrush(new GradientStopCollection { new GradientStop(Color.FromArgb(0, 0x0C, 0x0D, 0x12), 0.38), new GradientStop(Color.FromRgb(0x0C, 0x0D, 0x12), 0.78) }, new Point(0.5, 0), new Point(0.5, 1)) });
             var info = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(Left, 0, 0, 60), Width = 760 };
             var logo = new Image { Stretch = Stretch.Uniform, HorizontalAlignment = HorizontalAlignment.Left, MaxWidth = 520, MaxHeight = 170 };
             Load(logo, Art(item.Id, "logo.png"), null);
@@ -626,9 +644,10 @@ namespace Playnite.FullscreenApp.Store
         private Button LibraryTile(LibraryEntry e)
         {
             var img = new Image { Width = 296, Height = 296, Stretch = Stretch.UniformToFill };
+            RenderOptions.SetBitmapScalingMode(img, BitmapScalingMode.HighQuality);
             var steam = !string.IsNullOrEmpty(e.SteamId);
-            if (!string.IsNullOrEmpty(e.CoverPath) && System.IO.File.Exists(e.CoverPath)) Load(img, new Uri(e.CoverPath).AbsoluteUri, steam ? Art(e.SteamId, "library_600x900.jpg") : null, 296);
-            else if (steam) Load(img, Art(e.SteamId, "library_600x900.jpg"), HeaderArt(e.SteamId), 296);
+            if (!string.IsNullOrEmpty(e.CoverPath) && System.IO.File.Exists(e.CoverPath)) Load(img, new Uri(e.CoverPath).AbsoluteUri, steam ? Art(e.SteamId, "library_600x900.jpg") : null);
+            else if (steam) Load(img, Art(e.SteamId, "library_600x900.jpg"), HeaderArt(e.SteamId));
             var cell = new Grid { Width = 296, Height = 296, Background = TileBg, ClipToBounds = true };
             cell.Children.Add(img);
             cell.Children.Add(new Border { VerticalAlignment = VerticalAlignment.Bottom, Height = 90, Background = new LinearGradientBrush(Color.FromArgb(0, 0, 0, 0), Color.FromArgb(0xEE, 0, 0, 0), 90), IsHitTestVisible = false });
