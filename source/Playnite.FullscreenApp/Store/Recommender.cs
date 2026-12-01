@@ -198,6 +198,18 @@ namespace Playnite.FullscreenApp.Store
             return string.Join(" ", w.Take(2)).Trim();
         }
 
+        /// <summary>Names/art for a hand-picked list of games (used by collections).</summary>
+        public static async Task<List<StoreItem>> ItemsAsync(IEnumerable<string> ids)
+        {
+            var list = ids.ToList();
+            await Ensure(list, 15000);
+            lock (gate)
+            {
+                return list.Where(id => infos.TryGetValue(id, out var i) && !string.IsNullOrEmpty(i.Name))
+                    .Select(id => new StoreItem { Id = id, Name = infos[id].Name, Image = infos[id].Header }).ToList();
+            }
+        }
+
         /// <param name="ownedSteamIds">games the user already has (excluded, and used to learn taste)</param>
         /// <param name="extra">AAA games from the live store charts (new/top) as additional candidates</param>
         public static async Task<List<StoreItem>> RecommendAsync(IEnumerable<string> ownedSteamIds, IEnumerable<StoreItem> extra, int take)

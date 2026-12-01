@@ -100,7 +100,7 @@ namespace Playnite.FullscreenApp
                 case "scroll":
                     {
                         var win = TopWindow();
-                        var target = Descendants<ScrollViewer>(win).Where(sv => sv.ScrollableHeight > 100).OrderByDescending(sv => sv.ScrollableHeight).FirstOrDefault();
+                        var target = Descendants<ScrollViewer>(win).Where(sv => sv.ScrollableHeight > 100).LastOrDefault();
                         if (target == null) return "no scrollable area";
                         target.ScrollToVerticalOffset(double.Parse(arg));
                         return "ok scroll " + target.VerticalOffset + "/" + target.ScrollableHeight;

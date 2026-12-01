@@ -129,7 +129,7 @@ namespace Playnite.FullscreenApp.Store
         {
             return Task.Run(() => Cached("pool_" + kind + count, () =>
             {
-                var file = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "NexusOS", "store_pool_" + kind + ".tsv");
+                var file = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "NexusOS", "store_pool_" + kind.Replace(":", "_") + ".tsv");
                 List<StoreItem> ReadFile()
                 {
                     try
@@ -148,7 +148,7 @@ namespace Playnite.FullscreenApp.Store
 
                 try
                 {
-                    var filter = kind == "new" ? "&filter=popularnew" : kind == "soon" ? "&filter=popularcomingsoon" : kind == "deals" ? "&specials=1&filter=topsellers" : "&filter=topsellers";
+                    var filter = kind.StartsWith("tag:") ? "&tags=" + kind.Substring(4) + "&filter=topsellers" : kind == "free" ? "&maxprice=free&filter=topsellers" : kind == "new" ? "&filter=popularnew" : kind == "soon" ? "&filter=popularcomingsoon" : kind == "deals" ? "&specials=1&filter=topsellers" : "&filter=topsellers";
                     var json = JObject.Parse(Download("https://store.steampowered.com/search/results/?query&start=0&count=" + count + "&category1=998" + filter + "&infinite=1&cc=" + Cc + "&l=russian"));
                     var html = (string)json["results_html"] ?? string.Empty;
                     var list = new List<StoreItem>();
@@ -241,6 +241,24 @@ namespace Playnite.FullscreenApp.Store
                     return new List<StoreItem>();
                 }
             });
+        }
+
+        /// <summary>Whole appdetails "data" object (Russian text, store region prices). Cached for 10 minutes.</summary>
+        public static Task<Newtonsoft.Json.Linq.JToken> GetFullAsync(string id)
+        {
+            return Task.Run(() => Cached("full_" + id, () =>
+            {
+                try
+                {
+                    var root = JObject.Parse(Download("https://store.steampowered.com/api/appdetails?appids=" + id + "&l=russian&cc=" + Cc));
+                    return root[id]?["data"];
+                }
+                catch (Exception e)
+                {
+                    logger.Warn(e, "Failed to load full store details " + id);
+                    return null;
+                }
+            }));
         }
 
         public static Task<StoreDetails> GetDetailsAsync(string id)
