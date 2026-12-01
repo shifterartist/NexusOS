@@ -237,45 +237,56 @@ namespace Playnite.FullscreenApp.Store
 
         private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Image, System.Runtime.CompilerServices.StrongBox<double>> baseOpacity = new System.Runtime.CompilerServices.ConditionalWeakTable<Image, System.Runtime.CompilerServices.StrongBox<double>>();
 
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Image, object> loadToken = new System.Runtime.CompilerServices.ConditionalWeakTable<Image, object>();
+
+        /// <summary>
+        /// Picture into an Image: from the disk cache when present (no network), otherwise downloaded in the background;
+        /// decoded off the UI thread at the tile's size, then faded in. A newer Load on the same Image wins.
+        /// </summary>
         private static void Load(Image img, string url, string fallback, int decode = 0, Action failed = null)
         {
-            try
-            {
-                var bmp = new BitmapImage();
-                bmp.BeginInit();
-                bmp.UriSource = new Uri(url);
-                if (decode > 0) bmp.DecodePixelWidth = decode;
-                bmp.EndInit();
-                bmp.DownloadFailed += (_, __) =>
-                {
-                    if (fallback != null) Load(img, fallback, null, decode, failed);
-                    else failed?.Invoke();
-                };
-                img.BeginAnimation(OpacityProperty, null);
-                var cur = img.Opacity;
-                System.Runtime.CompilerServices.StrongBox<double> box;
-                if (cur >= 0.5) { baseOpacity.Remove(img); baseOpacity.Add(img, new System.Runtime.CompilerServices.StrongBox<double>(cur)); }
-                var target = baseOpacity.TryGetValue(img, out box) ? box.Value : cur;
-                if (target >= 0.5 && bmp.IsDownloading)
-                {
-                    // pictures arrive with a soft fade instead of popping in; a stale download never touches a newer picture
-                    img.Opacity = 0;
-                    bmp.DownloadCompleted += (_, __) =>
-                    {
-                        if (!ReferenceEquals(img.Source, bmp)) return;
-                        img.Opacity = target;
-                        img.BeginAnimation(OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(0, target, TimeSpan.FromMilliseconds(500)) { EasingFunction = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut }, FillBehavior = System.Windows.Media.Animation.FillBehavior.Stop });
-                    };
-                }
-                else if (target >= 0.5 && cur < target) img.Opacity = target;
-
-                img.Source = bmp;
-            }
-            catch
+            if (string.IsNullOrEmpty(url))
             {
                 if (fallback != null) Load(img, fallback, null, decode, failed);
                 else failed?.Invoke();
+                return;
             }
+
+            var token = new object();
+            loadToken.Remove(img);
+            loadToken.Add(img, token);
+            img.BeginAnimation(OpacityProperty, null);
+            var cur = img.Opacity;
+            System.Runtime.CompilerServices.StrongBox<double> box;
+            if (cur >= 0.5) { baseOpacity.Remove(img); baseOpacity.Add(img, new System.Runtime.CompilerServices.StrongBox<double>(cur)); }
+            var target = baseOpacity.TryGetValue(img, out box) ? box.Value : cur;
+            if (decode <= 0 && !double.IsNaN(img.Width) && img.Width > 0) decode = (int)Math.Ceiling(img.Width * 1.5);
+            var cached = ImgCache.IsCached(url);
+            if (target >= 0.5 && !cached) img.Opacity = 0;
+            var width = decode;
+            Task.Run(async () =>
+            {
+                var path = await ImgCache.GetAsync(url);
+                return path == null ? null : ImgCache.Decode(path, width);
+            }).ContinueWith(t => img.Dispatcher.BeginInvoke(new Action(() =>
+            {
+                if (!loadToken.TryGetValue(img, out var now) || !ReferenceEquals(now, token)) return;
+                var bmp = t.Status == TaskStatus.RanToCompletion ? t.Result : null;
+                if (bmp == null)
+                {
+                    if (target >= 0.5) img.Opacity = target;
+                    if (fallback != null) Load(img, fallback, null, decode, failed);
+                    else failed?.Invoke();
+                    return;
+                }
+
+                img.Source = bmp;
+                if (target >= 0.5)
+                {
+                    img.Opacity = target;
+                    img.BeginAnimation(OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(cached ? Math.Min(img.Opacity, 0.6) : 0, target, TimeSpan.FromMilliseconds(cached ? 160 : 420)) { EasingFunction = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut }, FillBehavior = System.Windows.Media.Animation.FillBehavior.Stop });
+                }
+            }), System.Windows.Threading.DispatcherPriority.Background));
         }
 
         private static readonly string[][] GenreList =
@@ -911,6 +922,17 @@ namespace Playnite.FullscreenApp.Store
         }
 
         /// <summary>Eased (many-stop) fade from the art into the page colour: no visible band where it starts or ends.</summary>
+        /// <summary>Mask for big key art: the picture itself dissolves towards its own bottom edge (no visible seam, whatever its height).</summary>
+        private static Brush ArtMask()
+        {
+            var c = new GradientStopCollection();
+            double[][] k = { new[] { 0.45, 1 }, new[] { 0.58, 0.93 }, new[] { 0.70, 0.75 }, new[] { 0.80, 0.5 }, new[] { 0.89, 0.24 }, new[] { 0.96, 0.06 }, new[] { 1.0, 0 } };
+            foreach (var x in k) c.Add(new GradientStop(Color.FromArgb((byte)(x[1] * 255), 0, 0, 0), x[0]));
+            var b = new LinearGradientBrush(c, new Point(0.5, 0), new Point(0.5, 1));
+            b.Freeze();
+            return b;
+        }
+
         private static Brush SoftFade()
         {
             var c = new GradientStopCollection();
@@ -1052,6 +1074,7 @@ namespace Playnite.FullscreenApp.Store
             art.Stretch = Stretch.Uniform;
             art.HorizontalAlignment = HorizontalAlignment.Stretch;
             RenderOptions.SetBitmapScalingMode(art, BitmapScalingMode.HighQuality);
+            art.OpacityMask = ArtMask();
             Load(art, Art(item.Id, "library_hero.jpg"), item.Header);
             host.Children.Add(art);
             host.Children.Add(new Border { Background = new LinearGradientBrush(new GradientStopCollection { new GradientStop(Color.FromArgb(0xB8, 0x0C, 0x0D, 0x12), 0), new GradientStop(Color.FromArgb(0x30, 0x0C, 0x0D, 0x12), 0.45), new GradientStop(Color.FromArgb(0, 0x0C, 0x0D, 0x12), 0.8) }, new Point(0, 0.5), new Point(1, 0.5)) });
@@ -1410,6 +1433,7 @@ namespace Playnite.FullscreenApp.Store
             page.Background = PageBg;
             RenderOptions.SetBitmapScalingMode(pageHero, BitmapScalingMode.HighQuality);
             pageHero.Stretch = Stretch.Uniform;
+            pageHero.OpacityMask = ArtMask();
             pageHero.HorizontalAlignment = HorizontalAlignment.Stretch;
             var block = new Grid { Height = 800 };
             block.Children.Add(pageHero);

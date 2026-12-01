@@ -89,8 +89,8 @@ namespace Playnite.Input
         private readonly OnControllerConnectedArgs controllerConnectedArgs = new OnControllerConnectedArgs();
         private readonly OnControllerDisconnectedArgs controllerDisconnectedArgs = new OnControllerDisconnectedArgs();
 
-        private readonly int resendDelay = 700;
-        private readonly int resendRate = 80;
+        private readonly int resendDelay = 340;   // Nexus OS: hold-to-repeat starts sooner (PS5-like)
+        private readonly int resendRate = 95;
 
         private readonly Dictionary<ControllerInput, uint> keyboardMap = new Dictionary<ControllerInput, uint>()
         {
@@ -115,8 +115,8 @@ namespace Playnite.Input
             {  ControllerInput.RightStickRight, 0 },
             {  ControllerInput.RightStickUp, 0 },
             {  ControllerInput.Start, 0 },
-            {  ControllerInput.TriggerLeft, Winuser.VK_PRIOR },
-            {  ControllerInput.TriggerRight, Winuser.VK_NEXT },
+            {  ControllerInput.TriggerLeft, 0 },   // L2 / R2 switch Games / Store, no PageUp/PageDown
+            {  ControllerInput.TriggerRight, 0 },
             {  ControllerInput.X, 0 },
             {  ControllerInput.Y, 0 }
         };
@@ -343,15 +343,17 @@ namespace Playnite.Input
             ProcessAxisState(state, ControllerInput.TriggerRight, true, controller);
             controller.LastAnalogInputState[ControllerInput.TriggerRight] = state;
 
-            state = SDL_GameControllerGetAxis(controller.Controller, SDL_GameControllerAxis.SDL_CONTROLLER_AXIS_LEFTX);
-            ProcessAxisState(state, ControllerInput.LeftStickLeft, false, controller);
-            ProcessAxisState(state, ControllerInput.LeftStickRight, true, controller);
-            controller.LastAnalogInputState[ControllerInput.LeftStickX] = state;
-
-            state = SDL_GameControllerGetAxis(controller.Controller, SDL_GameControllerAxis.SDL_CONTROLLER_AXIS_LEFTY);
-            ProcessAxisState(state, ControllerInput.LeftStickUp, false, controller);
-            ProcessAxisState(state, ControllerInput.LeftStickDown, true, controller);
-            controller.LastAnalogInputState[ControllerInput.LeftStickY] = state;
+            // Left stick behaves exactly like the d-pad: only the dominant direction counts (no diagonal double moves)
+            var lx = SDL_GameControllerGetAxis(controller.Controller, SDL_GameControllerAxis.SDL_CONTROLLER_AXIS_LEFTX);
+            var ly = SDL_GameControllerGetAxis(controller.Controller, SDL_GameControllerAxis.SDL_CONTROLLER_AXIS_LEFTY);
+            var nx = Math.Abs((int)lx) >= Math.Abs((int)ly) ? lx : (short)0;
+            var ny = Math.Abs((int)ly) > Math.Abs((int)lx) ? ly : (short)0;
+            ProcessAxisState(nx, ControllerInput.LeftStickLeft, false, controller);
+            ProcessAxisState(nx, ControllerInput.LeftStickRight, true, controller);
+            controller.LastAnalogInputState[ControllerInput.LeftStickX] = lx;
+            ProcessAxisState(ny, ControllerInput.LeftStickUp, false, controller);
+            ProcessAxisState(ny, ControllerInput.LeftStickDown, true, controller);
+            controller.LastAnalogInputState[ControllerInput.LeftStickY] = ly;
 
             state = SDL_GameControllerGetAxis(controller.Controller, SDL_GameControllerAxis.SDL_CONTROLLER_AXIS_RIGHTX);
             ProcessAxisState(state, ControllerInput.RightStickLeft, false, controller);
@@ -377,7 +379,9 @@ namespace Playnite.Input
                    button == ControllerInput.RightStick ||
                    button == ControllerInput.Start ||
                    button == ControllerInput.X ||
-                   button == ControllerInput.Y;
+                   button == ControllerInput.Y ||
+                   button == ControllerInput.TriggerLeft ||
+                   button == ControllerInput.TriggerRight;
         }
 
         private bool ShouldResendKey(ControllerInput button)
@@ -486,14 +490,10 @@ namespace Playnite.Input
             }
             else
             {
-                if (positive)
-                {
-                    pressed = currentState > 16383;
-                }
-                else
-                {
-                    pressed = currentState < -16383;
-                }
+                // hysteresis: press past 50 %, release only under 30 % (no flicker / double steps near the edge)
+                var held = controller.LastInputState[button] == ControllerInputState.Pressed;
+                var limit = held ? 9800 : 16383;
+                pressed = positive ? currentState > limit : currentState < -limit;
             }
 
             if (pressed && ShouldResendKey(button))

@@ -145,9 +145,21 @@ namespace Playnite.FullscreenApp.Store
         }
 
         /// <summary>Keeps only AAA games from the pool (order preserved) and stops once enough were found.</summary>
-        public static async Task<List<StoreItem>> FilterAsync(List<StoreItem> pool, int take)
+        public static async Task<List<StoreItem>> FilterAsync(List<StoreItem> pool, int take, bool background = false)
         {
             if (pool == null) return new List<StoreItem>();
+            // enough games already classified: answer at once, classify the rest quietly for next time
+            List<StoreItem> knownAaa;
+            lock (gate) knownAaa = pool.Where(it => verdicts.TryGetValue(it.Id, out var kv) && kv[0] == "1").ToList();
+            var unknown = false;
+            lock (gate) unknown = pool.Any(it => !verdicts.ContainsKey(it.Id));
+            if (!background && (knownAaa.Count >= take || (!unknown && knownAaa.Count > 0)))
+            {
+                lock (gate) foreach (var it in knownAaa) { if (verdicts[it.Id].Length > 1 && !string.IsNullOrEmpty(verdicts[it.Id][1])) it.Image = verdicts[it.Id][1]; }
+                if (unknown) Task.Run(() => FilterAsync(pool.Where(it => { lock (gate) return !verdicts.ContainsKey(it.Id); }).ToList(), 0, true));
+                return knownAaa.Take(take).ToList();
+            }
+
             var gate2 = new SemaphoreSlim(2);
             var tasks = pool.Select(async it =>
             {
@@ -173,7 +185,7 @@ namespace Playnite.FullscreenApp.Store
                 return v[0] == "1";
             }).ToList();
             // wait at most ~9 s; whatever is not checked yet keeps running and fills the cache for next time
-            await Task.WhenAny(Task.WhenAll(tasks), Task.Delay(9000));
+            await Task.WhenAny(Task.WhenAll(tasks), Task.Delay(background ? 600000 : 5000));
             Task.Run(() => Save());
             return pool.Where((it, i) => tasks[i].IsCompleted && tasks[i].Result).Take(take).ToList();
         }

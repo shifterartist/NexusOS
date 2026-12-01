@@ -141,44 +141,54 @@ namespace Playnite.FullscreenApp.Store
                     catch { return null; }
                 }
 
-                if (System.IO.File.Exists(file) && DateTime.Now - System.IO.File.GetLastWriteTime(file) < TimeSpan.FromHours(3))
+                List<StoreItem> Fetch()
                 {
-                    var fresh = ReadFile();
-                    if (fresh != null && fresh.Count > 0) return fresh;
-                }
-
-                try
-                {
-                    var filter = kind.StartsWith("f:") ? string.Concat(kind.Substring(2).Split(';').Where(x => x.Contains("=")).Select(x => { var kv = x.Split('='); return (kv[0] == "tag" ? "&tags=" : "&category3=") + kv[1]; })) + "&filter=topsellers" : kind.StartsWith("tag:") ? "&tags=" + kind.Substring(4) + "&filter=topsellers" : kind == "free" ? "&maxprice=free&filter=topsellers" : kind == "new" ? "&filter=popularnew" : kind == "soon" ? "&filter=popularcomingsoon" : kind == "deals" ? "&specials=1&filter=topsellers" : "&filter=topsellers";
-                    var json = JObject.Parse(Download("https://store.steampowered.com/search/results/?query&start=0&count=" + count + "&category1=998" + filter + "&infinite=1&cc=" + Cc + "&l=russian"));
-                    var html = (string)json["results_html"] ?? string.Empty;
-                    var list = new List<StoreItem>();
-                    foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(html, @"data-ds-appid=""(\d+)""(.*?)<span class=""title"">(.*?)</span>(.*?)</a>", System.Text.RegularExpressions.RegexOptions.Singleline))
-                    {
-                        var disc = System.Text.RegularExpressions.Regex.Match(m.Groups[4].Value, @"data-discount=""(\d+)""");
-                        list.Add(new StoreItem
-                        {
-                            Id = m.Groups[1].Value,
-                            Name = System.Net.WebUtility.HtmlDecode(m.Groups[3].Value).Trim().Replace('	', ' '),
-                            Discount = disc.Success ? int.Parse(disc.Groups[1].Value) : 0
-                        });
-                    }
-
-                    list = list.GroupBy(i => i.Id).Select(g => g.First()).ToList();
                     try
                     {
-                        System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(file));
-                        System.IO.File.WriteAllLines(file, list.Select(i => i.Id + "	" + i.Name + "	" + i.Discount));
-                    }
-                    catch { }
+                        var filter = kind.StartsWith("f:") ? string.Concat(kind.Substring(2).Split(';').Where(x => x.Contains("=")).Select(x => { var kv = x.Split('='); return (kv[0] == "tag" ? "&tags=" : "&category3=") + kv[1]; })) + "&filter=topsellers" : kind.StartsWith("tag:") ? "&tags=" + kind.Substring(4) + "&filter=topsellers" : kind == "free" ? "&maxprice=free&filter=topsellers" : kind == "new" ? "&filter=popularnew" : kind == "soon" ? "&filter=popularcomingsoon" : kind == "deals" ? "&specials=1&filter=topsellers" : "&filter=topsellers";
+                        var json = JObject.Parse(Download("https://store.steampowered.com/search/results/?query&start=0&count=" + count + "&category1=998" + filter + "&infinite=1&cc=" + Cc + "&l=russian"));
+                        var html = (string)json["results_html"] ?? string.Empty;
+                        var list = new List<StoreItem>();
+                        foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(html, @"data-ds-appid=""(\d+)""(.*?)<span class=""title"">(.*?)</span>(.*?)</a>", System.Text.RegularExpressions.RegexOptions.Singleline))
+                        {
+                            var disc = System.Text.RegularExpressions.Regex.Match(m.Groups[4].Value, @"data-discount=""(\d+)""");
+                            list.Add(new StoreItem
+                            {
+                                Id = m.Groups[1].Value,
+                                Name = System.Net.WebUtility.HtmlDecode(m.Groups[3].Value).Trim().Replace('	', ' '),
+                                Discount = disc.Success ? int.Parse(disc.Groups[1].Value) : 0
+                            });
+                        }
 
-                    return list;
+                        list = list.GroupBy(i => i.Id).Select(g => g.First()).ToList();
+                        try
+                        {
+                            System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(file));
+                            System.IO.File.WriteAllLines(file, list.Select(i => i.Id + "	" + i.Name + "	" + i.Discount));
+                        }
+                        catch { }
+
+                        return list;
+                    }
+                    catch (Exception e)
+                    {
+                        logger.Warn(e, "Failed to load store pool " + kind + " (using the last saved copy if any)");
+                        return ReadFile();
+                    }
                 }
-                catch (Exception e)
+
+                // show the saved copy at once (any age); an old one is refreshed in the background for next time
+                if (System.IO.File.Exists(file))
                 {
-                    logger.Warn(e, "Failed to load store pool " + kind + " (using the last saved copy if any)");
-                    return ReadFile();
+                    var saved = ReadFile();
+                    if (saved != null && saved.Count > 0)
+                    {
+                        if (DateTime.Now - System.IO.File.GetLastWriteTime(file) > TimeSpan.FromHours(3)) Task.Run(() => Fetch());
+                        return saved;
+                    }
                 }
+
+                return Fetch();
             }));
         }
 
