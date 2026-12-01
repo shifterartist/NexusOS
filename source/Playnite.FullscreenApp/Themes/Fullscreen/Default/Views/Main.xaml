@@ -244,7 +244,7 @@
                             </Rectangle>
 
                             <!-- ===== Header ===== -->
-                            <Grid VerticalAlignment="Top" Height="118" Margin="94,0,94,0">
+                            <Grid x:Name="NexusHeader" VerticalAlignment="Top" Height="118" Margin="94,0,94,0">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition Width="*" />
@@ -252,7 +252,7 @@
                                 </Grid.ColumnDefinitions>
 
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                    <TextBlock Text="Игры" Foreground="White"
+                                    <TextBlock x:Name="NexusTabGames" Text="Игры" Foreground="White" Cursor="Hand"
                                                FontFamily="{DynamicResource FontNotoSemiBold}" FontSize="35"
                                                VerticalAlignment="Center" />
                                     <TextBlock x:Name="NexusTabStore" Text="Магазин" Cursor="Hand" Foreground="{StaticResource PsSecondaryText}"

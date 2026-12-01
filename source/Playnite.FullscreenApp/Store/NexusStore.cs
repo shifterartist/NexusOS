@@ -64,7 +64,7 @@ namespace Playnite.FullscreenApp.Store
 
         private readonly ScrollViewer scroll = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Hidden, Focusable = false };
         private readonly StackPanel content = new StackPanel();
-        private readonly Grid header = new Grid { VerticalAlignment = VerticalAlignment.Top, Height = 250 };
+        private readonly Grid header = new Grid { VerticalAlignment = VerticalAlignment.Top, Height = 200 };
         private readonly TextBlock title;
         private readonly TextBlock iconGlyph;
         private readonly StackPanel tabRow = new StackPanel { Orientation = Orientation.Horizontal };
@@ -165,18 +165,16 @@ namespace Playnite.FullscreenApp.Store
             var box = new Border { Width = 80, Height = 80, CornerRadius = new CornerRadius(12), Background = new SolidColorBrush(Color.FromRgb(0x15, 0x17, 0x1D)), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(48, 48, 0, 0) };
             iconGlyph = new TextBlock { Text = "", FontFamily = Icons, FontSize = 38, Foreground = new SolidColorBrush(Color.FromRgb(0x4D, 0x9B, 0xFF)), HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
             box.Child = iconGlyph;
-            header.Children.Add(box);
             title = T("Магазин Nexus", 32, "FontNotoLight");
             title.HorizontalAlignment = HorizontalAlignment.Left;
             title.VerticalAlignment = VerticalAlignment.Top;
             title.Margin = new Thickness(Left, 64, 0, 0);
-            header.Children.Add(title);
             tabRow.HorizontalAlignment = HorizontalAlignment.Left;
             tabRow.VerticalAlignment = VerticalAlignment.Top;
-            tabRow.Margin = new Thickness(Left - 22, 136, 0, 0);
+            tabRow.Margin = new Thickness(Left - 22, 112, 0, 0);
             header.Children.Add(tabRow);
 
-            var right = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 132, Left - 20, 0) };
+            var right = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 108, Left - 20, 0) };
             search = new TextBox
             {
                 Width = 0, Height = 56, FontSize = 22, FontFamily = Font("FontNoto"), Foreground = Brushes.White, CaretBrush = Brushes.White,
@@ -301,6 +299,7 @@ namespace Playnite.FullscreenApp.Store
         // ---------- open / close / back ----------
         public void Open(bool library = false)
         {
+            var wasHidden = Visibility != Visibility.Visible;
             Visibility = Visibility.Visible;
             if (library != (mode == Mode.Library) || content.Children.Count == 0)
             {
@@ -310,12 +309,28 @@ namespace Playnite.FullscreenApp.Store
             {
                 FocusFirst();
             }
+
+            if (wasHidden)
+            {
+                // same feel as switching tabs: fade in with a short slide
+                var slide = new TranslateTransform(0, 28);
+                RenderTransform = slide;
+                BeginAnimation(OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(320)) { EasingFunction = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut } });
+                slide.BeginAnimation(TranslateTransform.YProperty, new System.Windows.Media.Animation.DoubleAnimation(28, 0, TimeSpan.FromMilliseconds(360)) { EasingFunction = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut } });
+            }
         }
 
-        public void Close()
+        public void Close(Action done = null)
         {
-            Visibility = Visibility.Collapsed;
             page.Visibility = Visibility.Collapsed;
+            var fade = new System.Windows.Media.Animation.DoubleAnimation(1, 0, TimeSpan.FromMilliseconds(160));
+            fade.Completed += (_, __) =>
+            {
+                BeginAnimation(OpacityProperty, null);
+                Visibility = Visibility.Collapsed;
+                done?.Invoke();
+            };
+            BeginAnimation(OpacityProperty, fade);
         }
 
         private void Back()

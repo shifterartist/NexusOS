@@ -529,22 +529,49 @@ namespace Playnite.FullscreenApp.Controls.Views
                 };
             }
 
+            if (Template.FindName("NexusTabGames", this) is UIElement tabGames)
+            {
+                tabGames.MouseLeftButtonUp += (_, __) => { if (nexusStore.IsVisible) CloseStore(); };
+            }
+
             InputBindings.Add(new KeyBinding(new RelayCommand(() => OpenStore(false)), Key.F4, ModifierKeys.None));
             InputBindings.Add(new KeyBinding(new RelayCommand(() => OpenStore(true)), Key.F5, ModifierKeys.None));
         }
 
+        // The store is just another tab of the same top bar: the bar stays, only the content below it is swapped.
+        private void SetHeaderTabs(bool storeActive)
+        {
+            var games = Template.FindName("NexusTabGames", this) as TextBlock;
+            var store = Template.FindName("NexusTabStore", this) as TextBlock;
+            if (games == null || store == null) return;
+            var white = Brushes.White;
+            var dim = (Brush)FindResource("PsSecondaryText");
+            games.Foreground = storeActive ? dim : white;
+            games.FontFamily = (FontFamily)FindResource(storeActive ? "FontNotoLight" : "FontNotoSemiBold");
+            store.Foreground = storeActive ? white : dim;
+            store.FontFamily = (FontFamily)FindResource(storeActive ? "FontNotoSemiBold" : "FontNotoLight");
+        }
+
         private void OpenStore(bool library)
         {
-            nexusStore?.Open(library);
+            if (nexusStore == null) return;
+            if (Template.FindName("NexusHeader", this) is UIElement hdr) Panel.SetZIndex(hdr, 5);
+            SetHeaderTabs(true);
+            nexusStore.Open(library);
         }
 
         private void CloseStore()
         {
-            nexusStore?.Close();
-            if (ListGameItems != null && ListGameItems.SelectedIndex >= 0)
+            if (nexusStore == null) return;
+            SetHeaderTabs(false);
+            nexusStore.Close(() =>
             {
-                (ListGameItems.ItemContainerGenerator.ContainerFromIndex(ListGameItems.SelectedIndex) as UIElement)?.Focus();
-            }
+                if (Template.FindName("NexusHeader", this) is UIElement hdr) Panel.SetZIndex(hdr, 0);
+                if (ListGameItems != null && ListGameItems.SelectedIndex >= 0)
+                {
+                    (ListGameItems.ItemContainerGenerator.ContainerFromIndex(ListGameItems.SelectedIndex) as UIElement)?.Focus();
+                }
+            });
         }
 
         // PS5 "trophies" card from Steam achievements of the signed-in account.
