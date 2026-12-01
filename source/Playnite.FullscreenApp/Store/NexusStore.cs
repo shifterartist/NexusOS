@@ -293,7 +293,7 @@ namespace Playnite.FullscreenApp.Store
             barRow.Children.Add(ShoulderHint("LB"));
             barRow.Children.Add(tabHost);
             barRow.Children.Add(ShoulderHint("RB"));
-            header.Children.Add(new Border { CornerRadius = new CornerRadius(30), Background = new SolidColorBrush(Color.FromArgb(0x22, 255, 255, 255)), Padding = new Thickness(8, 6, 8, 6), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(Left - 8, 106, 0, 0), Child = barRow });
+            header.Children.Add(new Border { CornerRadius = new CornerRadius(30), Background = new SolidColorBrush(Color.FromArgb(0x22, 255, 255, 255)), Padding = new Thickness(8, 6, 8, 6), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(Left, 106, 0, 0), Child = barRow });
             tabTimer.Tick += (_, __) =>
             {
                 tabTimer.Stop();
