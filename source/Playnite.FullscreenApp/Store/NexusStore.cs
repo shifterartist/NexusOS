@@ -466,20 +466,17 @@ namespace Playnite.FullscreenApp.Store
         }
 
         // ---------- store pages (AAA only) ----------
-        private async Task<List<StoreItem>> Aaa(string kind, int take)
+        private async Task<List<StoreItem>> Aaa(string kind, int take, int poolSize = 100)
         {
-            var pool = await SteamStore.GetPoolAsync(kind);
+            var pool = await SteamStore.GetPoolAsync(kind, poolSize);
             return await AaaCatalog.FilterAsync(pool, take);
         }
 
         private async Task BuildLatestAsync(int my)
         {
+            var newsTask = Aaa("new", 12, 40);
+            var soonTask = Aaa("soon", 8, 40);
             var top = await Aaa("top", 40);
-            if (my != loadVersion) return;
-            var news = Aaa("new", 12);
-            var soon = Aaa("soon", 8);
-            var newsList = await news;
-            var soonList = await soon;
             if (my != loadVersion) return;
             content.Children.Clear();
             if (top.Count == 0)
@@ -489,13 +486,19 @@ namespace Playnite.FullscreenApp.Store
                 return;
             }
 
+            // show what is ready right away, add the other rows as they arrive
             content.Children.Add(Hero(top[0]));
             content.Children.Add(Row("Главное", top.Skip(1).Take(7), Shape.Must));
             content.Children.Add(Row("Что сейчас в тренде", top.Skip(8).Take(8), Shape.Hot));
-            if (newsList.Count > 0) content.Children.Add(Row("Новые релизы", newsList, Shape.Hot));
-            var comingSoon = soonList.Count >= 2 ? soonList : top.Skip(16).Take(8).ToList();
-            content.Children.Add(Row(soonList.Count >= 2 ? "Скоро выйдут" : "Ещё в каталоге", comingSoon, Shape.Big));
             FocusFirst();
+
+            var newsList = await newsTask;
+            if (my != loadVersion) return;
+            if (newsList.Count > 0) content.Children.Add(Row("Новые релизы", newsList, Shape.Hot));
+            var soonList = await soonTask;
+            if (my != loadVersion) return;
+            var comingSoon = soonList.Count >= 2 ? soonList : top.Skip(16).Take(8).ToList();
+            if (comingSoon.Count > 0) content.Children.Add(Row(soonList.Count >= 2 ? "Скоро выйдут" : "Ещё в каталоге", comingSoon, Shape.Big));
         }
 
         private FrameworkElement Hero(StoreItem item)

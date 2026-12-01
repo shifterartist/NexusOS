@@ -123,10 +123,29 @@ namespace Playnite.FullscreenApp.Store
         }
 
         // Steam search results (HTML) -> items. kind: top, new, soon, deals
+        // Steam search results (HTML) -> items. kind: top, new, soon, deals.
+        // Cached on disk (3 h) and the last good copy is used if Steam refuses (403/429), so restarts never hammer the store.
         public static Task<List<StoreItem>> GetPoolAsync(string kind, int count = 100)
         {
             return Task.Run(() => Cached("pool_" + kind + count, () =>
             {
+                var file = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "NexusOS", "store_pool_" + kind + ".tsv");
+                List<StoreItem> ReadFile()
+                {
+                    try
+                    {
+                        return System.IO.File.ReadAllLines(file).Select(l => l.Split('	')).Where(p => p.Length >= 3)
+                            .Select(p => new StoreItem { Id = p[0], Name = p[1], Discount = int.TryParse(p[2], out var d) ? d : 0 }).ToList();
+                    }
+                    catch { return null; }
+                }
+
+                if (System.IO.File.Exists(file) && DateTime.Now - System.IO.File.GetLastWriteTime(file) < TimeSpan.FromHours(3))
+                {
+                    var fresh = ReadFile();
+                    if (fresh != null && fresh.Count > 0) return fresh;
+                }
+
                 try
                 {
                     var filter = kind == "new" ? "&filter=popularnew" : kind == "soon" ? "&filter=popularcomingsoon" : kind == "deals" ? "&specials=1&filter=topsellers" : "&filter=topsellers";
@@ -139,17 +158,25 @@ namespace Playnite.FullscreenApp.Store
                         list.Add(new StoreItem
                         {
                             Id = m.Groups[1].Value,
-                            Name = System.Net.WebUtility.HtmlDecode(m.Groups[3].Value).Trim(),
+                            Name = System.Net.WebUtility.HtmlDecode(m.Groups[3].Value).Trim().Replace('	', ' '),
                             Discount = disc.Success ? int.Parse(disc.Groups[1].Value) : 0
                         });
                     }
 
-                    return list.GroupBy(i => i.Id).Select(g => g.First()).ToList();
+                    list = list.GroupBy(i => i.Id).Select(g => g.First()).ToList();
+                    try
+                    {
+                        System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(file));
+                        System.IO.File.WriteAllLines(file, list.Select(i => i.Id + "	" + i.Name + "	" + i.Discount));
+                    }
+                    catch { }
+
+                    return list;
                 }
                 catch (Exception e)
                 {
-                    logger.Warn(e, "Failed to load store pool " + kind);
-                    return null;
+                    logger.Warn(e, "Failed to load store pool " + kind + " (using the last saved copy if any)");
+                    return ReadFile();
                 }
             }));
         }

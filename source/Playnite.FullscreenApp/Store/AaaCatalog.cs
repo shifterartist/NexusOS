@@ -15,6 +15,16 @@ namespace Playnite.FullscreenApp.Store
     /// coming soon, discounts); every game is then checked once against a list of major publishers/studios using its
     /// store page data. Verdicts are cached in %LOCALAPPDATA%\NexusOS\store_aaa.txt.
     /// </summary>
+    public class TimeoutClient : WebClient
+    {
+        protected override WebRequest GetWebRequest(Uri address)
+        {
+            var r = base.GetWebRequest(address);
+            r.Timeout = 7000;
+            return r;
+        }
+    }
+
     public static class AaaCatalog
     {
         private static readonly ILogger logger = LogManager.GetLogger();
@@ -80,7 +90,7 @@ namespace Playnite.FullscreenApp.Store
             try
             {
                 ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
-                using (var client = new WebClient { Encoding = System.Text.Encoding.UTF8 })
+                using (var client = new TimeoutClient { Encoding = System.Text.Encoding.UTF8 })
                 {
                     client.Headers[HttpRequestHeader.UserAgent] = "Mozilla/5.0";
                     var json = client.DownloadString($"https://store.steampowered.com/api/appdetails?appids={id}&l=english&cc={SteamStore.Cc}");
@@ -103,7 +113,7 @@ namespace Playnite.FullscreenApp.Store
         public static async Task<List<StoreItem>> FilterAsync(List<StoreItem> pool, int take)
         {
             if (pool == null) return new List<StoreItem>();
-            var gate2 = new SemaphoreSlim(6);
+            var gate2 = new SemaphoreSlim(2);
             var tasks = pool.Select(async it =>
             {
                 string[] v;
@@ -114,7 +124,7 @@ namespace Playnite.FullscreenApp.Store
                     await gate2.WaitAsync();
                     try
                     {
-                        v = await Task.Run(() => Classify(it.Id));
+                        v = await Task.Run(() => { var r = Classify(it.Id); Thread.Sleep(350); return r; });
                         if (v == null) return false;
                         lock (gate) verdicts[it.Id] = v;
                     }
@@ -127,9 +137,10 @@ namespace Playnite.FullscreenApp.Store
                 if (!string.IsNullOrEmpty(v[1])) it.Image = v[1];
                 return v[0] == "1";
             }).ToList();
-            var flags = await Task.WhenAll(tasks);
+            // wait at most ~9 s; whatever is not checked yet keeps running and fills the cache for next time
+            await Task.WhenAny(Task.WhenAll(tasks), Task.Delay(9000));
             Task.Run(() => Save());
-            return pool.Where((it, i) => flags[i]).Take(take).ToList();
+            return pool.Where((it, i) => tasks[i].IsCompleted && tasks[i].Result).Take(take).ToList();
         }
     }
 }

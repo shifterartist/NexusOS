@@ -190,6 +190,10 @@ namespace Playnite.FullscreenApp
             // Nexus OS boot screen fades out over the freshly opened home screen.
             Boot.BootScreen.Close();
             GamesOnlyFilter.Start(Database);
+            if (!string.IsNullOrEmpty(Environment.GetEnvironmentVariable("NEXUS_AUTOMATION")))
+            {
+                AutomationHost.Start(MainModel.Window.Window);
+            }
             SteamPlaytime.SyncAll(Database);
             try
             {
