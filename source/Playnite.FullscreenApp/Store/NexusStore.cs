@@ -1,6 +1,7 @@
 ﻿using Playnite.Input;
 using Newtonsoft.Json.Linq;
 using Playnite.SDK;
+using Playnite.SDK.Events;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -91,6 +92,12 @@ namespace Playnite.FullscreenApp.Store
         private readonly StackPanel tabRow = new StackPanel { Orientation = Orientation.Horizontal };
         private readonly TextBox search;
         private readonly List<Button> tabs = new List<Button>();
+        private readonly Grid tabHost = new Grid();
+        private readonly Border tabIndicator = new Border { Background = Brushes.White, CornerRadius = new CornerRadius(24), Height = 48, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center, Width = 0, IsHitTestVisible = false };
+        private readonly DispatcherTimer tabTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(320) };
+        private int pendingTab = -1;
+        private bool suppressFocus;
+        private TextBlock libraryLabel;
         private Mode mode = Mode.Store;
         private int tab;
         private int loadVersion;
@@ -279,12 +286,21 @@ namespace Playnite.FullscreenApp.Store
             title.HorizontalAlignment = HorizontalAlignment.Left;
             title.VerticalAlignment = VerticalAlignment.Top;
             title.Margin = new Thickness(Left, 64, 0, 0);
-            tabRow.HorizontalAlignment = HorizontalAlignment.Left;
-            tabRow.VerticalAlignment = VerticalAlignment.Top;
-            tabRow.Margin = new Thickness(Left - 22, 112, 0, 0);
-            header.Children.Add(tabRow);
+            // modern segmented tab bar: pill with a sliding highlight, LB / RB hints for the gamepad
+            tabHost.Children.Add(tabIndicator);
+            tabHost.Children.Add(tabRow);
+            var barRow = new StackPanel { Orientation = Orientation.Horizontal };
+            barRow.Children.Add(ShoulderHint("LB"));
+            barRow.Children.Add(tabHost);
+            barRow.Children.Add(ShoulderHint("RB"));
+            header.Children.Add(new Border { CornerRadius = new CornerRadius(30), Background = new SolidColorBrush(Color.FromArgb(0x22, 255, 255, 255)), Padding = new Thickness(8, 6, 8, 6), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(Left - 8, 106, 0, 0), Child = barRow });
+            tabTimer.Tick += (_, __) =>
+            {
+                tabTimer.Stop();
+                if (pendingTab >= 0 && pendingTab != tab && pendingTab < tabs.Count && tabs[pendingTab].IsKeyboardFocused) ShowTab(pendingTab, true);
+            };
 
-            var right = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 108, Left - 20, 0) };
+            var right = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 109, 90, 0) };
             search = new TextBox
             {
                 Width = 0, Height = 56, FontSize = 22, FontFamily = Font("FontNoto"), Foreground = Brushes.White, CaretBrush = Brushes.White,
@@ -301,8 +317,8 @@ namespace Playnite.FullscreenApp.Store
                 }
             };
             right.Children.Add(new Border { Child = search, Margin = new Thickness(0, 0, 18, 0) });
-            right.Children.Add(HeaderIcon("\uE8B6", ToggleSearch));
-            right.Children.Add(HeaderIcon("\uE02F", () => SetMode(mode == Mode.Store ? Mode.Library : Mode.Store)));
+            right.Children.Add(NavPill("\uE8B6", "Поиск", ToggleSearch, out _));
+            right.Children.Add(NavPill("\uE02F", "Библиотека", () => SetMode(mode == Mode.Store ? Mode.Library : Mode.Store), out libraryLabel));
             header.Children.Add(right);
             Children.Add(header);
 
@@ -334,6 +350,10 @@ namespace Playnite.FullscreenApp.Store
             InputBindings.Add(new KeyBinding(back, Key.Escape, ModifierKeys.None));
             InputBindings.Add(new KeyBinding(back, Key.Back, ModifierKeys.None));
             InputBindings.Add(new GameControllerInputBinding(back, GameControllerGesture.CancellationBinding));
+            InputBindings.Add(new GameControllerInputBinding(new RelayCommand(() => StepTab(-1)), ControllerInput.LeftShoulder));
+            InputBindings.Add(new GameControllerInputBinding(new RelayCommand(() => StepTab(1)), ControllerInput.RightShoulder));
+            InputBindings.Add(new KeyBinding(new RelayCommand(() => StepTab(-1)), Key.PageUp, ModifierKeys.None));
+            InputBindings.Add(new KeyBinding(new RelayCommand(() => StepTab(1)), Key.PageDown, ModifierKeys.None));
             PreviewKeyDown += (_, e) =>
             {
                 if (page.Visibility != Visibility.Visible && Keyboard.FocusedElement is Button fb)
@@ -347,6 +367,8 @@ namespace Playnite.FullscreenApp.Store
 
                     if (e.Key == Key.Down && tabs.Contains(fb))
                     {
+                        tabTimer.Stop();
+                        suppressFocus = false;
                         FocusFirst();
                         e.Handled = true;
                         return;
@@ -386,6 +408,24 @@ namespace Playnite.FullscreenApp.Store
             Dispatcher.BeginInvoke(new Action(() => search.Focus()), DispatcherPriority.Input);
         }
 
+        private static FrameworkElement ShoulderHint(string text)
+        {
+            return new Border { BorderBrush = new SolidColorBrush(Color.FromArgb(0x70, 255, 255, 255)), BorderThickness = new Thickness(1.2), CornerRadius = new CornerRadius(6), Padding = new Thickness(7, 1, 7, 2), Margin = new Thickness(6, 0, 8, 0), VerticalAlignment = VerticalAlignment.Center, Child = T(text, 13, "FontNotoSemiBold", Dim) };
+        }
+
+        private Button NavPill(string glyph, string text, Action click, out TextBlock label)
+        {
+            var row = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
+            row.Children.Add(new TextBlock { Text = glyph, FontFamily = Icons, FontSize = 26, Foreground = Brushes.White, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 10, 0) });
+            label = T(text, 20, "FontNotoSemiBold");
+            label.VerticalAlignment = VerticalAlignment.Center;
+            row.Children.Add(label);
+            var b = Focusable(new Border { Height = 54, CornerRadius = new CornerRadius(27), Padding = new Thickness(20, 0, 24, 0), Background = new SolidColorBrush(Color.FromArgb(0x22, 255, 255, 255)), Child = row }, 27);
+            b.Margin = new Thickness(16, 0, 0, 0);
+            b.Click += (_, __) => click();
+            return b;
+        }
+
         private void RebuildTabs()
         {
             tabRow.Children.Clear();
@@ -394,14 +434,26 @@ namespace Playnite.FullscreenApp.Store
             for (int i = 0; i < names.Length; i++)
             {
                 var idx = i;
-                var label = T(names[i], 30, "FontNotoLight", i == 0 ? Brushes.White : Dim);
-                var holder = new Border { Padding = new Thickness(22, 9, 22, 11), Child = label };
-                var b = Focusable(holder, 6);
-                b.Click += (_, __) => ShowTab(idx);
+                var label = T(names[i], 22, "FontNotoSemiBold", i == 0 ? Brushes.Black : TabIdle);
+                var holder = new Border { Padding = new Thickness(26, 10, 26, 12), Child = label };
+                var b = Focusable(holder, 24);
+                b.Click += (_, __) => { suppressFocus = false; ShowTab(idx); };
+                // moving the focus over a tab opens it after a short pause (hover with the mouse does not)
+                b.GotKeyboardFocus += (_, __) =>
+                {
+                    if (b.IsMouseOver || idx == tab) return;
+                    pendingTab = idx;
+                    tabTimer.Stop();
+                    tabTimer.Start();
+                };
                 tabs.Add(b);
                 tabRow.Children.Add(b);
             }
+
+            MoveIndicator(0, false);
         }
+
+        private static readonly Brush TabIdle = new SolidColorBrush(Color.FromArgb(0xCC, 255, 255, 255));
 
         private void SetActiveTab(int index)
         {
@@ -409,14 +461,47 @@ namespace Playnite.FullscreenApp.Store
             for (int i = 0; i < tabs.Count; i++)
             {
                 var tb = (TextBlock)((Border)tabs[i].Content).Child;
-                tb.Foreground = i == index ? Brushes.White : Dim;
+                tb.Foreground = i == index ? Brushes.Black : TabIdle;
             }
+
+            MoveIndicator(index, true);
+        }
+
+        private void MoveIndicator(int idx, bool animate)
+        {
+            Dispatcher.BeginInvoke(new Action(() =>
+            {
+                if (idx < 0 || idx >= tabs.Count) return;
+                tabHost.UpdateLayout();
+                var b = tabs[idx];
+                if (b.ActualWidth <= 0) return;
+                var x = b.TranslatePoint(new Point(0, 0), tabHost).X;
+                var w = b.ActualWidth;
+                if (!animate || tabIndicator.Width <= 0)
+                {
+                    tabIndicator.Margin = new Thickness(x, 0, 0, 0);
+                    tabIndicator.Width = w;
+                    return;
+                }
+
+                var ease = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut };
+                tabIndicator.BeginAnimation(MarginProperty, new System.Windows.Media.Animation.ThicknessAnimation(new Thickness(x, 0, 0, 0), TimeSpan.FromMilliseconds(260)) { EasingFunction = ease });
+                tabIndicator.BeginAnimation(WidthProperty, new System.Windows.Media.Animation.DoubleAnimation(w, TimeSpan.FromMilliseconds(260)) { EasingFunction = ease });
+            }), DispatcherPriority.Loaded);
+        }
+
+        private void StepTab(int delta)
+        {
+            if (page.Visibility == Visibility.Visible || !IsVisible || tabs.Count == 0) return;
+            suppressFocus = false;
+            ShowTab((tab + delta + tabs.Count) % tabs.Count);
         }
 
         private void SetMode(Mode m)
         {
             mode = m;
             title.Text = m == Mode.Store ? "Магазин Nexus" : "Игровая библиотека";
+            if (libraryLabel != null) libraryLabel.Text = m == Mode.Store ? "Библиотека" : "Магазин";
             iconGlyph.Text = m == Mode.Store ? "\uEA12" : "\uE02F";
             iconGlyph.Foreground = m == Mode.Store ? new SolidColorBrush(Color.FromRgb(0x4D, 0x9B, 0xFF)) : Brushes.White;
             RebuildTabs();
@@ -500,13 +585,15 @@ namespace Playnite.FullscreenApp.Store
         {
             Dispatcher.BeginInvoke(new Action(() =>
             {
+                if (suppressFocus) return;
                 var first = heroButton != null && heroButton.IsVisible ? heroButton : Descendants<Button>(content).FirstOrDefault(b => b.DataContext != null);
                 first?.Focus();
             }), DispatcherPriority.Background);
         }
 
-        private async void ShowTab(int index)
+        private async void ShowTab(int index, bool fromTabFocus = false)
         {
+            suppressFocus = fromTabFocus;
             SetActiveTab(index);
             subBlocks.Clear();
             var my = ++loadVersion;
