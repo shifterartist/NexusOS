@@ -1,105 +1,107 @@
+<p align="center"><img src="docs/banner.png" width="800" alt="Nexus OS"></p>
 
-# <img src="https://playnite.link/applogo.png" width="32">  Playnite [![Crowdin](https://badges.crowdin.net/playnite/localized.svg)](https://crowdin.com/project/playnite)
-An open source video game library manager and launcher with support for 3rd party libraries like Steam, Epic, GOG, EA App, Battle.net and [others](https://playnite.link/addons.html). Includes game emulation support, providing one unified interface for your games.
+<h3 align="center">Интерфейс PS5 для твоего Windows-ПК</h3>
 
-Screenshots are available at the [Homepage](http://playnite.link/)
+<p align="center">
+  <a href="../../releases/latest"><b>⬇ Скачать</b></a> ·
+  <a href="README.en.md">English</a> ·
+  <a href="#как-запустить">Как запустить</a> ·
+  <a href="#управление">Управление</a>
+</p>
 
-*If you find Playnite useful please consider supporting the lead developer [Josef Nemec](https://github.com/JosefNemec) on [Patreon](https://www.patreon.com/playnite).*
+<p align="center"><img src="docs/screenshots/home.jpg" width="900" alt="Главный экран Nexus OS"></p>
 
-Features
----------
+**Nexus OS** — полноэкранный игровой лаунчер, который превращает ПК в консоль. Включаешь, берёшь геймпад, садишься на диван — и всё как на PS5: ряд игр сверху, большой арт и логотип игры, кнопка «Играть», магазин, Control Center по кнопке PS. Steam, Epic, GOG, Xbox, Ubisoft и остальные — в одном месте, без прыжков между пятью лаунчерами.
 
-See the [Homepage](http://playnite.link/) for the list of features.
+Это не тема и не скин, а отдельное приложение. Интерфейс переписан с нуля по замерам настоящего PS5 (отступы, размеры плиток, типографика, анимации), а под капотом — проверенный движок открытого [Playnite](https://github.com/JosefNemec/Playnite).
 
-Download
----------
+## Чем лучше PS5-тем для Playnite
 
-Grab the latest installer or portable package from the [download](https://playnite.link/download.html) page. Playnite will automatically notify you about a new version upon release.
+Темы для Playnite меняют цвета и картинки, но экраны и поведение остаются от Playnite. В Nexus OS переделано само приложение:
 
-Requirements: Windows 10 or 11
+| | PS5-темы для Playnite | **Nexus OS** |
+|---|:---:|:---:|
+| Главный экран как на PS5: выбранная плитка стоит слева, логотип игры поверх арта | частично | ✅ |
+| Встроенный магазин: новинки, скидки, каталог, страница игры | — | ✅ |
+| Установка игр Steam прямо из интерфейса, с прогрессом | — | ✅ |
+| Control Center по кнопке PS / Guide | — | ✅ |
+| Время в игре и достижения Steam на главном экране | — | ✅ |
+| Анимации и звуки в духе PS5 | — | ✅ |
+| Игровой режим и вентиляторы на максимум (HP Victus / Omen) | — | ✅ |
+| Любой геймпад: Xbox, DualSense, DualShock | ✅ | ✅ |
 
-FAQ, Known Issues, user manual
----------
-Can be found [here](https://api.playnite.link/docs/)
+## Что внутри
 
-Questions, issues etc.
----------
-If you find a bug please file an [issue](https://github.com/JosefNemec/Playnite/issues) and if relevant (crashes, broken features) please attach a diagnostics package, which can be created from inside the "About Playnite..." submenu.
+**Главный экран.** Ряд игр, выбранная плитка увеличивается и остаётся на месте, фон — полноэкранный арт, вместо названия — настоящий логотип игры. Внизу карточки «Активность»: время в игре, последний запуск, прогресс достижений.
 
-Biggest community around Playnite currently gathers on our [Discord server](https://playnite.link/discord) and [Reddit](https://www.reddit.com/r/playnite/).
+**Магазин.** Вкладки «Новое», «Скидки», «Каталог» в стиле PS Store. Только крупные игры, без мусора. Подборка «Рекомендуем тебе» учитывает, во что ты уже играешь. Страница игры со скриншотами, изданиями и DLC. «Установить» качает игру через Steam в фоне, прогресс видно прямо в Nexus OS.
 
-Privacy Statement
----------
-Playnite itself doesn't store any user information and you generally don't need to provide any information to import installed games. All game library data is stored locally on your PC.
+<p align="center"><img src="docs/screenshots/store.jpg" width="900" alt="Магазин"></p>
 
-Account connection process depends on how a library plugin is implemented, but is usually done via official login web forms and only the web session cookies or tokens are stored, the same way when you login to those services via the web browser.
+**Библиотека.** «Установлено», «Ваша коллекция», «Лаунчеры» — все твои игры из всех магазинов сразу.
 
-Add-ons
----------
-Playnite can be extended with plugins (written in .NET languages), PowerShell scripts and user interface themes.
+<p align="center"><img src="docs/screenshots/library.jpg" width="900" alt="Библиотека"></p>
 
-See the [extensions portal](https://api.playnite.link/docs/tutorials/index.html) for more information about how to make these addons.
+**Control Center.** Кнопка PS на геймпаде (или F1) открывает нижнюю панель, как на консоли: магазин, библиотека, игровой режим, питание.
 
-Translations
----------
+**Только игры.** Утилиты из Steam (Wallpaper Engine, Lossless Scaling и подобные) прячутся автоматически.
 
-We use Crowdin to manage localization, please join our project if you want to submit translations:
+**Загрузочный экран и звуки.** Анимированная заставка при запуске и звуки навигации, синтезированные с нуля.
 
-https://crowdin.com/project/playnite
+## Как запустить
 
-Proofreading changes to original English strings can be submitted by creating pull request for [LocSource.xaml](https://github.com/JosefNemec/Playnite/blob/devel/source/Playnite/Localization/LocSource.xaml) file.
+1. Скачай `NexusOS-*.zip` из [Releases](../../releases/latest).
+2. Распакуй в любую папку **вне** «Документов», например `C:\Games\NexusOS`.
+3. Запусти `Playnite.FullscreenApp.exe`. Ярлык на рабочий стол — по желанию.
+4. Установленные игры Steam подтянутся сами. Другие магазины подключаются в обычном режиме: `Playnite.DesktopApp.exe` → меню → «Библиотека» → «Настроить интеграции».
 
-Code Contributions
----------
+Программа портативная: ничего не ставит в систему, всё хранит в своей папке. Удалить — значит удалить папку.
 
-Pull requests are generally on pause because majority of code base is being rewritten for Playnite 11. Smaller "safe" changes for P10 might get accepted based on what they and if they come with test coverage. If you plan to work on bigger changes, please discuss it first in related issue or on Discord, thank you.
+**Требования:** Windows 10/11 x64, .NET Framework 4.6.2+ (в Windows 10/11 уже есть), DirectX 11. Лучше всего смотрится на телевизоре или мониторе 1080p/4K.
 
-Please ask in the related issue first before starting implementing something to make sure that nobody else is already working on it. If an issue doesn't exist for your feature/bug fix, create one first.
+> Windows SmartScreen может предупредить, что программа не подписана. Нажми «Подробнее» → «Выполнить в любом случае».
 
-Regarding code styling, there are only a few major rules:
+## Управление
 
-- private fields and properties should use camelCase (without underscore)
-- all methods (private and public) should use PascalCase
-- use spaces instead of tabs with 4 spaces width
-- add empty line between code block end `}` and additional expression
-- always encapsulate the code body after *if, for, foreach, while* etc. with curly braces:
+| Действие | Геймпад | Клавиатура |
+|---|---|---|
+| Навигация | стик / крестовина | стрелки |
+| Выбрать / Играть | A / ✕ | Enter |
+| Назад | B / ○ | Esc |
+| Control Center | PS / Guide | F1 |
+| Игры ↔ Магазин | L2 / R2 | — |
+| Вкладки | LB / RB (L1 / R1) | PageUp / PageDown |
+| Магазин / Библиотека | — | F4 / F5 |
+| Обычный режим Playnite | — | F11 |
 
-```csharp
-if (true)
-{
-    DoSomething();
-}
+## Игровой режим (ноутбуки HP)
 
-DoSomethingElse();
+Кнопка-молния в шапке включает режим производительности и вентиляторы на максимум через WMI BIOS (HP Victus / Omen). Один раз запусти `GameMode\register.ps1` — скрипт сам попросит права администратора и создаст задачи планировщика, чтобы дальше Nexus OS работал без прав администратора. На других ноутбуках эти переключатели ничего не делают.
+
+## Сборка из исходников
+
+Нужны Visual Studio 2022 или Build Tools с поддержкой .NET Framework 4.6.2 (`dotnet build` не подходит из-за COM-ссылок).
+
+```
+MSBuild source\Playnite.FullscreenApp\Playnite.FullscreenApp.csproj -p:Configuration=Debug -p:Platform=x86
+MSBuild source\Playnite.DesktopApp\Playnite.DesktopApp.csproj -p:Configuration=Debug -p:Platform=x86
 ```
 
-instead of
+Звуки интерфейса генерирует скрипт: `python branding/make_sounds.py <папка Audio темы>` (нужен numpy).
 
-```csharp
-if (true)
-    DoSomething();
-DoSomethingElse();
-```
+## Статус
 
-Branches
----------
-* `master` - default branch representing state of currently released build.
-* `devel` - development branch containing latest changes. All pull requests should be made against `devel` branch.
-* `devel*` - development branches for specific features/versions.
+Ранняя версия **0.1**. Главный экран, магазин и библиотека работают, но доведено ещё не всё:
+- Epic / GOG / Xbox подключаются пока только через обычный режим Playnite.
+- Покупка открывается в Steam; Nexus OS сам ничего не продаёт.
+- Часть второстепенных меню ещё в стиле Playnite.
 
-Roadmap
----------
+Нашёл баг или есть идея — открывай [Issue](../../issues).
 
-Playnite is currently being rewritten from scratch for next major version release 11. The work is being done in private repository until beta release, after which the code will be release in this repository under the same license as current version 10 release. There is no list of planned changes and new features for version 11.
+## Правовое
 
-Development
----------
+Nexus OS — фанатский некоммерческий проект. Он **не связан** с Sony Interactive Entertainment и не одобрен ею. PlayStation и PS5 — товарные знаки Sony Interactive Entertainment. В проекте нет логотипов, шрифтов и звуков Sony: шрифт — Noto Sans, иконки — Material Icons, звуки синтезированы с нуля. Арты и логотипы игр загружаются со Steam и принадлежат их правообладателям.
 
-See the [wiki](https://github.com/JosefNemec/Playnite/wiki/Building) for info about building and setting up the development environment.
+Основано на [Playnite](https://github.com/JosefNemec/Playnite) © Josef Nemec (MIT). Если тебе нравится Nexus OS, поддержи и автора Playnite на [Patreon](https://www.patreon.com/playnite). Сторонние компоненты — в [NOTICE.md](NOTICE.md).
 
-Others
----------
-
-This program uses free code signing provided by [SignPath.io](https://signpath.io?utm_source=foundation&utm_medium=github&utm_campaign=playnite), and a free code signing certificate by the [SignPath Foundation](https://signpath.org?utm_source=foundation&utm_medium=github&utm_campaign=playnite)
-
-[![Capture](https://user-images.githubusercontent.com/3874087/128503363-9c39f8cd-9900-4a8b-83f2-81359d4fc731.PNG)](https://about.signpath.io?utm_source=foundation&utm_medium=github&utm_campaign=playnite)
+Лицензия: [MIT](LICENSE.md).
