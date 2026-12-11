@@ -1352,6 +1352,15 @@ namespace Playnite.FullscreenApp.Store
         }
 
         // ---------- launchers (GeForce NOW-like "connected accounts") ----------
+        private static string RuGames(int n)
+        {
+            var m10 = n % 10;
+            var m100 = n % 100;
+            if (m10 == 1 && m100 != 11) return "игра";
+            if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return "игры";
+            return "игр";
+        }
+
         private void BuildLaunchers()
         {
             content.Children.Clear();
@@ -1378,11 +1387,11 @@ namespace Playnite.FullscreenApp.Store
                 var connected = l.Games > 0;
                 var st = new StackPanel { Margin = new Thickness(26, 22, 26, 22) };
                 st.Children.Add(T(l.Name, 28, "FontNotoSemiBold"));
-                st.Children.Add(new TextBlock { Text = connected ? Nx.T($"Подключён · {l.Games} игр, установлено {l.Installed}", $"Connected · {l.Games} games, {l.Installed} installed") : Nx.T("Не подключён", "Not connected"), FontSize = 19, FontFamily = Font("FontNotoLight"), Foreground = connected ? new SolidColorBrush(Color.FromRgb(0x6C, 0xE0, 0x8A)) : Secondary, Margin = new Thickness(0, 8, 0, 14), TextWrapping = TextWrapping.Wrap });
+                st.Children.Add(new TextBlock { Text = connected ? Nx.T($"Подключён · {l.Games} {RuGames(l.Games)}, установлено {l.Installed}", $"Connected · {l.Games} {(l.Games == 1 ? "game" : "games")}, {l.Installed} installed") : Nx.T("Не подключён", "Not connected"), FontSize = 19, FontFamily = Font("FontNotoLight"), Foreground = connected ? new SolidColorBrush(Color.FromRgb(0x6C, 0xE0, 0x8A)) : Secondary, Margin = new Thickness(0, 8, 0, 14), TextWrapping = TextWrapping.Wrap });
                 // Opens the launcher's account sign-in right inside Nexus OS; saving re-imports its games.
                 // Launchers without account settings just refresh.
                 var hasAccount = l.Connect != null;
-                var action = T(!hasAccount ? Nx.T("Обновить библиотеку", "Refresh library")
+                var action = T(!hasAccount ? (connected ? Nx.T("Обновить библиотеку", "Refresh library") : Nx.T("Найти установленные игры", "Find installed games"))
                     : connected ? Nx.T("Аккаунт и обновление", "Account & refresh") : Nx.T("Подключить аккаунт", "Connect account"), 20, "FontNotoSemiBold");
                 action.HorizontalAlignment = HorizontalAlignment.Left;
                 st.Children.Add(action);

@@ -213,7 +213,7 @@ namespace Playnite.Common
             catch (Exception e)
             {
                 logger.Error(e, $"Failed to deserialize {typeof(T).FullName} from yaml:");
-                logger.Debug(yaml);
+                logger.Debug(yaml == null ? "" : (yaml.Length > 2000 ? yaml.Substring(0, 2000) + "…" : yaml));
                 throw;
             }
         }
@@ -332,7 +332,7 @@ namespace Playnite.Common
             catch (Exception e)
             {
                 logger.Error(e, $"Failed to deserialize {typeof(T).FullName} from json:");
-                logger.Debug(json);
+                logger.Debug(json == null ? "" : (json.Length > 2000 ? json.Substring(0, 2000) + "…" : json));
                 throw;
             }
         }
@@ -474,7 +474,7 @@ namespace Playnite.Common
             catch (Exception e)
             {
                 logger.Error(e, $"Failed to deserialize {typeof(T).FullName} from toml:");
-                logger.Debug(toml);
+                logger.Debug(toml == null ? "" : (toml.Length > 2000 ? toml.Substring(0, 2000) + "…" : toml));
                 throw;
             }
         }

@@ -23,6 +23,9 @@ namespace Playnite.FullscreenApp.Store
         public static bool? Open(Window owner, LibraryPlugin plugin)
         {
             var settings = plugin.GetSettings(false);
+            // plugin views resolve StaticResources at construction time, so desktop-mode keys must already
+            // exist in the application resources (window resources are too late)
+            EnsureAppResources();
             var view = plugin.GetSettingsView(false);
             if (settings == null || view == null)
             {
@@ -83,8 +86,8 @@ namespace Playnite.FullscreenApp.Store
             var hint = new TextBlock
             {
                 Text = Nx.T(
-                    "Включи «Подключить аккаунт» и нажми «Войти» — окно входа магазина откроется поверх. Затем «Сохранить».",
-                    "Turn on \"Connect account\" and press \"Authenticate\" — the store's sign-in opens on top. Then press Save."),
+                    "Включи «Подключить аккаунт» и нажми кнопку входа («Аутентификация» или «Войти») — окно магазина откроется поверх. Затем «Сохранить и обновить игры».",
+                    "Turn on \"Connect account\" and press the sign-in button (\"Authenticate\" or \"Sign in\") — the store's window opens on top. Then \"Save and refresh games\"."),
                 Foreground = Secondary,
                 FontSize = 20,
                 TextWrapping = TextWrapping.Wrap,
@@ -160,6 +163,42 @@ namespace Playnite.FullscreenApp.Store
             return saved;
         }
 
+        private static void EnsureAppResources()
+        {
+            var app = Application.Current?.Resources;
+            if (app == null)
+            {
+                return;
+            }
+
+            void Add(string key, Func<object> value)
+            {
+                if (!app.Contains(key) && Application.Current.TryFindResource(key) == null)
+                {
+                    app[key] = value();
+                }
+            }
+
+            Add("True", () => true);
+            Add("False", () => false);
+            Add("BaseTextBlockStyle", () =>
+            {
+                var tb = new Style(typeof(TextBlock));
+                tb.Setters.Add(new Setter(TextBlock.ForegroundProperty, Brushes.White));
+                tb.Setters.Add(new Setter(TextBlock.FontSizeProperty, 22.0));
+                tb.Setters.Add(new Setter(TextBlock.VerticalAlignmentProperty, VerticalAlignment.Center));
+                return tb;
+            });
+            Add("NormalBrush", () => Brushes.White);
+            Add("WarningBrush", () => new SolidColorBrush(Color.FromRgb(0xFF, 0x6B, 0x6B)));
+            Add("EnumConverter", () => new Playnite.Converters.EnumToBooleanConverter());
+            Add("ObjectToStringConverter", () => new Playnite.Converters.ObjectToStringConverter());
+            Add("NegateConverter", () => new Playnite.Converters.NegateConverter());
+            Add("BooleanToVisibilityConverter", () => new Playnite.Converters.BooleanToVisibilityConverter());
+            Add("InvertedBooleanToVisibilityConverter", () => new Playnite.Converters.InvertedBooleanToVisibilityConverter());
+            Add("EnumToBooleanConverter", () => new Playnite.Converters.EnumToBooleanConverter());
+        }
+
         private static FontFamily TryFont(string key)
         {
             return Application.Current?.TryFindResource(key) as FontFamily;
@@ -231,6 +270,67 @@ namespace Playnite.FullscreenApp.Store
             tpl.Triggers.Add(over);
             bt.Setters.Add(new Setter(Control.TemplateProperty, tpl));
             r[typeof(Button)] = bt;
+
+            // plugin settings are usually a TabControl: transparent body, dark pill tabs
+            var tc = new Style(typeof(TabControl));
+            tc.Setters.Add(new Setter(Control.BackgroundProperty, Brushes.Transparent));
+            tc.Setters.Add(new Setter(Control.BorderThicknessProperty, new Thickness(0)));
+            tc.Setters.Add(new Setter(Control.ForegroundProperty, Brushes.White));
+            tc.Setters.Add(new Setter(Control.PaddingProperty, new Thickness(0, 18, 0, 0)));
+            var tcTpl = new ControlTemplate(typeof(TabControl));
+            var tcDock = new FrameworkElementFactory(typeof(DockPanel));
+            var tcHead = new FrameworkElementFactory(typeof(WrapPanel));
+            tcHead.SetValue(System.Windows.Controls.Panel.IsItemsHostProperty, true);
+            tcHead.SetValue(DockPanel.DockProperty, Dock.Top);
+            tcDock.AppendChild(tcHead);
+            var tcBody = new FrameworkElementFactory(typeof(ContentPresenter));
+            tcBody.SetValue(ContentPresenter.ContentSourceProperty, "SelectedContent");
+            tcBody.SetValue(FrameworkElement.MarginProperty, new Thickness(0, 18, 0, 0));
+            tcDock.AppendChild(tcBody);
+            tcTpl.VisualTree = tcDock;
+            tc.Setters.Add(new Setter(Control.TemplateProperty, tcTpl));
+            r[typeof(TabControl)] = tc;
+
+            var ti = new Style(typeof(TabItem));
+            ti.Setters.Add(new Setter(Control.ForegroundProperty, Brushes.White));
+            ti.Setters.Add(new Setter(Control.FontSizeProperty, 20.0));
+            ti.Setters.Add(new Setter(FrameworkElement.FocusVisualStyleProperty, null));
+            var tiTpl = new ControlTemplate(typeof(TabItem));
+            var tiB = new FrameworkElementFactory(typeof(Border), "B");
+            tiB.SetValue(Border.CornerRadiusProperty, new CornerRadius(24));
+            tiB.SetValue(Border.PaddingProperty, new Thickness(22, 8, 22, 10));
+            tiB.SetValue(FrameworkElement.MarginProperty, new Thickness(0, 0, 10, 8));
+            tiB.SetValue(Border.BorderThicknessProperty, new Thickness(3));
+            tiB.SetValue(Border.BorderBrushProperty, Brushes.Transparent);
+            tiB.SetValue(Border.BackgroundProperty, new SolidColorBrush(Color.FromArgb(0x22, 255, 255, 255)));
+            var tiCp = new FrameworkElementFactory(typeof(ContentPresenter), "C");
+            tiCp.SetValue(ContentPresenter.ContentSourceProperty, "Header");
+            tiB.AppendChild(tiCp);
+            tiTpl.VisualTree = tiB;
+            var tiSel = new Trigger { Property = TabItem.IsSelectedProperty, Value = true };
+            tiSel.Setters.Add(new Setter(Border.BackgroundProperty, Brushes.White, "B"));
+            tiSel.Setters.Add(new Setter(System.Windows.Documents.TextElement.ForegroundProperty, Brushes.Black, "C"));
+            tiTpl.Triggers.Add(tiSel);
+            var tiFocus = new Trigger { Property = UIElement.IsKeyboardFocusedProperty, Value = true };
+            tiFocus.Setters.Add(new Setter(Border.BorderBrushProperty, Brushes.White, "B"));
+            tiTpl.Triggers.Add(tiFocus);
+            ti.Setters.Add(new Setter(Control.TemplateProperty, tiTpl));
+            r[typeof(TabItem)] = ti;
+
+            var rb = new Style(typeof(RadioButton));
+            rb.Setters.Add(new Setter(Control.ForegroundProperty, Brushes.White));
+            rb.Setters.Add(new Setter(FrameworkElement.MarginProperty, new Thickness(0, 6, 0, 6)));
+            rb.Setters.Add(new Setter(FrameworkElement.LayoutTransformProperty, new ScaleTransform(1.2, 1.2)));
+            r[typeof(RadioButton)] = rb;
+
+            var hl = new Style(typeof(System.Windows.Documents.Hyperlink));
+            hl.Setters.Add(new Setter(System.Windows.Documents.TextElement.ForegroundProperty, new SolidColorBrush(Color.FromRgb(0x8A, 0xB4, 0xFF))));
+            r[typeof(System.Windows.Documents.Hyperlink)] = hl;
+
+            var gb = new Style(typeof(GroupBox));
+            gb.Setters.Add(new Setter(Control.ForegroundProperty, Brushes.White));
+            gb.Setters.Add(new Setter(Control.BorderBrushProperty, new SolidColorBrush(Color.FromArgb(0x44, 255, 255, 255))));
+            r[typeof(GroupBox)] = gb;
 
             var tx = new Style(typeof(TextBox));
             tx.Setters.Add(new Setter(Control.FontSizeProperty, 20.0));

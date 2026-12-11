@@ -360,8 +360,18 @@ namespace Playnite.FullscreenApp.Controls.Views
             }
             catch (Exception e)
             {
-                LogManager.GetLogger().Error(e, "Nexus OS: in-app sign-in failed for " + plugin.Name + ", using desktop mode.");
-                mainModel.SwitchToDesktopMode(plugin.Id);
+                LogManager.GetLogger().Error(e, "Nexus OS: in-app sign-in failed for " + plugin.Name + ".");
+                var ask = FullscreenApplication.Current.Dialogs.ShowMessage(
+                    Nx.T(
+                        "Не удалось открыть вход в " + plugin.Name + " внутри Nexus OS.\nОткрыть его в расширенном режиме? Nexus OS вернётся сам после входа.",
+                        "Couldn't open the " + plugin.Name + " sign-in inside Nexus OS.\nOpen it in advanced mode? Nexus OS comes back by itself after sign-in."),
+                    plugin.Name,
+                    MessageBoxButton.YesNo);
+                if (ask == MessageBoxResult.Yes)
+                {
+                    mainModel.SwitchToDesktopMode(plugin.Id);
+                }
+
                 return;
             }
 
