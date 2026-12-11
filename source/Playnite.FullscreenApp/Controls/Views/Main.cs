@@ -347,6 +347,39 @@ namespace Playnite.FullscreenApp.Controls.Views
             }
         }
 
+        /// <summary>
+        /// Launcher account sign-in inside Nexus OS. If the plugin's view can't be hosted here,
+        /// falls back to Playnite desktop mode (which opens the same sign-in and comes back by itself).
+        /// </summary>
+        private async System.Threading.Tasks.Task ConnectLauncherAsync(Playnite.SDK.Plugins.LibraryPlugin plugin)
+        {
+            bool? result;
+            try
+            {
+                result = Store.NexusConnect.Open(Window.GetWindow(this), plugin);
+            }
+            catch (Exception e)
+            {
+                LogManager.GetLogger().Error(e, "Nexus OS: in-app sign-in failed for " + plugin.Name + ", using desktop mode.");
+                mainModel.SwitchToDesktopMode(plugin.Id);
+                return;
+            }
+
+            if (result == false)
+            {
+                return;
+            }
+
+            try
+            {
+                await mainModel.UpdateLibrary(plugin);
+            }
+            catch (Exception e)
+            {
+                LogManager.GetLogger().Warn(e, "Launcher refresh failed: " + plugin.Name);
+            }
+        }
+
         // ===== PS5-like power menu (opened from the Control Center power icon) =====
         private Border powerMenu;
 
@@ -446,6 +479,21 @@ namespace Playnite.FullscreenApp.Controls.Views
             nexusStore = new Store.NexusStore { Visibility = Visibility.Collapsed };
             var steam = Guid.Parse("CB91DFC9-B977-43BF-8E70-55F46E410FAB");
 
+            // First start: welcome on the Launchers page, so the user connects every store before anything else.
+            var welcomeMarker = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "nexus_welcome.done");
+            if (!System.IO.File.Exists(welcomeMarker) && string.IsNullOrEmpty(Environment.GetEnvironmentVariable("NEXUS_AUTOMATION")))
+            {
+                var welcomeTimer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(4) };
+                welcomeTimer.Tick += (_, __) =>
+                {
+                    welcomeTimer.Stop();
+                    try { System.IO.File.WriteAllText(welcomeMarker, DateTime.Now.ToString("o")); } catch { }
+                    OpenStore(true);
+                    nexusStore.OpenWelcome();
+                };
+                welcomeTimer.Start();
+            }
+
             // every game of every connected launcher (installed or just owned)
             nexusStore.LibraryProvider = () => Dispatcher.Invoke(() =>
             {
@@ -477,8 +525,8 @@ namespace Playnite.FullscreenApp.Controls.Views
                     Games = games.Count(g => g.PluginId == pl.Id),
                     Installed = games.Count(g => g.PluginId == pl.Id && g.IsInstalled),
                     Connect = pl.Properties?.HasSettings == true
-                        ? () => Dispatcher.BeginInvoke(new Action(() => mainModel.SwitchToDesktopMode(pl.Id)))
-                        : (Action)null,
+                        ? (Func<System.Threading.Tasks.Task>)(() => ConnectLauncherAsync(pl))
+                        : null,
                     Refresh = () => Dispatcher.BeginInvoke(new Action(async () =>
                     {
                         try { await mainModel.UpdateLibrary(pl); }

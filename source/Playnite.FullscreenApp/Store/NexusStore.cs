@@ -33,7 +33,7 @@ namespace Playnite.FullscreenApp.Store
         public int Games;
         public int Installed;
         public Action Refresh;
-        public Action Connect;
+        public Func<System.Threading.Tasks.Task> Connect;
     }
 
     /// <summary>
@@ -612,6 +612,16 @@ namespace Playnite.FullscreenApp.Store
             ShowTab(0);
         }
 
+        private bool welcome;
+
+        /// <summary>First start: Game Library → Launchers with a welcome text, so all stores get connected right away.</summary>
+        public void OpenWelcome()
+        {
+            Open(true);
+            welcome = true;
+            ShowTab(2);
+        }
+
         // ---------- open / close / back ----------
         public void Open(bool library = false)
         {
@@ -760,6 +770,7 @@ namespace Playnite.FullscreenApp.Store
 
         private async void ShowTab(int index, bool fromTabFocus = false)
         {
+            if (index != 2 || mode != Mode.Library) welcome = false;
             suppressFocus = fromTabFocus;
             SetActiveTab(index);
             subBlocks.Clear();
@@ -1345,6 +1356,18 @@ namespace Playnite.FullscreenApp.Store
         {
             content.Children.Clear();
             content.Children.Add(Spacer(250));
+            if (welcome)
+            {
+                var hi = T(Nx.T("Добро пожаловать в Nexus OS", "Welcome to Nexus OS"), 46, "FontNotoSemiBold");
+                hi.Margin = new Thickness(Left, 0, 0, 10);
+                content.Children.Add(hi);
+                var sub = T(Nx.T("Подключи свои магазины — все игры из Steam, Epic, GOG, Xbox и других будут здесь, в одном месте.",
+                    "Connect your stores — every game from Steam, Epic, GOG, Xbox and more, right here in one place."), 24, "FontNotoLight", Secondary);
+                sub.Margin = new Thickness(Left, 0, Left, 40);
+                sub.TextWrapping = TextWrapping.Wrap;
+                content.Children.Add(sub);
+            }
+
             var cap = T(Nx.T("Подключённые лаунчеры", "Connected launchers"), 24, "FontNotoLight", Secondary);
             cap.Margin = new Thickness(Left, 0, 0, 18);
             content.Children.Add(cap);
@@ -1356,16 +1379,28 @@ namespace Playnite.FullscreenApp.Store
                 var st = new StackPanel { Margin = new Thickness(26, 22, 26, 22) };
                 st.Children.Add(T(l.Name, 28, "FontNotoSemiBold"));
                 st.Children.Add(new TextBlock { Text = connected ? Nx.T($"Подключён · {l.Games} игр, установлено {l.Installed}", $"Connected · {l.Games} games, {l.Installed} installed") : Nx.T("Не подключён", "Not connected"), FontSize = 19, FontFamily = Font("FontNotoLight"), Foreground = connected ? new SolidColorBrush(Color.FromRgb(0x6C, 0xE0, 0x8A)) : Secondary, Margin = new Thickness(0, 8, 0, 14), TextWrapping = TextWrapping.Wrap });
-                // Not connected: sign in (opens the launcher's own login in Playnite desktop mode, then comes back).
-                // Connected: pull new games from that launcher.
-                var canConnect = !connected && l.Connect != null;
-                var action = T(canConnect ? Nx.T("Подключить аккаунт", "Connect account") : Nx.T("Обновить библиотеку", "Refresh library"), 20, "FontNotoSemiBold");
+                // Opens the launcher's account sign-in right inside Nexus OS; saving re-imports its games.
+                // Launchers without account settings just refresh.
+                var hasAccount = l.Connect != null;
+                var action = T(!hasAccount ? Nx.T("Обновить библиотеку", "Refresh library")
+                    : connected ? Nx.T("Аккаунт и обновление", "Account & refresh") : Nx.T("Подключить аккаунт", "Connect account"), 20, "FontNotoSemiBold");
                 action.HorizontalAlignment = HorizontalAlignment.Left;
                 st.Children.Add(action);
                 var card = Focusable(new Border { Width = 504, Height = 170, CornerRadius = new CornerRadius(10), Background = TileBg, Child = st }, 12);
                 card.Margin = new Thickness(0, 0, 32, 32);
                 var info = l;
-                card.Click += (_, __) => { if (canConnect) info.Connect(); else info.Refresh?.Invoke(); };
+                card.Click += async (_, __) =>
+                {
+                    if (hasAccount)
+                    {
+                        await info.Connect();
+                        if (mode == Mode.Library) BuildLaunchers();
+                    }
+                    else
+                    {
+                        info.Refresh?.Invoke();
+                    }
+                };
                 card.DataContext = info;
                 wrap.Children.Add(card);
             }
