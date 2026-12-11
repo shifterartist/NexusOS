@@ -66,6 +66,10 @@ namespace Playnite
         [Option("userdatadir")]
         public string UserDataDir { get; set; }
 
+        /// <summary>Nexus OS: plugin id whose sign-in to open in desktop mode, then return to fullscreen.</summary>
+        [Option("connectplugin")]
+        public string ConnectPlugin { get; set; }
+
         [Option("fullscreenwidth")]
         public int FullscreenWidth { get; set; }
 

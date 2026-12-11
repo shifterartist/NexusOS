@@ -470,12 +470,15 @@ namespace Playnite.FullscreenApp.Controls.Views
             // "connected accounts" like GeForce NOW: one card per launcher with game counts
             nexusStore.LaunchersProvider = () => Dispatcher.Invoke(() =>
             {
-                var games = mainModel.Database.Games.ToList();
+                var games = mainModel.Database.Games.Where(g => !g.Hidden).ToList();
                 return mainModel.App.Extensions.LibraryPlugins.Select(pl => new Store.LauncherInfo
                 {
                     Name = pl.Name,
                     Games = games.Count(g => g.PluginId == pl.Id),
                     Installed = games.Count(g => g.PluginId == pl.Id && g.IsInstalled),
+                    Connect = pl.Properties?.HasSettings == true
+                        ? () => Dispatcher.BeginInvoke(new Action(() => mainModel.SwitchToDesktopMode(pl.Id)))
+                        : (Action)null,
                     Refresh = () => Dispatcher.BeginInvoke(new Action(async () =>
                     {
                         try { await mainModel.UpdateLibrary(pl); }

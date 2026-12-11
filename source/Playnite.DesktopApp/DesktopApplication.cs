@@ -226,6 +226,14 @@ namespace Playnite.DesktopApp
             MainModel.OpenView();
             CurrentNative.MainWindow = MainModel.Window.Window;
 
+            // Nexus OS: "Connect account" from the fullscreen launchers page lands here.
+            // Show that launcher's sign-in, import its games and go straight back to Nexus OS.
+            if (!isFirstStart && Guid.TryParse(CmdLine.ConnectPlugin, out var connectId))
+            {
+                await ConnectLauncherAndReturnAsync(connectId);
+                return;
+            }
+
             if (isFirstStart)
             {
                 await MainModel.UpdateLibrary(false, true, false);
@@ -238,6 +246,25 @@ namespace Playnite.DesktopApp
 
             // This is most likely safe place to consider application to be started properly
             FileSystem.DeleteFile(PlaynitePaths.SafeStartupFlagFile);
+        }
+
+        private async System.Threading.Tasks.Task ConnectLauncherAndReturnAsync(Guid pluginId)
+        {
+            try
+            {
+                MainModel.OpenPluginSettings(pluginId);
+                var plugin = Extensions.LibraryPlugins.FirstOrDefault(p => p.Id == pluginId);
+                if (plugin != null)
+                {
+                    await MainModel.UpdateLibrary(plugin);
+                }
+            }
+            catch (Exception e) when (!PlayniteEnvironment.ThrowAllErrors)
+            {
+                logger.Error(e, $"Nexus OS: connecting launcher {pluginId} failed.");
+            }
+
+            MainModel.SwitchToFullscreenMode();
         }
 
         private bool ProcessStartupWizard()

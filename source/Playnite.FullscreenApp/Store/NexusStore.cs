@@ -33,6 +33,7 @@ namespace Playnite.FullscreenApp.Store
         public int Games;
         public int Installed;
         public Action Refresh;
+        public Action Connect;
     }
 
     /// <summary>
@@ -1354,14 +1355,17 @@ namespace Playnite.FullscreenApp.Store
                 var connected = l.Games > 0;
                 var st = new StackPanel { Margin = new Thickness(26, 22, 26, 22) };
                 st.Children.Add(T(l.Name, 28, "FontNotoSemiBold"));
-                st.Children.Add(new TextBlock { Text = connected ? Nx.T($"Подключён · {l.Games} игр, установлено {l.Installed}", $"Connected · {l.Games} games, {l.Installed} installed") : "Не подключён: игр не найдено", FontSize = 19, FontFamily = Font("FontNotoLight"), Foreground = connected ? new SolidColorBrush(Color.FromRgb(0x6C, 0xE0, 0x8A)) : Secondary, Margin = new Thickness(0, 8, 0, 14), TextWrapping = TextWrapping.Wrap });
-                var refresh = T(Nx.T("Обновить библиотеку", "Refresh library"), 20, "FontNotoSemiBold");
-                refresh.HorizontalAlignment = HorizontalAlignment.Left;
-                st.Children.Add(refresh);
+                st.Children.Add(new TextBlock { Text = connected ? Nx.T($"Подключён · {l.Games} игр, установлено {l.Installed}", $"Connected · {l.Games} games, {l.Installed} installed") : Nx.T("Не подключён", "Not connected"), FontSize = 19, FontFamily = Font("FontNotoLight"), Foreground = connected ? new SolidColorBrush(Color.FromRgb(0x6C, 0xE0, 0x8A)) : Secondary, Margin = new Thickness(0, 8, 0, 14), TextWrapping = TextWrapping.Wrap });
+                // Not connected: sign in (opens the launcher's own login in Playnite desktop mode, then comes back).
+                // Connected: pull new games from that launcher.
+                var canConnect = !connected && l.Connect != null;
+                var action = T(canConnect ? Nx.T("Подключить аккаунт", "Connect account") : Nx.T("Обновить библиотеку", "Refresh library"), 20, "FontNotoSemiBold");
+                action.HorizontalAlignment = HorizontalAlignment.Left;
+                st.Children.Add(action);
                 var card = Focusable(new Border { Width = 504, Height = 170, CornerRadius = new CornerRadius(10), Background = TileBg, Child = st }, 12);
                 card.Margin = new Thickness(0, 0, 32, 32);
                 var info = l;
-                card.Click += (_, __) => info.Refresh?.Invoke();
+                card.Click += (_, __) => { if (canConnect) info.Connect(); else info.Refresh?.Invoke(); };
                 card.DataContext = info;
                 wrap.Children.Add(card);
             }
@@ -1780,7 +1784,7 @@ namespace Playnite.FullscreenApp.Store
                 case InstallKind.Downloading:
                     pageMainText.Text = Nx.T("Загрузка ", "Downloading ") + (int)(state.Progress * 100) + "%";
                     pageBar.Width = 422 * state.Progress;
-                    pageProgressText.Text = state.Total > 0 ? Nx.T($"{state.Done / 1048576} из {state.Total / 1048576} МБ", $"{state.Done / 1048576} of {state.Total / 1048576} MB") : "Подготовка…";
+                    pageProgressText.Text = state.Total > 0 ? Nx.T($"{state.Done / 1048576} из {state.Total / 1048576} МБ", $"{state.Done / 1048576} of {state.Total / 1048576} MB") : Nx.T("Подготовка…", "Preparing…");
                     break;
                 default:
                     pageMainText.Text = !owned ? Nx.T("Купить в Steam", "Buy on Steam") : requestedAt == DateTime.MinValue ? Nx.T("Установить", "Install") : Nx.T("Подготовка…", "Preparing…");

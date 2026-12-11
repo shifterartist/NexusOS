@@ -742,6 +742,14 @@ namespace Playnite.FullscreenApp.ViewModels
 
         public void SwitchToDesktopMode()
         {
+            SwitchToDesktopMode(null);
+        }
+
+        /// <summary>
+        /// Nexus OS: connectPluginId opens that launcher's sign-in in desktop mode, which then returns to Nexus OS by itself.
+        /// </summary>
+        public void SwitchToDesktopMode(Guid? connectPluginId)
+        {
             Logger.Info("Switching to Desktop mode.");
             if (GlobalTaskHandler.IsActive)
             {
@@ -777,7 +785,8 @@ namespace Playnite.FullscreenApp.ViewModels
                     StartInDesktop = true,
                     MasterInstance = true,
                     SafeStartup = App.CmdLine.SafeStartup,
-                    UserDataDir = App.CmdLine.UserDataDir
+                    UserDataDir = App.CmdLine.UserDataDir,
+                    ConnectPlugin = connectPluginId?.ToString()
                 }.ToString());
         }
 
