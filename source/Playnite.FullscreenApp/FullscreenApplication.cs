@@ -186,6 +186,7 @@ namespace Playnite.FullscreenApp
             }
 
             splashScreen?.Close(new TimeSpan(0));
+            Nx.RegisterResources();
             MainModel.OpenView();
             // Nexus OS boot screen fades out over the freshly opened home screen.
             Boot.BootScreen.Close();

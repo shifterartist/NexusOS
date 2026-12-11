@@ -1139,7 +1139,8 @@ namespace Playnite
             }
         }
 
-        private string language = "english";
+        // Nexus OS: the first start follows the Windows display language (Russian or English).
+        private string language = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ru" ? "ru_RU" : "english";
         [RequiresRestart]
         public string Language
         {

@@ -32,17 +32,43 @@ namespace Playnite.FullscreenApp
             "Video Production", "Web Publishing", "Software Training", "Game Development", "Education", "Accounting"
         };
 
+        private static readonly object runLock = new object();
+        private static int queued;
+
         public static void Start(GameDatabase database)
         {
+            Queue(database);
+            // Steam games are imported after start-up on a fresh install: classify them as they arrive.
+            database.Games.ItemCollectionChanged += (s, e) =>
+            {
+                if (e.AddedItems?.Count > 0)
+                {
+                    Queue(database);
+                }
+            };
+        }
+
+        private static void Queue(GameDatabase database)
+        {
+            if (Interlocked.Exchange(ref queued, 1) == 1)
+            {
+                return;
+            }
+
             Task.Run(() =>
             {
-                try
+                Thread.Sleep(1500);    // let an import batch finish
+                Interlocked.Exchange(ref queued, 0);
+                lock (runLock)
                 {
-                    Run(database);
-                }
-                catch (Exception e)
-                {
-                    logger.Error(e, "Games-only filter failed.");
+                    try
+                    {
+                        Run(database);
+                    }
+                    catch (Exception e)
+                    {
+                        logger.Error(e, "Games-only filter failed.");
+                    }
                 }
             });
         }
@@ -50,27 +76,32 @@ namespace Playnite.FullscreenApp
         private static void Run(GameDatabase database)
         {
             var known = Load();
-            var pending = database.Games
-                .Where(g => g.PluginId == SteamPluginId && !known.ContainsKey(g.GameId))
+            // Apps already handled in THIS library (an app the user unhides by hand stays visible).
+            // Kept next to the database, so a fresh install starts clean even when the verdict cache exists.
+            var appliedFile = Path.Combine(database.DatabasePath ?? string.Empty, "nexus_hidden_applied.txt");
+            var applied = new HashSet<string>(File.Exists(appliedFile) ? File.ReadAllLines(appliedFile) : new string[0]);
+            var steamGames = database.Games
+                .Where(g => g.PluginId == SteamPluginId && ulong.TryParse(g.GameId, out _) && !applied.Contains(g.GameId))
                 .Select(g => new { g.Id, g.GameId })
                 .ToList();
 
-            foreach (var item in pending)
+            foreach (var item in steamGames)
             {
-                if (!ulong.TryParse(item.GameId, out _))
+                if (!known.TryGetValue(item.GameId, out var isGame))
                 {
-                    continue;
+                    var verdict = Classify(item.GameId);
+                    if (verdict == null)
+                    {
+                        continue;    // network error: try again next start
+                    }
+
+                    isGame = verdict.Value;
+                    known[item.GameId] = isGame;
+                    Save(known);
+                    Thread.Sleep(1200);    // be gentle with the store API
                 }
 
-                var isGame = Classify(item.GameId);
-                if (isGame == null)
-                {
-                    continue;    // network error: try again next start
-                }
-
-                known[item.GameId] = isGame.Value;
-                Save(known);
-                if (isGame.Value)
+                if (isGame)
                 {
                     continue;
                 }
@@ -85,7 +116,14 @@ namespace Playnite.FullscreenApp
                         logger.Info($"Hidden non-game: {game.Name}");
                     }
                 });
-                Thread.Sleep(1200);    // be gentle with the store API
+                applied.Add(item.GameId);
+                try
+                {
+                    File.WriteAllLines(appliedFile, applied);
+                }
+                catch
+                {
+                }
             }
         }
 

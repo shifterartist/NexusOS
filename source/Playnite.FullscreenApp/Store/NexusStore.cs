@@ -291,9 +291,9 @@ namespace Playnite.FullscreenApp.Store
 
         private static readonly string[][] GenreList =
         {
-            new[] { "Экшен", "19" }, new[] { "RPG", "122" }, new[] { "Шутер", "1774" }, new[] { "Хоррор", "1667" },
-            new[] { "Гонки", "699" }, new[] { "Спорт", "701" }, new[] { "Симулятор", "599" }, new[] { "Платформер", "1625" },
-            new[] { "Файтинг", "1743" }, new[] { "Приключения", "21" }, new[] { "Стратегия", "9" }, new[] { "Открытый мир", "1695" }
+            new[] { Nx.T("Экшен", "Action"), "19" }, new[] { "RPG", "122" }, new[] { Nx.T("Шутер", "Shooter"), "1774" }, new[] { Nx.T("Хоррор", "Horror"), "1667" },
+            new[] { Nx.T("Гонки", "Racing"), "699" }, new[] { Nx.T("Спорт", "Sports"), "701" }, new[] { Nx.T("Симулятор", "Simulation"), "599" }, new[] { Nx.T("Платформер", "Platformer"), "1625" },
+            new[] { Nx.T("Файтинг", "Fighting"), "1743" }, new[] { Nx.T("Приключения", "Adventure"), "21" }, new[] { Nx.T("Стратегия", "Strategy"), "9" }, new[] { Nx.T("Открытый мир", "Open World"), "1695" }
         };
 
         private class Collection
@@ -304,17 +304,17 @@ namespace Playnite.FullscreenApp.Store
 
         private static readonly Collection[] Collections =
         {
-            new Collection { Name = "От Rockstar Games", ArtId = "1174180", Ids = new[] { "1174180", "271590" } },
-            new Collection { Name = "Легенды PlayStation", ArtId = "1593500", Ids = new[] { "1593500", "2322010", "1817070", "1817190", "2651280", "1151640", "2420110", "2215430", "1888930", "1259420", "1659420", "1649240" } },
+            new Collection { Name = Nx.T("От Rockstar Games", "From Rockstar Games"), ArtId = "1174180", Ids = new[] { "1174180", "271590" } },
+            new Collection { Name = Nx.T("Легенды PlayStation", "PlayStation Legends"), ArtId = "1593500", Ids = new[] { "1593500", "2322010", "1817070", "1817190", "2651280", "1151640", "2420110", "2215430", "1888930", "1259420", "1659420", "1649240" } },
             new Collection { Name = "Assassin's Creed", ArtId = "2208920", Ids = new[] { "2208920", "812140", "582160", "3159330" } },
-            new Collection { Name = "Души и сложные боссы", ArtId = "1245620", Ids = new[] { "1245620", "814380", "374320", "1627720", "1888160", "2358720" } },
-            new Collection { Name = "Ужасы и выживание", ArtId = "2050650", Ids = new[] { "2050650", "883710", "1196590", "1693980", "239140", "534380" } },
-            new Collection { Name = "Лучшие RPG", ArtId = "1086940", Ids = new[] { "1086940", "292030", "1091500", "1716740", "1328670", "489830", "377160" } }
+            new Collection { Name = Nx.T("Души и сложные боссы", "Soulslikes & Tough Bosses"), ArtId = "1245620", Ids = new[] { "1245620", "814380", "374320", "1627720", "1888160", "2358720" } },
+            new Collection { Name = Nx.T("Ужасы и выживание", "Horror & Survival"), ArtId = "2050650", Ids = new[] { "2050650", "883710", "1196590", "1693980", "239140", "534380" } },
+            new Collection { Name = Nx.T("Лучшие RPG", "Best RPGs"), ArtId = "1086940", Ids = new[] { "1086940", "292030", "1091500", "1716740", "1328670", "489830", "377160" } }
         };
 
         private static readonly string[][] Features =
         {
-            new[] { "Одиночная игра", "2" }, new[] { "Мультиплеер", "1" }, new[] { "Кооператив", "9" }, new[] { "Поддержка геймпада", "28" }
+            new[] { Nx.T("Одиночная игра", "Single-player"), "2" }, new[] { Nx.T("Мультиплеер", "Multiplayer"), "1" }, new[] { Nx.T("Кооператив", "Co-op"), "9" }, new[] { Nx.T("Поддержка геймпада", "Controller Support"), "28" }
         };
 
         private string catFeature;        // Steam category id, null = any
@@ -357,8 +357,8 @@ namespace Playnite.FullscreenApp.Store
             }
         }
 
-        private static string[] StoreTabs = { "Новое", "Скидки", "Каталог" };
-        private static string[] LibraryTabs = { "Установлено", "Ваша коллекция", "Лаунчеры" };
+        private static string[] StoreTabs = { Nx.T("Новое", "Latest"), Nx.T("Скидки", "Deals"), Nx.T("Каталог", "Browse") };
+        private static string[] LibraryTabs = { Nx.T("Установлено", "Installed"), Nx.T("Ваша коллекция", "Your Collection"), Nx.T("Лаунчеры", "Launchers") };
 
         // ---------- constructor ----------
         public NexusStore()
@@ -382,7 +382,7 @@ namespace Playnite.FullscreenApp.Store
             var box = new Border { Width = 80, Height = 80, CornerRadius = new CornerRadius(12), Background = new SolidColorBrush(Color.FromRgb(0x15, 0x17, 0x1D)), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(48, 48, 0, 0) };
             iconGlyph = new TextBlock { Text = "\uEA12", FontFamily = Icons, FontSize = 38, Foreground = new SolidColorBrush(Color.FromRgb(0x4D, 0x9B, 0xFF)), HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
             box.Child = iconGlyph;
-            title = T("Магазин Nexus", 32, "FontNotoLight");
+            title = T(Nx.T("Магазин Nexus", "Nexus Store"), 32, "FontNotoLight");
             title.HorizontalAlignment = HorizontalAlignment.Left;
             title.VerticalAlignment = VerticalAlignment.Top;
             title.Margin = new Thickness(Left, 64, 0, 0);
@@ -417,8 +417,8 @@ namespace Playnite.FullscreenApp.Store
                 }
             };
             right.Children.Add(new Border { Child = search, Margin = new Thickness(0, 0, 18, 0) });
-            right.Children.Add(NavPill("\uE8B6", "Поиск", ToggleSearch, out _));
-            right.Children.Add(NavPill("\uE02F", "Библиотека", () => SetMode(mode == Mode.Store ? Mode.Library : Mode.Store), out libraryLabel));
+            right.Children.Add(NavPill("\uE8B6", Nx.T("Поиск", "Search"), ToggleSearch, out _));
+            right.Children.Add(NavPill("\uE02F", Nx.T("Библиотека", "Library"), () => SetMode(mode == Mode.Store ? Mode.Library : Mode.Store), out libraryLabel));
             header.Children.Add(right);
             Children.Add(header);
 
@@ -603,8 +603,8 @@ namespace Playnite.FullscreenApp.Store
         private void SetMode(Mode m)
         {
             mode = m;
-            title.Text = m == Mode.Store ? "Магазин Nexus" : "Игровая библиотека";
-            if (libraryLabel != null) libraryLabel.Text = m == Mode.Store ? "Библиотека" : "Магазин";
+            title.Text = m == Mode.Store ? Nx.T("Магазин Nexus", "Nexus Store") : Nx.T("Игровая библиотека", "Game Library");
+            if (libraryLabel != null) libraryLabel.Text = m == Mode.Store ? Nx.T("Библиотека", "Library") : Nx.T("Магазин", "Store");
             iconGlyph.Text = m == Mode.Store ? "\uEA12" : "\uE02F";
             iconGlyph.Foreground = m == Mode.Store ? new SolidColorBrush(Color.FromRgb(0x4D, 0x9B, 0xFF)) : Brushes.White;
             RebuildTabs();
@@ -769,7 +769,7 @@ namespace Playnite.FullscreenApp.Store
             ScrollAnim.Top(scroll);
             PlayTabIn();
             content.Children.Add(Spacer(250));
-            var loading = T("Загрузка…", 26, "FontNotoLight", Secondary);
+            var loading = T(Nx.T("Загрузка…", "Loading…"), 26, "FontNotoLight", Secondary);
             loading.Margin = new Thickness(Left, 40, 0, 0);
             content.Children.Add(loading);
             if (mode == Mode.Store)
@@ -832,7 +832,7 @@ namespace Playnite.FullscreenApp.Store
             var state = SteamInstaller.GetState(it.Id);
             if (state.Kind != InstallKind.NotInstalled)
             {
-                var text = state.Kind == InstallKind.Installed ? "В библиотеке" : state.Kind == InstallKind.UpdateAvailable ? "Обновление" : "Загрузка";
+                var text = state.Kind == InstallKind.Installed ? Nx.T("В библиотеке", "In Library") : state.Kind == InstallKind.UpdateAvailable ? Nx.T("Обновление", "Update") : Nx.T("Загрузка", "Downloading");
                 g.Children.Add(new Border { Background = new SolidColorBrush(Color.FromArgb(0xE6, 0x10, 0x12, 0x18)), CornerRadius = new CornerRadius(4), Padding = new Thickness(9, 3, 9, 4), Margin = new Thickness(10), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top, Child = T(text, 15, "FontNotoSemiBold") });
             }
 
@@ -909,7 +909,7 @@ namespace Playnite.FullscreenApp.Store
                 head.Children.Add(t);
                 if (all != null)
                 {
-                    var b = Pill("Все", 110, 46, new SolidColorBrush(Color.FromArgb(0x33, 255, 255, 255)), Brushes.White, all);
+                    var b = Pill(Nx.T("Все", "All"), 110, 46, new SolidColorBrush(Color.FromArgb(0x33, 255, 255, 255)), Brushes.White, all);
                     b.HorizontalAlignment = HorizontalAlignment.Right;
                     head.Children.Add(b);
                 }
@@ -1028,13 +1028,13 @@ namespace Playnite.FullscreenApp.Store
             if (top.Count == 0)
             {
                 content.Children.Add(Spacer(250));
-                content.Children.Add(Message("Каталог недоступен. Проверь подключение к интернету."));
+                content.Children.Add(Message(Nx.T("Каталог недоступен. Проверь подключение к интернету.", "The store is unavailable. Check your internet connection.")));
                 return;
             }
 
             // same order as the PlayStation Store concept: hero, trending, new releases, coming soon, sales, free, collections, genres
             content.Children.Add(Hero(top[0]));
-            content.Children.Add(Row("Хиты", top.Skip(1).Take(6), Shape.Hot));
+            content.Children.Add(Row(Nx.T("Хиты", "Top Sellers"), top.Skip(1).Take(6), Shape.Hot));
             FocusFirst();
 
             var owned = (LibraryProvider?.Invoke() ?? new List<LibraryEntry>()).Select(e => e.SteamId).Where(i => !string.IsNullOrEmpty(i)).ToList();
@@ -1042,7 +1042,7 @@ namespace Playnite.FullscreenApp.Store
 
             var newsList = await newsTask;
             if (my != loadVersion) return;
-            if (newsList.Count > 0) content.Children.Add(CaptionGrid("Новые релизы", newsList, 201, 7, 14, () => ShowTab(2)));
+            if (newsList.Count > 0) content.Children.Add(CaptionGrid(Nx.T("Новые релизы", "New Releases"), newsList, 201, 7, 14, () => ShowTab(2)));
             var recs = await recTask;
             if (my != loadVersion) return;
             if (recs.Count >= 4)
@@ -1050,19 +1050,19 @@ namespace Playnite.FullscreenApp.Store
                 // the best pick for this user becomes the hero, the rest go to the "recommended" row
                 content.Children.RemoveAt(0);
                 content.Children.Insert(0, Hero(recs[0]));
-                content.Children.Insert(1, Row("Рекомендуем тебе", recs.Skip(1), Shape.Hot));
+                content.Children.Insert(1, Row(Nx.T("Рекомендуем тебе", "Recommended for You"), recs.Skip(1), Shape.Hot));
                 FocusFirst();
             }
 
             var soonList = await soonTask;
             if (my != loadVersion) return;
-            if (soonList.Count >= 2) content.Children.Add(CaptionGrid("Скоро выйдут", soonList, 201, 7, 7, () => ShowTab(2)));
+            if (soonList.Count >= 2) content.Children.Add(CaptionGrid(Nx.T("Скоро выйдут", "Coming Soon"), soonList, 201, 7, 7, () => ShowTab(2)));
             var dealsList = await dealsTask;
             if (my != loadVersion) return;
-            if (dealsList.Count >= 2) content.Children.Add(CaptionGrid("Скидки и акции", dealsList, 201, 7, 7, () => ShowTab(1)));
+            if (dealsList.Count >= 2) content.Children.Add(CaptionGrid(Nx.T("Скидки и акции", "Deals & Offers"), dealsList, 201, 7, 7, () => ShowTab(1)));
             var freeList = await freeTask;
             if (my != loadVersion) return;
-            if (freeList.Count >= 2) content.Children.Add(CaptionGrid("Бесплатно", freeList, 201, 7, 7, () => ShowTab(2)));
+            if (freeList.Count >= 2) content.Children.Add(CaptionGrid(Nx.T("Бесплатно", "Free"), freeList, 201, 7, 7, () => ShowTab(2)));
             content.Children.Add(CollectionsRow());
             content.Children.Add(GenresRow());
         }
@@ -1086,7 +1086,7 @@ namespace Playnite.FullscreenApp.Store
             var name = T(item.Name, 28, "FontNotoLight");
             name.Margin = new Thickness(2, 14, 0, 0);
             info.Children.Add(name);
-            var label = new TextBlock { Text = "Подробнее", FontSize = 24, FontFamily = Font("FontNotoSemiBold"), Foreground = Brushes.White, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+            var label = new TextBlock { Text = Nx.T("Подробнее", "Learn More"), FontSize = 24, FontFamily = Font("FontNotoSemiBold"), Foreground = Brushes.White, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
             var pill = Focusable(new Border { Width = 236, Height = 64, CornerRadius = new CornerRadius(32), Background = new SolidColorBrush(Color.FromArgb(0x40, 255, 255, 255)), BorderBrush = new SolidColorBrush(Color.FromArgb(0xCC, 255, 255, 255)), BorderThickness = new Thickness(1.5), Child = label }, 36);
             pill.Margin = new Thickness(0, 22, 0, 0);
             pill.HorizontalAlignment = HorizontalAlignment.Left;
@@ -1107,12 +1107,12 @@ namespace Playnite.FullscreenApp.Store
             content.Children.Add(Spacer(230));
             if (deals.Count == 0)
             {
-                content.Children.Add(Message("Сейчас скидок на крупные игры нет."));
+                content.Children.Add(Message(Nx.T("Сейчас скидок на крупные игры нет.", "No deals on major games right now.")));
                 return;
             }
 
-            content.Children.Add(Row("Игры недели", deals.Take(3), Shape.Hot));
-            content.Children.Add(GridOf(deals.Skip(3), "Все скидки"));
+            content.Children.Add(Row(Nx.T("Игры недели", "Games of the Week"), deals.Take(3), Shape.Hot));
+            content.Children.Add(GridOf(deals.Skip(3), Nx.T("Все скидки", "All Deals")));
             FocusFirst();
         }
 
@@ -1141,7 +1141,7 @@ namespace Playnite.FullscreenApp.Store
 
             var sv = new ScrollViewer { HorizontalScrollBarVisibility = ScrollBarVisibility.Hidden, VerticalScrollBarVisibility = ScrollBarVisibility.Disabled, Content = row, Focusable = false, Margin = new Thickness(-16, -16, 0, 0) };
             row.Margin = new Thickness(16, 16, 16, 24);
-            return Section("Коллекции", sv);
+            return Section(Nx.T("Коллекции", "Collections"), sv);
         }
 
         private FrameworkElement GenresRow()
@@ -1164,7 +1164,7 @@ namespace Playnite.FullscreenApp.Store
                 wrap.Children.Add(tile);
             }
 
-            return Section("Жанры", wrap);
+            return Section(Nx.T("Жанры", "Genres"), wrap);
         }
 
         private Button FilterItem(string text, bool on, Action click)
@@ -1185,29 +1185,29 @@ namespace Playnite.FullscreenApp.Store
             root.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             root.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(330) });
 
-            var title = catCollection >= 0 ? Collections[catCollection].Name : catGenre != null ? GenreList.First(x => x[1] == catGenre)[0] : "Все игры";
+            var title = catCollection >= 0 ? Collections[catCollection].Name : catGenre != null ? GenreList.First(x => x[1] == catGenre)[0] : Nx.T("Все игры", "All Games");
             var left = new StackPanel();
             var head = new Grid { Margin = new Thickness(0, 0, 40, 26) };
             head.Children.Add(T(title, 34, "FontNotoSemiBold"));
-            var sort = T("Сортировка: хиты продаж", 20, "FontNotoLight", Secondary);
+            var sort = T(Nx.T("Сортировка: хиты продаж", "Sort: Top Sellers"), 20, "FontNotoLight", Secondary);
             sort.HorizontalAlignment = HorizontalAlignment.Right;
             sort.VerticalAlignment = VerticalAlignment.Bottom;
             head.Children.Add(sort);
             left.Children.Add(head);
-            var loading = Message("Подбираем игры…");
+            var loading = Message(Nx.T("Подбираем игры…", "Finding games…"));
             loading.Margin = new Thickness(0, 10, 0, 0);
             left.Children.Add(loading);
             root.Children.Add(left);
 
             var panel = new StackPanel();
-            panel.Children.Add(T("Фильтры", 30, "FontNotoSemiBold"));
+            panel.Children.Add(T(Nx.T("Фильтры", "Filters"), 30, "FontNotoSemiBold"));
             Button active = null;
             void Group(string name, IEnumerable<string[]> items, string current, Action<string> pick)
             {
                 var lbl = T(name.ToUpperInvariant(), 14, "FontNotoSemiBold", Dim);
                 lbl.Margin = new Thickness(16, 30, 0, 8);
                 panel.Children.Add(lbl);
-                var all = FilterItem("Все", current == null, () => pick(null));
+                var all = FilterItem(Nx.T("Все", "All"), current == null, () => pick(null));
                 if (current == null && active == null) active = all;
                 panel.Children.Add(all);
                 foreach (var it in items)
@@ -1219,8 +1219,8 @@ namespace Playnite.FullscreenApp.Store
                 }
             }
 
-            Group("Жанр", GenreList, catGenre, id => { catGenre = id; catCollection = -1; ShowTab(2); });
-            Group("Особенности", Features, catFeature, id => { catFeature = id; catCollection = -1; ShowTab(2); });
+            Group(Nx.T("Жанр", "Genre"), GenreList, catGenre, id => { catGenre = id; catCollection = -1; ShowTab(2); });
+            Group(Nx.T("Особенности", "Features"), Features, catFeature, id => { catFeature = id; catCollection = -1; ShowTab(2); });
             Grid.SetColumn(panel, 1);
             root.Children.Add(panel);
             content.Children.Add(root);
@@ -1235,7 +1235,7 @@ namespace Playnite.FullscreenApp.Store
             left.Children.Remove(loading);
             if (list.Count == 0)
             {
-                var none = Message("Пока ничего не нашлось.");
+                var none = Message(Nx.T("Пока ничего не нашлось.", "Nothing here yet."));
                 none.Margin = new Thickness(0, 10, 0, 0);
                 left.Children.Add(none);
                 return;
@@ -1251,17 +1251,17 @@ namespace Playnite.FullscreenApp.Store
         private async Task ShowSearchAsync(string term)
         {
             var my = ++loadVersion;
-            if (mode != Mode.Store) { mode = Mode.Store; title.Text = "Магазин Nexus"; iconGlyph.Text = ""; RebuildTabs(); }
+            if (mode != Mode.Store) { mode = Mode.Store; title.Text = Nx.T("Магазин Nexus", "Nexus Store"); iconGlyph.Text = ""; RebuildTabs(); }
             SetActiveTab(2);
             content.Children.Clear();
             heroButton = null;
             ScrollAnim.Top(scroll);
             content.Children.Add(Spacer(250));
-            content.Children.Add(SortBar("Результаты поиска: " + term, string.Empty));
+            content.Children.Add(SortBar(Nx.T("Результаты поиска: ", "Search results: ") + term, string.Empty));
             var items = await SteamStore.SearchAsync(term);
             if (my != loadVersion) return;
             items = items.Where(i => !string.IsNullOrEmpty(i.Id)).ToList();
-            content.Children.Add(items.Count == 0 ? (UIElement)Message("Ничего не найдено.") : GridOf(items, string.Empty));
+            content.Children.Add(items.Count == 0 ? (UIElement)Message(Nx.T("Ничего не найдено.", "No results.")) : GridOf(items, string.Empty));
             FocusFirst();
         }
 
@@ -1283,14 +1283,14 @@ namespace Playnite.FullscreenApp.Store
             var all = LibraryProvider?.Invoke() ?? new List<LibraryEntry>();
             var items = (installedOnly ? all.Where(a => a.Installed || a.Installing) : all).OrderBy(a => a.Name).ToList();
             var bar = new Grid { Margin = new Thickness(Left, 0, Left, 18) };
-            bar.Children.Add(T(installedOnly ? $"Установлено: {items.Count}" : $"Игр в коллекции: {items.Count}", 24, "FontNotoLight", Secondary));
-            var sort = T("Сортировка: по названию", 24, "FontNotoLight", Secondary);
+            bar.Children.Add(T(installedOnly ? Nx.T("Установлено: ", "Installed: ") + items.Count : Nx.T("Игр в коллекции: ", "Games in collection: ") + items.Count, 24, "FontNotoLight", Secondary));
+            var sort = T(Nx.T("Сортировка: по названию", "Sort: Name"), 24, "FontNotoLight", Secondary);
             sort.HorizontalAlignment = HorizontalAlignment.Right;
             bar.Children.Add(sort);
             content.Children.Add(bar);
             if (items.Count == 0)
             {
-                content.Children.Add(Message(installedOnly ? "Установленных игр пока нет." : "Коллекция пуста. Подключи лаунчеры на вкладке «Лаунчеры»."));
+                content.Children.Add(Message(installedOnly ? Nx.T("Установленных игр пока нет.", "No installed games yet.") : Nx.T("Коллекция пуста. Подключи лаунчеры на вкладке «Лаунчеры».", "Your collection is empty. Connect launchers on the Launchers tab.")));
                 return;
             }
 
@@ -1311,7 +1311,7 @@ namespace Playnite.FullscreenApp.Store
             cell.Children.Add(img);
             cell.Children.Add(new Border { VerticalAlignment = VerticalAlignment.Bottom, Height = 90, Background = new LinearGradientBrush(Color.FromArgb(0, 0, 0, 0), Color.FromArgb(0xEE, 0, 0, 0), 90), IsHitTestVisible = false });
             var sub = steam ? SteamInstaller.GetState(e.SteamId) : null;
-            var status = e.Installed ? string.Empty : (sub != null && sub.Kind == InstallKind.Downloading) ? "Загружается " + (int)(sub.Progress * 100) + "%" : e.Installing ? "Устанавливается" : "Не установлена";
+            var status = e.Installed ? string.Empty : (sub != null && sub.Kind == InstallKind.Downloading) ? Nx.T("Загружается ", "Downloading ") + (int)(sub.Progress * 100) + "%" : e.Installing ? Nx.T("Устанавливается", "Installing") : Nx.T("Не установлена", "Not installed");
             var info = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(14, 0, 14, 12) };
             info.Children.Add(T(e.Source ?? string.Empty, 15, "FontNotoSemiBold", Secondary));
             info.Children.Add(T(e.Name, 19, "FontNoto"));
@@ -1340,7 +1340,7 @@ namespace Playnite.FullscreenApp.Store
         {
             content.Children.Clear();
             content.Children.Add(Spacer(250));
-            var cap = T("Подключённые лаунчеры", 24, "FontNotoLight", Secondary);
+            var cap = T(Nx.T("Подключённые лаунчеры", "Connected launchers"), 24, "FontNotoLight", Secondary);
             cap.Margin = new Thickness(Left, 0, 0, 18);
             content.Children.Add(cap);
             var list = LaunchersProvider?.Invoke() ?? new List<LauncherInfo>();
@@ -1350,8 +1350,8 @@ namespace Playnite.FullscreenApp.Store
                 var connected = l.Games > 0;
                 var st = new StackPanel { Margin = new Thickness(26, 22, 26, 22) };
                 st.Children.Add(T(l.Name, 28, "FontNotoSemiBold"));
-                st.Children.Add(new TextBlock { Text = connected ? $"Подключён · {l.Games} игр, установлено {l.Installed}" : "Не подключён: игр не найдено", FontSize = 19, FontFamily = Font("FontNotoLight"), Foreground = connected ? new SolidColorBrush(Color.FromRgb(0x6C, 0xE0, 0x8A)) : Secondary, Margin = new Thickness(0, 8, 0, 14), TextWrapping = TextWrapping.Wrap });
-                var refresh = T("Обновить библиотеку", 20, "FontNotoSemiBold");
+                st.Children.Add(new TextBlock { Text = connected ? Nx.T($"Подключён · {l.Games} игр, установлено {l.Installed}", $"Connected · {l.Games} games, {l.Installed} installed") : "Не подключён: игр не найдено", FontSize = 19, FontFamily = Font("FontNotoLight"), Foreground = connected ? new SolidColorBrush(Color.FromRgb(0x6C, 0xE0, 0x8A)) : Secondary, Margin = new Thickness(0, 8, 0, 14), TextWrapping = TextWrapping.Wrap });
+                var refresh = T(Nx.T("Обновить библиотеку", "Refresh library"), 20, "FontNotoSemiBold");
                 refresh.HorizontalAlignment = HorizontalAlignment.Left;
                 st.Children.Add(refresh);
                 var card = Focusable(new Border { Width = 504, Height = 170, CornerRadius = new CornerRadius(10), Background = TileBg, Child = st }, 12);
@@ -1363,7 +1363,7 @@ namespace Playnite.FullscreenApp.Store
             }
 
             content.Children.Add(wrap);
-            if (list.Count == 0) content.Children.Add(Message("Лаунчеры не найдены."));
+            if (list.Count == 0) content.Children.Add(Message(Nx.T("Лаунчеры не найдены.", "No launchers found.")));
             FocusFirst();
         }
 
@@ -1479,7 +1479,7 @@ namespace Playnite.FullscreenApp.Store
             buttons.Children.Add(pageMain);
             buttons.Children.Add(pageMore);
 
-            pageAlt = Pill("Уже куплено — установить", 422, 56, Brushes.Transparent, Brushes.White, () => StartInstall(), true);
+            pageAlt = Pill(Nx.T("Уже куплено — установить", "Already own it — install"), 422, 56, Brushes.Transparent, Brushes.White, () => StartInstall(), true);
             pageAlt.Margin = new Thickness(0, 16, 0, 0);
             pageAlt.HorizontalAlignment = HorizontalAlignment.Right;
             var barHost = new Border { Height = 5, Width = 422, CornerRadius = new CornerRadius(2.5), Background = new SolidColorBrush(Color.FromArgb(0x33, 255, 255, 255)), Child = pageBar, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 20, 0, 0) };
@@ -1567,16 +1567,16 @@ namespace Playnite.FullscreenApp.Store
             if (current?.Id != item.Id) return;
             if (d == null)
             {
-                pageMeta.Text = "Описание недоступно";
+                pageMeta.Text = Nx.T("Описание недоступно", "No description available");
                 return;
             }
 
             pageFree = (bool?)d["is_free"] ?? false;
             var po = d["price_overview"];
-            if (pageFree) priceText.Text = "Бесплатно";
+            if (pageFree) priceText.Text = Nx.T("Бесплатно", "Free");
             else if (po == null)
             {
-                priceText.Text = "Нет в продаже";
+                priceText.Text = Nx.T("Нет в продаже", "Not for sale");
                 priceText.FontSize = 30;
             }
             else
@@ -1642,11 +1642,11 @@ namespace Playnite.FullscreenApp.Store
             left.Children.Add(new Border { Background = TileBg, CornerRadius = new CornerRadius(14), Padding = new Thickness(40, 34, 40, 38), Margin = new Thickness(0, 48, 0, 0), Child = desc });
 
             // features
-            var map = new Dictionary<string, string> { { "2", "Одиночная игра" }, { "1", "Мультиплеер" }, { "9", "Кооператив" }, { "38", "Онлайн-кооператив" }, { "22", "Достижения Steam" }, { "23", "Облачные сохранения" }, { "28", "Полная поддержка геймпада" }, { "18", "Частичная поддержка геймпада" }, { "36", "PvP онлайн" } };
+            var map = new Dictionary<string, string> { { "2", Nx.T("Одиночная игра", "Single-player") }, { "1", Nx.T("Мультиплеер", "Multiplayer") }, { "9", Nx.T("Кооператив", "Co-op") }, { "38", Nx.T("Онлайн-кооператив", "Online Co-op") }, { "22", Nx.T("Достижения Steam", "Steam Achievements") }, { "23", Nx.T("Облачные сохранения", "Cloud Saves") }, { "28", Nx.T("Полная поддержка геймпада", "Full Controller Support") }, { "18", Nx.T("Частичная поддержка геймпада", "Partial Controller Support") }, { "36", Nx.T("PvP онлайн", "Online PvP") } };
             var feats = (d["categories"] ?? new JArray()).Select(x => (string)x["id"]).Where(map.ContainsKey).Select(x => map[x]).Distinct().ToList();
             if (feats.Count > 0)
             {
-                left.Children.Add(SectionTitle("Особенности"));
+                left.Children.Add(SectionTitle(Nx.T("Особенности", "Features")));
                 var wrap = new WrapPanel();
                 foreach (var f in feats) wrap.Children.Add(new Border { Background = TileBg, CornerRadius = new CornerRadius(22), Padding = new Thickness(22, 9, 22, 11), Margin = new Thickness(0, 0, 14, 14), Child = T(f, 20, "FontNotoLight") });
                 left.Children.Add(wrap);
@@ -1656,7 +1656,7 @@ namespace Playnite.FullscreenApp.Store
             var subs = ((d["package_groups"] as JArray) ?? new JArray()).SelectMany(g => (g["subs"] as JArray) ?? new JArray()).ToList();
             if (subs.Count >= 2)
             {
-                left.Children.Add(SectionTitle("Издания"));
+                left.Children.Add(SectionTitle(Nx.T("Издания", "Editions")));
                 foreach (var sub in subs.Take(4))
                 {
                     var raw = Clean((string)sub["option_text"], 200);
@@ -1670,7 +1670,7 @@ namespace Playnite.FullscreenApp.Store
                     nameBlock.VerticalAlignment = VerticalAlignment.Top;
                     nameBlock.Margin = new Thickness(36, 28, 360, 0);
                     grid.Children.Add(nameBlock);
-                    var sub2 = T("Открыть в Steam", 19, "FontNotoLight", Secondary);
+                    var sub2 = T(Nx.T("Открыть в Steam", "Open in Steam"), 19, "FontNotoLight", Secondary);
                     sub2.VerticalAlignment = VerticalAlignment.Bottom;
                     sub2.Margin = new Thickness(36, 0, 0, 26);
                     grid.Children.Add(sub2);
@@ -1690,7 +1690,7 @@ namespace Playnite.FullscreenApp.Store
             var dlc = ((d["dlc"] as JArray) ?? new JArray()).Select(x => (string)x).Take(6).ToList();
             if (dlc.Count > 0)
             {
-                left.Children.Add(SectionTitle("Дополнения"));
+                left.Children.Add(SectionTitle(Nx.T("Дополнения", "Add-ons")));
                 var addRow = new WrapPanel();
                 left.Children.Add(addRow);
                 FillAddons(addRow, dlc, item.Id);
@@ -1702,20 +1702,20 @@ namespace Playnite.FullscreenApp.Store
             // facts column
             var facts = new StackPanel { Margin = new Thickness(0, 56, 0, 0) };
             void Fact(string label, string value) { if (!string.IsNullOrWhiteSpace(value)) facts.Children.Add(InfoField(label, value)); }
-            Fact("Разработчик", string.Join(", ", (d["developers"] ?? new JArray()).Select(x => (string)x)));
-            Fact("Издатель", string.Join(", ", (d["publishers"] ?? new JArray()).Select(x => (string)x)));
-            Fact("Дата выхода", (string)d["release_date"]?["date"]);
-            Fact("Жанры", string.Join(", ", (d["genres"] ?? new JArray()).Select(x => (string)x["description"])));
+            Fact(Nx.T("Разработчик", "Developer"), string.Join(", ", (d["developers"] ?? new JArray()).Select(x => (string)x)));
+            Fact(Nx.T("Издатель", "Publisher"), string.Join(", ", (d["publishers"] ?? new JArray()).Select(x => (string)x)));
+            Fact(Nx.T("Дата выхода", "Release Date"), (string)d["release_date"]?["date"]);
+            Fact(Nx.T("Жанры", "Genres"), string.Join(", ", (d["genres"] ?? new JArray()).Select(x => (string)x["description"])));
             var meta = (int?)d["metacritic"]?["score"] ?? 0;
-            Fact("Оценка Metacritic", meta > 0 ? meta + " / 100" : null);
+            Fact(Nx.T("Оценка Metacritic", "Metacritic"), meta > 0 ? meta + " / 100" : null);
             var recs = (int?)d["recommendations"]?["total"] ?? 0;
-            Fact("Отзывы в Steam", recs > 0 ? recs.ToString("N0") + " рекомендаций" : null);
+            Fact(Nx.T("Отзывы в Steam", "Steam Reviews"), recs > 0 ? recs.ToString("N0") + Nx.T(" рекомендаций", " recommendations") : null);
             var req = Clean((string)d["pc_requirements"]?["minimum"], 2000);
             var st = System.Text.RegularExpressions.Regex.Match(req, @"(?:Место на диске|Storage|Жесткий диск|Disk)[^\d]{0,12}(\d+\s*(?:ГБ|GB|МБ|MB))", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
-            Fact("Размер на диске", st.Success ? st.Groups[1].Value : null);
+            Fact(Nx.T("Размер на диске", "Size on Disk"), st.Success ? st.Groups[1].Value : null);
             var langs = Clean((string)d["supported_languages"], 400).Replace("*", string.Empty).Replace("языки с озвучиванием", string.Empty).Replace("languages with full audio support", string.Empty).Trim();
             var langList = langs.Split(',').Select(x => x.Trim()).Where(x => x.Length > 0 && !x.Contains("—") && !x.Contains("(")).Distinct().ToList();
-            Fact("Языки", langList.Count > 8 ? string.Join(", ", langList.Take(8)) + " и ещё " + (langList.Count - 8) : string.Join(", ", langList));
+            Fact(Nx.T("Языки", "Languages"), langList.Count > 8 ? string.Join(", ", langList.Take(8)) + Nx.T(" и ещё ", " +") + (langList.Count - 8) : string.Join(", ", langList));
             Grid.SetColumn(facts, 2);
             cols.Children.Add(facts);
             pageStack.Children.Add(cols);
@@ -1733,7 +1733,7 @@ namespace Playnite.FullscreenApp.Store
                 RenderOptions.SetBitmapScalingMode(img, BitmapScalingMode.HighQuality);
                 Load(img, (string)data["header_image"] ?? Art(id, "header.jpg"), null);
                 var po = data["price_overview"];
-                var price = (bool?)data["is_free"] == true ? "Бесплатно" : (string)po?["final_formatted"] ?? string.Empty;
+                var price = (bool?)data["is_free"] == true ? Nx.T("Бесплатно", "Free") : (string)po?["final_formatted"] ?? string.Empty;
                 var col = new StackPanel { Width = 296 };
                 col.Children.Add(Card(img, 296, 139, 10));
                 var n = T(name, 20, "FontNotoSemiBold");
@@ -1760,25 +1760,25 @@ namespace Playnite.FullscreenApp.Store
             switch (state.Kind)
             {
                 case InstallKind.Installed:
-                    pageMainText.Text = "Играть";
+                    pageMainText.Text = Nx.T("Играть", "Play");
                     pageProgressText.Text = string.Empty;
                     pageBar.Width = 0;
                     break;
                 case InstallKind.UpdateAvailable:
-                    pageMainText.Text = "Обновить";
-                    pageProgressText.Text = "Доступно обновление";
+                    pageMainText.Text = Nx.T("Обновить", "Update");
+                    pageProgressText.Text = Nx.T("Доступно обновление", "Update available");
                     break;
                 case InstallKind.Downloading:
-                    pageMainText.Text = "Загрузка " + (int)(state.Progress * 100) + "%";
+                    pageMainText.Text = Nx.T("Загрузка ", "Downloading ") + (int)(state.Progress * 100) + "%";
                     pageBar.Width = 422 * state.Progress;
-                    pageProgressText.Text = state.Total > 0 ? $"{state.Done / 1048576} из {state.Total / 1048576} МБ" : "Подготовка…";
+                    pageProgressText.Text = state.Total > 0 ? Nx.T($"{state.Done / 1048576} из {state.Total / 1048576} МБ", $"{state.Done / 1048576} of {state.Total / 1048576} MB") : "Подготовка…";
                     break;
                 default:
-                    pageMainText.Text = !owned ? "Купить в Steam" : requestedAt == DateTime.MinValue ? "Установить" : "Подготовка…";
+                    pageMainText.Text = !owned ? Nx.T("Купить в Steam", "Buy on Steam") : requestedAt == DateTime.MinValue ? Nx.T("Установить", "Install") : Nx.T("Подготовка…", "Preparing…");
                     pageBar.Width = 0;
                     if (requestedAt != DateTime.MinValue && DateTime.Now - requestedAt > TimeSpan.FromSeconds(40))
                     {
-                        pageHint.Text = "Загрузка не началась: игры нет в аккаунте Steam. Купить её можно по кнопке «Купить в Steam».";
+                        pageHint.Text = Nx.T("Загрузка не началась: игры нет в аккаунте Steam. Купить её можно по кнопке «Купить в Steam».", "The download didn't start: this game isn't in your Steam account. You can buy it with \"Buy on Steam\".");
                         pageOwned = false;
                         requestedAt = DateTime.MinValue;
                     }
@@ -1814,7 +1814,7 @@ namespace Playnite.FullscreenApp.Store
             {
                 // not in the library yet: buy it in the launcher's store (like GeForce NOW does), then install here
                 OpenUrl("https://store.steampowered.com/app/" + current.Id);
-                pageHint.Text = "Страница игры открыта в Steam. После покупки нажмите «Уже куплено — установить».";
+                pageHint.Text = Nx.T("Страница игры открыта в Steam. После покупки нажмите «Уже куплено — установить».", "The game page is open in Steam. After buying, press \"Already own it — install\".");
                 return;
             }
 
@@ -1839,11 +1839,11 @@ namespace Playnite.FullscreenApp.Store
                 {
                     tracked.Remove(pair.Key);
                     LibraryRefreshRequested?.Invoke();
-                    line = pair.Value + " установлена";
+                    line = pair.Value + Nx.T(" установлена", " installed");
                 }
                 else if (state.Kind == InstallKind.Downloading)
                 {
-                    line = "Загрузка: " + pair.Value + "  " + (int)(state.Progress * 100) + "%";
+                    line = Nx.T("Загрузка: ", "Downloading: ") + pair.Value + "  " + (int)(state.Progress * 100) + "%";
                     progress = state.Progress;
                 }
             }

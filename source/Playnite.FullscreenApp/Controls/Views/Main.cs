@@ -191,7 +191,7 @@ namespace Playnite.FullscreenApp.Controls.Views
                 toggleGameMode.Click += async (_, __) =>
                 {
                     var target = toggleGameMode.IsChecked == true;
-                    textGameModeStatus.Text = target ? "Включаю игровой режим…" : "Выключаю игровой режим…";
+                    textGameModeStatus.Text = target ? Nx.T("Включаю игровой режим…", "Turning game mode on…") : Nx.T("Выключаю игровой режим…", "Turning game mode off…");
                     await service.SetGameModeAsync(target);
                     RefreshGameModeUi();
                 };
@@ -202,7 +202,7 @@ namespace Playnite.FullscreenApp.Controls.Views
                 toggleMaxFan.Click += async (_, __) =>
                 {
                     var target = toggleMaxFan.IsChecked == true;
-                    textGameModeStatus.Text = target ? "Разгоняю вентиляторы…" : "Возвращаю обычные обороты…";
+                    textGameModeStatus.Text = target ? Nx.T("Разгоняю вентиляторы…", "Spinning the fans up…") : Nx.T("Возвращаю обычные обороты…", "Returning fans to normal…");
                     await service.SetMaxFanAsync(target);
                     RefreshGameModeUi();
                 };
@@ -235,8 +235,8 @@ namespace Playnite.FullscreenApp.Controls.Views
             if (textGameModeStatus != null && !service.IsBusy)
             {
                 textGameModeStatus.Text = service.IsGameMode
-                    ? (service.IsMaxFan ? "Режим включён, вентиляторы на максимуме." : "Режим включён.")
-                    : (service.IsMaxFan ? "Вентиляторы на максимуме." : "Сейчас обычный режим.");
+                    ? (service.IsMaxFan ? Nx.T("Режим включён, вентиляторы на максимуме.", "Game mode on, fans at max.") : Nx.T("Режим включён.", "Game mode on."))
+                    : (service.IsMaxFan ? Nx.T("Вентиляторы на максимуме.", "Fans at max.") : Nx.T("Сейчас обычный режим.", "Normal mode."));
             }
         }
 
@@ -245,8 +245,8 @@ namespace Playnite.FullscreenApp.Controls.Views
             var service = GameMode.GameModeService.Instance;
             switch (name)
             {
-                case "NexusCcGameMode": return baseLabel + (service.IsGameMode ? ": вкл." : ": выкл.");
-                case "NexusCcFan": return baseLabel + (service.IsMaxFan ? ": максимум" : ": авто");
+                case "NexusCcGameMode": return baseLabel + (service.IsGameMode ? Nx.T(": вкл.", ": on") : Nx.T(": выкл.", ": off"));
+                case "NexusCcFan": return baseLabel + (service.IsMaxFan ? Nx.T(": максимум", ": max") : Nx.T(": авто", ": auto"));
                 default: return baseLabel;
             }
         }
@@ -370,10 +370,10 @@ namespace Playnite.FullscreenApp.Controls.Views
                 var list = new StackPanel();
                 var items = new[]
                 {
-                    Tuple.Create("\uE7E8", "Закрыть Nexus OS", (Action)(() => mainModel.App.Quit())),
-                    Tuple.Create("\uE708", "Спящий режим", (Action)(() => PowerAction("Перейти в спящий режим?", () => Computer.Sleep()))),
-                    Tuple.Create("\uE7E8", "Завершение работы", (Action)(() => PowerAction("Выключить компьютер?", () => mainModel.App.QuitAndExecute(Computer.Shutdown)))),
-                    Tuple.Create("\uE777", "Перезагрузка", (Action)(() => PowerAction("Перезагрузить компьютер?", () => mainModel.App.QuitAndExecute(Computer.Restart))))
+                    Tuple.Create("\uE7E8", Nx.T("Закрыть Nexus OS", "Close Nexus OS"), (Action)(() => mainModel.App.Quit())),
+                    Tuple.Create("\uE708", Nx.T("Спящий режим", "Sleep"), (Action)(() => PowerAction(Nx.T("Перейти в спящий режим?", "Put the PC to sleep?"), () => Computer.Sleep()))),
+                    Tuple.Create("\uE7E8", Nx.T("Завершение работы", "Shut Down"), (Action)(() => PowerAction(Nx.T("Выключить компьютер?", "Shut down the PC?"), () => mainModel.App.QuitAndExecute(Computer.Shutdown)))),
+                    Tuple.Create("\uE777", Nx.T("Перезагрузка", "Restart"), (Action)(() => PowerAction(Nx.T("Перезагрузить компьютер?", "Restart the PC?"), () => mainModel.App.QuitAndExecute(Computer.Restart))))
                 };
                 foreach (var it in items)
                 {
@@ -521,7 +521,7 @@ namespace Playnite.FullscreenApp.Controls.Views
                 ccStore.Click += (_, __) => { CloseGameModePanel(true); OpenStore(false); };
                 ccStore.GotKeyboardFocus += (_, __) =>
                 {
-                    if (Template.FindName("NexusCcLabel", this) is TextBlock l) l.Text = "Магазин";
+                    if (Template.FindName("NexusCcLabel", this) is TextBlock l) l.Text = Nx.T("Магазин", "Store");
                 };
                 ccStore.LostKeyboardFocus += (_, __) =>
                 {
@@ -602,12 +602,12 @@ namespace Playnite.FullscreenApp.Controls.Views
             bar.Width = 0;
             if (game == null || game.PluginId != Guid.Parse("CB91DFC9-B977-43BF-8E70-55F46E410FAB") || string.IsNullOrEmpty(game.GameId))
             {
-                title.Text = "Достижения";
-                count.Text = "нет данных";
+                title.Text = Nx.T("Достижения", "Achievements");
+                count.Text = Nx.T("нет данных", "no data");
                 return;
             }
 
-            title.Text = "Достижения";
+            title.Text = Nx.T("Достижения", "Achievements");
             count.Text = "…";
             var info = await SteamAchievements.GetAsync(game.GameId);
             if (achGame != key)
@@ -617,11 +617,11 @@ namespace Playnite.FullscreenApp.Controls.Views
 
             if (!info.Available)
             {
-                count.Text = "нет достижений";
+                count.Text = Nx.T("нет достижений", "no achievements");
                 return;
             }
 
-            count.Text = info.Unlocked + " из " + info.Total;
+            count.Text = info.Unlocked + Nx.T(" из ", " of ") + info.Total;
             percent.Text = info.Percent + "%";
             bar.Width = 332.0 * info.Unlocked / info.Total;
             foreach (var url in info.LatestIcons)

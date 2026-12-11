@@ -252,10 +252,10 @@
                                 </Grid.ColumnDefinitions>
 
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                    <TextBlock x:Name="NexusTabGames" Text="Игры" Foreground="White" Cursor="Hand"
+                                    <TextBlock x:Name="NexusTabGames" Text="{DynamicResource NxGames}" Foreground="White" Cursor="Hand"
                                                FontFamily="{DynamicResource FontNotoSemiBold}" FontSize="35"
                                                VerticalAlignment="Center" />
-                                    <TextBlock x:Name="NexusTabStore" Text="Магазин" Cursor="Hand" Foreground="{StaticResource PsSecondaryText}"
+                                    <TextBlock x:Name="NexusTabStore" Text="{DynamicResource NxStore}" Cursor="Hand" Foreground="{StaticResource PsSecondaryText}"
                                                FontFamily="{DynamicResource FontNotoLight}" FontSize="35"
                                                VerticalAlignment="Center" Margin="68,0,0,0" />
                                 </StackPanel>
@@ -447,7 +447,7 @@
                             <!-- ===== Activity cards ===== -->
                             <StackPanel x:Name="NexusActivity" Margin="172,0,94,40" VerticalAlignment="Bottom"
                                         Visibility="{Binding SelectedGame, Converter={StaticResource NullToVisibilityConverter}}">
-                                <TextBlock Text="Активность" Foreground="White" FontSize="22" Margin="2,0,0,14"
+                                <TextBlock Text="{DynamicResource NxActivity}" Foreground="White" FontSize="22" Margin="2,0,0,14"
                                            FontFamily="{DynamicResource FontNotoLight}" />
                                 <StackPanel x:Name="NexusActivityCards" Orientation="Horizontal">
                                     <Border Style="{StaticResource PsCard}" Width="380">
@@ -481,7 +481,7 @@
                                             <StackPanel VerticalAlignment="Bottom">
                                                 <DockPanel>
                                                     <TextBlock x:Name="NexusAchPercent" DockPanel.Dock="Right" Style="{StaticResource PsCardValue}" Margin="0" Text="" />
-                                                    <TextBlock x:Name="NexusAchTitle" Style="{StaticResource PsCardLabel}" Text="Достижения" VerticalAlignment="Bottom" />
+                                                    <TextBlock x:Name="NexusAchTitle" Style="{StaticResource PsCardLabel}" Text="{DynamicResource NxAchievements}" VerticalAlignment="Bottom" />
                                                 </DockPanel>
                                                 <TextBlock x:Name="NexusAchCount" Style="{StaticResource PsCardValue}" Text="—" />
                                                 <Border Height="4" CornerRadius="2" Background="#33FFFFFF" Margin="0,8,0,0">
@@ -530,15 +530,15 @@
                                         <StackPanel Orientation="Horizontal" Margin="94,0,94,36">
                                             <Border Width="560" Background="#F21B1F27" CornerRadius="12" Padding="26,22,26,24">
                                                 <StackPanel>
-                                                    <TextBlock Text="Игровой режим" Foreground="White" FontSize="28"
+                                                    <TextBlock Text="{DynamicResource NxGameMode}" Foreground="White" FontSize="28"
                                                                FontFamily="{DynamicResource FontNotoSemiBold}" />
-                                                    <TextBlock Text="Режим HP «Производительность» и максимальная схема питания. Лучше на зарядке."
+                                                    <TextBlock Text="{DynamicResource NxGameModeHint}"
                                                                Foreground="{StaticResource PsSecondaryText}" FontSize="17" TextWrapping="Wrap" Margin="0,4,0,18"
                                                                FontFamily="{DynamicResource FontNotoLight}" />
                                                     <ToggleButtonEx x:Name="PART_ToggleGameMode" Style="{StaticResource PsSwitchRow}"
-                                                                    Content="Производительность" Tag="&#xE945;" />
+                                                                    Content="{DynamicResource NxPerformance}" Tag="&#xE945;" />
                                                     <ToggleButtonEx x:Name="PART_ToggleMaxFan" Style="{StaticResource PsSwitchRow}"
-                                                                    Content="Вентиляторы на максимум" Tag="&#xE9CA;" Margin="0,10,0,0" />
+                                                                    Content="{DynamicResource NxMaxFans}" Tag="&#xE9CA;" Margin="0,10,0,0" />
                                                     <TextBlock x:Name="PART_TextGameModeStatus" Foreground="{StaticResource PsSecondaryText}" FontSize="16" Margin="2,14,0,0"
                                                                FontFamily="{DynamicResource FontNotoLight}" TextWrapping="Wrap" />
                                                 </StackPanel>
@@ -546,7 +546,7 @@
                                             <Border Width="380" Margin="18,0,0,0" Background="#F21B1F27" CornerRadius="12" Padding="26,22,26,24"
                                                     VerticalAlignment="Bottom">
                                                 <StackPanel>
-                                                    <TextBlock Text="Сейчас выбрано" Foreground="{StaticResource PsSecondaryText}" FontSize="17"
+                                                    <TextBlock Text="{DynamicResource NxSelectedNow}" Foreground="{StaticResource PsSecondaryText}" FontSize="17"
                                                                FontFamily="{DynamicResource FontNotoLight}" />
                                                     <TextBlock Text="{Binding SelectedGame.DisplayName}" Foreground="White" FontSize="26" Margin="0,6,0,0"
                                                                FontFamily="{DynamicResource FontNotoSemiBold}" TextTrimming="CharacterEllipsis" />
@@ -569,28 +569,28 @@
                                                     <Setter Property="Margin" Value="23,0,23,0" />
                                                 </Style>
                                             </StackPanel.Resources>
-                                            <ButtonEx x:Name="NexusCcHome" Tag="Главная">
+                                            <ButtonEx x:Name="NexusCcHome" Tag="{DynamicResource NxHome}">
                                                 <TextBlock Text="&#xE88A;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
                                             </ButtonEx>
-                                            <ButtonEx x:Name="NexusCcNotifications" Tag="Уведомления">
+                                            <ButtonEx x:Name="NexusCcNotifications" Tag="{DynamicResource NxNotifications}">
                                                 <TextBlock Text="&#xE7F4;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
                                             </ButtonEx>
-                                            <ButtonEx x:Name="NexusCcGameMode" Tag="Игровой режим">
+                                            <ButtonEx x:Name="NexusCcGameMode" Tag="{DynamicResource NxGameMode}">
                                                 <TextBlock Text="&#xEA0B;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
                                             </ButtonEx>
-                                            <ButtonEx x:Name="NexusCcFan" Tag="Вентиляторы">
+                                            <ButtonEx x:Name="NexusCcFan" Tag="{DynamicResource NxFans}">
                                                 <TextBlock Text="&#xE9E4;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
                                             </ButtonEx>
-                                            <ButtonEx x:Name="NexusCcSearch" Tag="Поиск">
+                                            <ButtonEx x:Name="NexusCcSearch" Tag="{DynamicResource NxSearch}">
                                                 <TextBlock Text="&#xE8B6;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
                                             </ButtonEx>
-                                            <ButtonEx x:Name="NexusCcStore" Tag="Магазин">
+                                            <ButtonEx x:Name="NexusCcStore" Tag="{DynamicResource NxStore}">
                                                 <TextBlock Text="&#xEA12;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
                                             </ButtonEx>
-                                            <ButtonEx x:Name="NexusCcSettings" Tag="Настройки">
+                                            <ButtonEx x:Name="NexusCcSettings" Tag="{DynamicResource NxSettings}">
                                                 <TextBlock Text="&#xE8B8;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
                                             </ButtonEx>
-                                            <ButtonEx x:Name="NexusCcPower" Tag="Питание">
+                                            <ButtonEx x:Name="NexusCcPower" Tag="{DynamicResource NxPower}">
                                                 <TextBlock Text="&#xE8AC;" FontFamily="{StaticResource PsIconFont}" FontSize="30" Foreground="White" />
                                             </ButtonEx>
                                         </StackPanel>

@@ -19,7 +19,7 @@ namespace Playnite.FullscreenApp.Store
         public string Image;         // capsule from the store API when present
         public string Sub;           // publisher / studio line under the title
         public string Header => !string.IsNullOrEmpty(Image) ? Image : $"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/{Id}/header.jpg";
-        public string PriceText => Price <= 0 ? "Бесплатно" : $"{Price / 100.0:N0} {SteamStore.CurrencySymbol(Currency)}";
+        public string PriceText => Price <= 0 ? Nx.T("Бесплатно", "Free") : $"{Price / 100.0:N0} {SteamStore.CurrencySymbol(Currency)}";
         public string OriginalPriceText => $"{OriginalPrice / 100.0:N0} {SteamStore.CurrencySymbol(Currency)}";
     }
 
@@ -89,7 +89,7 @@ namespace Playnite.FullscreenApp.Store
         }
 
         public static readonly string[] CategoryKeys = { "top_sellers", "new_releases", "specials", "coming_soon" };
-        public static readonly string[] CategoryNames = { "Хиты продаж", "Новинки", "Скидки", "Скоро выйдут" };
+        public static readonly string[] CategoryNames = { Nx.T("Хиты продаж", "Top Sellers"), Nx.T("Новинки", "New Releases"), Nx.T("Скидки", "Deals"), Nx.T("Скоро выйдут", "Coming Soon") };
 
         private static string Download(string url)
         {
@@ -146,7 +146,7 @@ namespace Playnite.FullscreenApp.Store
                     try
                     {
                         var filter = kind.StartsWith("f:") ? string.Concat(kind.Substring(2).Split(';').Where(x => x.Contains("=")).Select(x => { var kv = x.Split('='); return (kv[0] == "tag" ? "&tags=" : "&category3=") + kv[1]; })) + "&filter=topsellers" : kind.StartsWith("tag:") ? "&tags=" + kind.Substring(4) + "&filter=topsellers" : kind == "free" ? "&maxprice=free&filter=topsellers" : kind == "new" ? "&filter=popularnew" : kind == "soon" ? "&filter=popularcomingsoon" : kind == "deals" ? "&specials=1&filter=topsellers" : "&filter=topsellers";
-                        var json = JObject.Parse(Download("https://store.steampowered.com/search/results/?query&start=0&count=" + count + "&category1=998" + filter + "&infinite=1&cc=" + Cc + "&l=russian"));
+                        var json = JObject.Parse(Download("https://store.steampowered.com/search/results/?query&start=0&count=" + count + "&category1=998" + filter + "&infinite=1&cc=" + Cc + "&l=" + Nx.SteamLang + ""));
                         var html = (string)json["results_html"] ?? string.Empty;
                         var list = new List<StoreItem>();
                         foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(html, @"data-ds-appid=""(\d+)""(.*?)<span class=""title"">(.*?)</span>(.*?)</a>", System.Text.RegularExpressions.RegexOptions.Singleline))
@@ -198,7 +198,7 @@ namespace Playnite.FullscreenApp.Store
             {
                 try
                 {
-                    var json = JObject.Parse(Download("https://store.steampowered.com/api/featuredcategories?l=russian&cc=" + Cc));
+                    var json = JObject.Parse(Download("https://store.steampowered.com/api/featuredcategories?l=" + Nx.SteamLang + "&cc=" + Cc));
                     var list = new List<StoreItem>();
                     foreach (var it in json[key]?["items"] ?? new JArray())
                     {
@@ -236,7 +236,7 @@ namespace Playnite.FullscreenApp.Store
             {
                 try
                 {
-                    var json = JObject.Parse(Download("https://store.steampowered.com/api/storesearch/?term=" + Uri.EscapeDataString(term) + "&l=russian&cc=" + Cc));
+                    var json = JObject.Parse(Download("https://store.steampowered.com/api/storesearch/?term=" + Uri.EscapeDataString(term) + "&l=" + Nx.SteamLang + "&cc=" + Cc));
                     return (json["items"] ?? new JArray()).Select(it => new StoreItem
                     {
                         Id = (string)it["id"],
@@ -261,7 +261,7 @@ namespace Playnite.FullscreenApp.Store
             {
                 try
                 {
-                    var root = JObject.Parse(Download("https://store.steampowered.com/api/appdetails?appids=" + id + "&l=russian&cc=" + Cc));
+                    var root = JObject.Parse(Download("https://store.steampowered.com/api/appdetails?appids=" + id + "&l=" + Nx.SteamLang + "&cc=" + Cc));
                     return root[id]?["data"];
                 }
                 catch (Exception e)
@@ -278,7 +278,7 @@ namespace Playnite.FullscreenApp.Store
             {
                 try
                 {
-                    var root = JObject.Parse(Download("https://store.steampowered.com/api/appdetails?appids=" + id + "&l=russian&cc=" + Cc));
+                    var root = JObject.Parse(Download("https://store.steampowered.com/api/appdetails?appids=" + id + "&l=" + Nx.SteamLang + "&cc=" + Cc));
                     var data = root[id]?["data"];
                     if (data == null)
                     {
