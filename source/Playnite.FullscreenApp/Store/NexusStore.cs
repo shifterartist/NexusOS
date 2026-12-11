@@ -1576,8 +1576,13 @@ namespace Playnite.FullscreenApp.Store
             if (pageFree) priceText.Text = Nx.T("Бесплатно", "Free");
             else if (po == null)
             {
-                priceText.Text = Nx.T("Нет в продаже", "Not for sale");
-                priceText.FontSize = 30;
+                // Some games (Legacy/Enhanced splits, bundles) have no app price, only package prices:
+                // show the first package price, or nothing. "Not for sale" next to "Buy on Steam" read as a bug.
+                var firstSub = ((d["package_groups"] as JArray) ?? new JArray()).SelectMany(g => (g["subs"] as JArray) ?? new JArray()).FirstOrDefault();
+                var opt = Clean((string)firstSub?["option_text"], 200);
+                var dash = opt.LastIndexOf(" - ", StringComparison.Ordinal);
+                priceText.Text = dash > 0 ? opt.Substring(dash + 3).Trim() : string.Empty;
+                priceText.FontSize = 46;
             }
             else
             {
