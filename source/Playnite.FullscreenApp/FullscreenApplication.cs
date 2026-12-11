@@ -172,6 +172,10 @@ namespace Playnite.FullscreenApp
 
         private async void OpenMainViewAsync()
         {
+            Nx.SeedStoreCache();
+            // .NET Framework allows 2 connections per host: on a fresh install the metadata download
+            // takes both Steam connections and the store waits behind it.
+            if (System.Net.ServicePointManager.DefaultConnectionLimit < 16) System.Net.ServicePointManager.DefaultConnectionLimit = 16;
             Extensions.LoadPlugins(AppSettings.DisabledPlugins, CmdLine.SafeStartup, AppSettings.DevelExtenions.Where(a => a.Selected == true).Select(a => a.Item).ToList());
             Extensions.LoadScripts(AppSettings.DisabledPlugins, CmdLine.SafeStartup, AppSettings.DevelExtenions.Where(a => a.Selected == true).Select(a => a.Item).ToList());
             OnExtensionsLoaded();

@@ -27,6 +27,37 @@ namespace Playnite.FullscreenApp
 
         public static string T(string russian, string english) => Ru ? russian : english;
 
+        /// <summary>
+        /// First start on a new PC: copy the store catalog shipped in the "Seed" folder (AAA verdicts, cover URLs, shelves)
+        /// into %LOCALAPPDATA%\NexusOS, so the store opens at once instead of classifying hundreds of games online.
+        /// Existing files are never overwritten.
+        /// </summary>
+        public static void SeedStoreCache()
+        {
+            try
+            {
+                var seed = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Seed");
+                if (!System.IO.Directory.Exists(seed))
+                {
+                    return;
+                }
+
+                var target = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "NexusOS");
+                System.IO.Directory.CreateDirectory(target);
+                foreach (var file in System.IO.Directory.GetFiles(seed))
+                {
+                    var dest = System.IO.Path.Combine(target, System.IO.Path.GetFileName(file));
+                    if (!System.IO.File.Exists(dest))
+                    {
+                        System.IO.File.Copy(file, dest);
+                    }
+                }
+            }
+            catch
+            {
+            }
+        }
+
         /// <summary>Steam store API language for descriptions and names.</summary>
         public static string SteamLang => Ru ? "russian" : "english";
 

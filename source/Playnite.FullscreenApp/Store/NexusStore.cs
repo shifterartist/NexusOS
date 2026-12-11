@@ -1021,7 +1021,11 @@ namespace Playnite.FullscreenApp.Store
             var soonTask = Aaa("soon", 7, 40);
             var dealsTask = Aaa("deals", 7, 60);
             var freeTask = Aaa("free", 7, 60);
-            var top = await Aaa("top", 40);
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+            var topPool = await SteamStore.GetPoolAsync("top", 100);
+            logger.Info($"Store: top pool {topPool?.Count} in {sw.ElapsedMilliseconds} ms");
+            var top = await AaaCatalog.FilterAsync(topPool, 40);
+            logger.Info($"Store: top AAA {top.Count} in {sw.ElapsedMilliseconds} ms");
             if (my != loadVersion) return;
             content.Children.Clear();
             subBlocks.Clear();
